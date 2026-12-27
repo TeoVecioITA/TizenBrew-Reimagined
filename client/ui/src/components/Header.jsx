@@ -29,7 +29,7 @@ function Button({ children, route, focus, focusKey }) {
 export default function Header() {
     const { state, dispatch } = useContext(GlobalStateContext);
     const [notificationsOpen, setNotificationsOpen] = useState(false);
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const connection = state?.sharedData?.connection || { status: 'DISCONNECTED' };
     const statusColor = {
         CONNECTED: 'bg-emerald-500',
@@ -44,7 +44,7 @@ export default function Header() {
 
     return (
         <header data-app-header className="inset-x-0 top-0 bg-slate-900 border-b border-slate-700 h-[8vh] min-h-[58px]">
-            <nav aria-label="Global" className="flex items-center justify-between px-4 lg:px-8 h-full gap-3">
+            <nav aria-label={t('app.globalNavigation')} className="flex items-center justify-between px-4 lg:px-8 h-full gap-3">
                 <div className="flex lg:flex-1">
                     <a href="#" className="-m-1.5 p-1.5">
                         <img
@@ -97,6 +97,10 @@ export default function Header() {
                     </div>
                 </div>
                 <div className="flex lg:flex-1 lg:justify-end lg:gap-x-2">
+                    <label className="sr-only" htmlFor="app-language">{t('language.label')}</label>
+                    <select id="app-language" className="rounded-full border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100" value={(i18n.resolvedLanguage || 'en').split('-')[0]} onChange={(event) => { const language = event.currentTarget.value; try { localStorage.setItem('tizenbrew-language', language); } catch (_) {} i18n.changeLanguage(language); }}>
+                        <option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="sr">Srpski</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option>
+                    </select>
                     <Button route="/" focus={true} focusKey="sn:focusable-item-1">
                         <HomeIcon className="h-6 w-6" />
                     </Button>

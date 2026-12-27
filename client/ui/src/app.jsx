@@ -7,7 +7,7 @@ import Client from './components/WebSocketClient.js';
 import InstallFromGitHub from './pages/InstallFromGitHub.jsx';
 import InstallFromUSB from './pages/InstallFromUSB.jsx';
 import About from './pages/About.jsx';
-import './components/i18n.js';
+import i18n from './components/i18n.js';
 import { ExclamationCircleIcon, XMarkIcon } from '@heroicons/react/16/solid';
 import { useTranslation } from 'react-i18next';
 import Desktop from './pages/Desktop.jsx';
@@ -74,7 +74,7 @@ export default function App() {
           ))}
         </div>
         {showIntro && (
-          <div className="intro-overlay" role="status" aria-label="TizenBrew is starting">
+          <div className="intro-overlay" role="status" aria-label={t('app.starting')}>
             <div className="intro-orbit intro-orbit-one" />
             <div className="intro-orbit intro-orbit-two" />
             <img className="intro-logo" src={TBLogo} alt="TizenBrew" />
@@ -127,7 +127,7 @@ function startService(context) {
         window.location.reload();
       },
       function (e) {
-        alert("Launch Service failed: " + e.message);
+        alert(i18n.t('app.launchFailed', { message: e.message }));
       }
     );
   }

@@ -395,8 +395,14 @@ button:focus-visible, input:focus-visible {
 .setup-guide-step-description { margin: 23px 0 18px; color: #b7c4d6; font-size: .96rem; line-height: 1.7; }
 .setup-guide-instructions { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
 .setup-guide-instructions li { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid rgba(148, 163, 184, .09); border-radius: 14px; background: rgba(30, 41, 59, .54); }
-.setup-guide-instructions li > span { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border-radius: 8px; background: rgba(59, 130, 246, .16); color: #93c5fd; font-size: .75rem; font-weight: 750; }
-.setup-guide-instructions p { margin: 1px 0 0; color: #d3ddeb; font-size: .91rem; line-height: 1.6; }
+.setup-guide-instructions li { display: grid; grid-template-columns: minmax(40px, 52px) minmax(0, 1fr); align-items: start; }
+.setup-guide-instruction-markers { display: grid; justify-items: center; gap: 7px; }
+.setup-guide-instruction-number { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 8px; background: rgba(59, 130, 246, .16); color: #93c5fd; font-size: .75rem; font-weight: 750; }
+.setup-guide-instruction-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(103, 232, 249, .18); border-radius: 11px; background: rgba(8, 145, 178, .1); color: #67e8f9; }
+.setup-guide-instruction-copy p { margin: 1px 0 0; color: #e0e9f5; font-size: .93rem; line-height: 1.65; }
+.setup-guide-instruction-visual { grid-column: 2; width: min(100%, 430px); margin: 11px 0 0; padding: 8px; border: 1px solid rgba(125, 211, 252, .12); border-radius: 12px; background: linear-gradient(145deg, rgba(15, 23, 42, .92), rgba(30, 41, 59, .7)); }
+.setup-guide-screen-art { display: block; width: 100%; height: auto; }
+.setup-guide-instruction-visual figcaption { margin: 5px 3px 1px; color: #8193aa; font-size: .68rem; letter-spacing: .04em; }
 .setup-guide-tip { display: flex; align-items: flex-start; gap: 11px; margin-top: 16px; padding: 13px 14px; border: 1px solid rgba(56, 189, 248, .18); border-radius: 13px; background: rgba(8, 145, 178, .09); color: #67e8f9; }
 .setup-guide-tip p { margin: 0; color: #b9dbe5; font-size: .83rem; line-height: 1.55; }
 .setup-guide-tip-warn { border-color: rgba(251, 191, 36, .18); background: rgba(180, 83, 9, .1); color: #fbbf24; }

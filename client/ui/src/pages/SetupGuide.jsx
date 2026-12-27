@@ -9,6 +9,7 @@ import {
     ClipboardDocumentIcon,
     ComputerDesktopIcon,
     ExclamationTriangleIcon,
+    HomeIcon,
     PowerIcon,
     ShieldCheckIcon,
     TvIcon,
@@ -24,6 +25,7 @@ const steps = [
     { key: 'restore', icon: ShieldCheckIcon },
     { key: 'extras', icon: ComputerDesktopIcon },
 ];
+const detailIcons = [HomeIcon, WifiIcon, ComputerDesktopIcon, TvIcon, PowerIcon, ShieldCheckIcon, ArrowDownTrayIcon];
 
 export default function SetupGuide() {
     const { t } = useTranslation();
@@ -108,7 +110,14 @@ export default function SetupGuide() {
 
                     <ol className="setup-guide-instructions">
                         {(t(`setupGuide.steps.${key}.items`, { returnObjects: true }) || []).map((item, index) => (
-                            <li key={`${key}-${index}`}><span>{index + 1}</span><p>{item}</p></li>
+                            <li key={`${key}-${index}`}>
+                                <span className="setup-guide-instruction-markers"><span className="setup-guide-instruction-number">{index + 1}</span><span className="setup-guide-instruction-icon"><DetailIcon index={index} /></span></span>
+                                <div className="setup-guide-instruction-copy"><p>{item}</p></div>
+                                <figure className="setup-guide-instruction-visual" aria-label={`${t('setupGuide.visualGuide')}: ${t(`setupGuide.steps.${key}.title`)}`}>
+                                    <GuideVisual step={key} index={index} />
+                                    <figcaption>{t('setupGuide.visualGuide')}</figcaption>
+                                </figure>
+                            </li>
                         ))}
                     </ol>
 
@@ -180,5 +189,47 @@ export default function SetupGuide() {
                 <p className="setup-guide-help">{t('setupGuide.help')}</p>
             </div>
         </main>
+    );
+}
+
+function DetailIcon({ index }) {
+    const Icon = detailIcons[index % detailIcons.length];
+    return <Icon className="h-4 w-4" aria-hidden="true" />;
+}
+
+function GuideVisual({ step, index }) {
+    const palette = {
+        prepare: ['#38bdf8', '#1d4ed8'], developerMode: ['#a78bfa', '#4f46e5'],
+        restart: ['#fb923c', '#c2410c'], connect: ['#34d399', '#047857'],
+        install: ['#22d3ee', '#0e7490'], restore: ['#fbbf24', '#b45309'],
+        extras: ['#f472b6', '#be185d']
+    }[step] || ['#38bdf8', '#1d4ed8'];
+    const accent = palette[index % palette.length];
+    const isTv = ['developerMode', 'restart', 'restore', 'prepare'].includes(step);
+    return (
+        <svg viewBox="0 0 320 144" role="img" aria-hidden="true" className="setup-guide-screen-art">
+            <defs><linearGradient id={`guide-${step}-${index}`} x1="0" x2="1"><stop stopColor={accent} /><stop offset="1" stopColor={palette[(index + 1) % palette.length]} /></linearGradient></defs>
+            <rect x="3" y="3" width="314" height="138" rx="13" fill="#0b1220" stroke="#334155" />
+            <rect x="3" y="3" width="314" height="23" rx="13" fill="#182336" />
+            <circle cx="17" cy="14" r="3" fill="#fb7185" /><circle cx="28" cy="14" r="3" fill="#fbbf24" /><circle cx="39" cy="14" r="3" fill="#34d399" />
+            {isTv ? <>
+                <rect x="17" y="37" width="286" height="87" rx="7" fill="#111c2c" />
+                <rect x="29" y="48" width="82" height="65" rx="5" fill={`url(#guide-${step}-${index})`} opacity=".88" />
+                <rect x="40" y="58" width="60" height="5" rx="2" fill="#e2e8f0" opacity=".85" />
+                <rect x="40" y="69" width="48" height="4" rx="2" fill="#dbeafe" opacity=".65" />
+                <rect x="40" y="82" width="58" height="16" rx="4" fill="#0b1220" opacity=".72" />
+                <rect x="123" y="47" width="159" height="8" rx="4" fill="#cbd5e1" opacity=".88" />
+                {[0, 1, 2].map((n) => <g key={n}><rect x="123" y={64 + n * 16} width="159" height="11" rx="4" fill={n === index % 3 ? `url(#guide-${step}-${index})` : '#243247'} opacity={n === index % 3 ? '.9' : '.95'} /><rect x="132" y={67 + n * 16} width="85" height="4" rx="2" fill="#e2e8f0" opacity=".7" /></g>)}
+            </> : <>
+                <rect x="17" y="37" width="286" height="87" rx="7" fill="#111c2c" />
+                <rect x="29" y="47" width="104" height="68" rx="5" fill="#18263a" />
+                <rect x="40" y="57" width="82" height="7" rx="3" fill={`url(#guide-${step}-${index})`} />
+                {[0, 1, 2].map((n) => <rect key={n} x="40" y={72 + n * 11} width={n === 1 ? 54 : 72} height="4" rx="2" fill="#71839c" opacity=".68" />)}
+                <rect x="146" y="47" width="145" height="68" rx="5" fill="#1c2a3e" />
+                <rect x="158" y="58" width="91" height="7" rx="3" fill="#dbeafe" opacity=".82" />
+                <rect x="158" y="72" width="120" height="17" rx="5" fill="#0b1220" stroke="#3b4b60" />
+                <rect x="158" y="96" width="65" height="11" rx="5" fill={`url(#guide-${step}-${index})`} />
+            </>}
+        </svg>
     );
 }

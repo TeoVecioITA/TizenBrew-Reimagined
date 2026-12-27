@@ -3,6 +3,7 @@ import { GlobalStateContext } from '../components/ClientContext.jsx';
 import { useLocation } from 'preact-iso';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import { Events } from '../components/WebSocketClient.js';
+import { useTranslation } from 'react-i18next';
 
 import Item from "../components/Item.jsx";
 
@@ -11,6 +12,7 @@ export default function InstallFromGitHub() {
     const loc = useLocation();
     const { state } = useContext(GlobalStateContext);
     const ref = useRef(null);
+    const { t } = useTranslation();
 
     useEffect(() => {
         ref.current.focus();
@@ -44,7 +46,9 @@ export default function InstallFromGitHub() {
                             setFocus('sn:focusable-item-1');
                         }}
                         placeholder="reisxd/TizenBrew"
+                        aria-label={t('installer.githubRepository')}
                     />
+                    <p className="mt-3 max-w-sm text-center text-sm text-slate-300">{t('installer.githubHint')}</p>
                 </Item>
             </div>
         </div>

@@ -4,6 +4,9 @@
         "started": "Service started.",
         "waiting": "Ready"
     },
+    "language": { "label": "Language" },
+    "about": { "appVersion": "App version", "tizenVersion": "Tizen version", "tvModel": "TV model" },
+    "app": { "launchFailed": "Launch Service failed: {{message}}", "starting": "TizenBrew is starting", "globalNavigation": "Global navigation" },
     "intro": {
         "caption": "A better way to brew on Tizen",
         "skip": "Skip intro"
@@ -61,7 +64,12 @@
         "installFromGH": "Install from GitHub",
         "selectToInstall": "Select file to install",
         "installingAgain": "TizenBrew Installer is installed as an USB Demo Package. It will now be reinstalled as a normal package.",
-        "alreadyInstalled": "TizenBrew Installer as an USB Demo Package is installed. You can now uninstall it."
+        "alreadyInstalled": "TizenBrew Installer as an USB Demo Package is installed. You can now uninstall it.",
+        "usbTitle": "Install from USB",
+        "usbEmpty": "No installable files were found on the USB drive.",
+        "usbHint": "Open a folder and select a .wgt or .tpk package to install.",
+        "githubRepository": "GitHub repository in owner/repository format",
+        "githubHint": "Enter the GitHub repository as owner/repository, then press Enter."
     },
     "installerDesktop": {
         "sdbConnectionRefused": "Could not connect to the SDB Daemon. Make sure that the TV is on and that the IP is correct.",
@@ -89,41 +97,42 @@
         "copied": "Copied",
         "copyFallback": "Copy failed. Select and copy the address above.",
         "help": "If a step looks different on your TV, stop there and check the troubleshooting notes in the installer or ask the community for help.",
+        "visualGuide": "Illustration · TV menus vary by model and software version",
         "steps": {
             "prepare": {
                 "title": "Get the TV and computer ready",
                 "description": "You’ll need a Samsung TV from 2017 or newer and a computer running this installer. Keep both on the same home network.",
-                "items": ["Turn the TV on and connect it to your Wi-Fi or wired network.", "Connect this computer to that same network.", "Keep the TV remote nearby; you’ll use it to open the Developer Mode menu.", "The packaged Desktop installer does not need Node.js. If you run the project from source, install Node.js first."]
+                "items": ["Turn on the Samsung TV. Press Home on the remote, open Settings, then Network to confirm the TV is online. If it is not connected, choose Wireless or Wired and follow the TV’s prompts.", "Connect this computer to the same home router as the TV. On Windows, select the Wi-Fi or Ethernet icon by the clock and check that it is connected to your home network. Guest Wi-Fi can block devices from seeing each other.", "Keep the TV remote beside you. You will need its number pad (physical or on-screen) to open the Developer Mode panel. If the remote has no number pad, open the on-screen number keypad when instructed.", "Start TizenBrew Reimagined on Windows and leave its small launcher window running. It opens the installer in your default browser. The packaged app already includes what it needs; you do not need to install Node.js."]
             },
             "developerMode": {
                 "title": "Enable Developer Mode on the TV",
                 "description": "The TV needs to allow a connection from this computer. The Host PC IP field takes your computer’s address, not the TV’s address.",
-                "items": ["On the TV, open Apps (or App Settings).", "Using the remote or on-screen keypad, enter 12345 to open Developer Mode settings.", "Turn Developer Mode on, then enter your computer’s local IPv4 address in Host PC IP.", "Choose OK to apply the setting."]
+                "items": ["Press Home on the Samsung remote. Move to Apps and open it. On some TV versions, first open Apps, then select the Settings gear inside the Apps screen.", "With the Apps screen visible, use the remote’s number keys to enter 1, 2, 3, 4, 5 in order. If the remote has no number keys, open the on-screen number keypad and enter 12345. The Developer Mode panel should appear.", "In that panel, switch Developer Mode to On. Select the Host PC IP field and enter the computer’s local IPv4 address (not the TV address). On Windows, open Start, type PowerShell, run ipconfig, then read IPv4 Address under the connected Wi-Fi or Ethernet adapter. It usually looks like 192.168.1.20.", "Select OK in the Developer Mode panel to save the computer address. Confirm that Developer Mode still shows On. Do not enter 127.0.0.1 here; that address is used later in the optional local mode step."]
             },
             "restart": {
                 "title": "Fully restart the TV",
                 "description": "A full restart makes the Developer Mode network setting take effect.",
-                "items": ["Hold the remote’s power button until the Samsung logo appears.", "Wait for the TV to finish starting before continuing.", "If the setting still does not take effect after a full restart, unplug the TV briefly, reconnect it, and start it again."]
+                "items": ["Point the remote at the TV and press and hold Power. Keep holding after the screen goes dark; release only when the Samsung logo appears. A quick tap may only put the TV into standby and will not apply the new Developer Mode setting.", "Wait until the Home screen is fully visible and the TV has reconnected to the network. Keep the computer and launcher running while it starts.", "If the installer still cannot reach the TV, repeat the full restart once. If that does not help, unplug the TV from power for about 30 seconds, plug it back in, wait for Home, then try connecting again."]
             },
             "connect": {
                 "title": "Connect the installer to your TV",
                 "description": "Now use the TV’s own network address in this installer. This is different from the computer address entered in Developer Mode.",
-                "items": ["On the TV, open Network Status or Network Settings and find its IP address (for example, 192.168.1.25).", "Return to the installer and enter the TV IP in the Connect to TV box.", "Choose Connect to TV and wait for the connected status."]
+                "items": ["On the TV, press Home, open Settings, then General (or Connection) and Network. Open Network Status or Network Settings and find IP Settings / IP Address. Write down the TV address, for example 192.168.1.25. Do not copy the computer’s address from the previous step.", "Return to the installer page in the browser. In the box labeled TV IP address, type the numbers from the TV’s Network screen, including the dots and with no spaces. Example: 192.168.1.25.", "Select Connect to TV once. Wait for the status at the top to change to Connected before selecting an install action. If it stays disconnected, check that both devices are on the same non-guest network and that Developer Mode’s Host PC IP is the computer’s address."]
             },
             "install": {
                 "title": "Install TizenBrew",
                 "description": "The first package setup can take a few minutes while the Samsung certificate is created. Keep the installer running until it reports each installation is finished.",
-                "items": ["Choose Install TizenBrew Installer. If prompted to authorize certificate creation, choose Yes.", "A Samsung account page opens. Sign in and follow its instructions; a black loading page can be normal. Wait for the installer to say it is finished, then close that page.", "Choose Install TizenBrew Installer again and wait for it to finish.", "Choose Install TizenBrew and wait for the completion message."]
+                "items": ["In the installer, select Install TizenBrew Installer. If Windows or the installer asks to allow a certificate operation, read the prompt and choose Yes to continue. Keep the TV awake and connected.", "On Tizen 7 or newer, a Samsung account sign-in page may open. Sign in to the Samsung account you want to use for the certificate and follow the page. A black or mostly blank page can take time to respond; do not close it immediately. Wait until the installer reports the certificate step has finished, then close the sign-in tab/window.", "Select Install TizenBrew Installer one more time if the installer asks for it, then wait for its success/completed notification. Do not click repeatedly while the package is being installed.", "Select Install TizenBrew and wait for the package installed/completed notification. Leave the TV on until the notification appears. If you see an error, note its text before trying again."]
             },
             "restore": {
                 "title": "Optional: switch the TV to local mode",
                 "description": "This recommended step lets built-in TV apps such as TizenTube use the local service. If you only need a one-time install, you can skip it.",
-                "items": ["On the TV, open Apps and enter 12345 to return to Developer Mode settings.", "Change Host PC IP to 127.0.0.1 and choose OK. If your TV uses a right-to-left menu, see the note below.", "Fully restart the TV by holding the remote’s power button until the Samsung logo appears.", "Open TizenBrew on the TV. Developer Mode should remain enabled. TizenTube is included by default and should appear on the TV when this local IP is set."]
+                "items": ["On the TV, press Home, open Apps, then open the Apps settings gear if needed. Enter 12345 using the remote or on-screen keypad to open Developer Mode settings again.", "Leave Developer Mode switched On. Select Host PC IP, replace the computer’s address with 127.0.0.1, then choose OK. This changes where the TV’s local apps look for the installer service; it is not the address used by the computer to connect to the TV.", "Hold the remote’s Power button until the Samsung logo appears, then wait for the TV to return to Home. This full restart applies the new Host PC IP value.", "Open TizenBrew from the TV’s Apps screen. The project guide says TizenTube is included by default. If the app or shortcut is missing, reconnect the TV to the computer using its network IP and reinstall TizenBrew before troubleshooting the local shortcut."]
             },
             "extras": {
                 "title": "Optional: install other apps",
                 "description": "After TizenBrew is working, you can install more community apps from the installer. Your original guide gives these examples.",
-                "items": ["For an app hosted on GitHub, return to the installer, connect using the TV’s network IP, and choose Install from GitHub.", "Enter the repository as owner/repo. Your guide lists OneLiberty/moonlight-chrome-tizen for Moonlight.", "To restore TizenTube’s TV shortcut, open TizenBrew’s Module Manager and add @foxreis/tizentube if it is missing.", "When you finish installing apps, change the TV’s Host PC IP back to 127.0.0.1 and fully restart the TV again.", "If the installer loses its connection, fully restart the TV by holding the power button until the logo appears."]
+                "items": ["To install another GitHub app, first set the TV Host PC IP back to the computer’s local IPv4 address and fully restart the TV. In the browser installer, enter the TV’s network IP and wait for Connected, then select Install from GitHub.", "In the repository field, type the owner and repository separated by one slash, with no github.com URL. Example from the guide: OneLiberty/moonlight-chrome-tizen. Check spelling before pressing Enter; the installer fetches the project from GitHub.", "If TizenTube’s shortcut is missing, open TizenBrew on the TV, open Module Manager, search for @foxreis/tizentube and add/install that module. Follow the TV prompts and reopen TizenBrew to check the shortcut.", "When you are done installing packages, return to the TV’s Developer Mode panel (Apps, then enter 12345). Set Host PC IP back to 127.0.0.1, choose OK, and fully restart the TV. This restores local mode for TV apps.", "If the installer disconnects during setup, check that the TV is awake and that its IP has not changed. For a Developer Mode Host PC IP change, hold Power until the Samsung logo appears and wait for the TV to restart before reconnecting."]
             }
         }
     },
