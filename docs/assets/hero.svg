@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc">
+  <title id="title">TizenBrew Reimagined — Tizen apps, made easier</title>
+  <desc id="desc">A polished product banner with a Samsung TV and a desktop installer preview.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset=".55" stop-color="#111c34"/><stop offset="1" stop-color="#15224a"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d2b45"/><stop offset="1" stop-color="#101827"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020617" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="1440" height="640" rx="34" fill="url(#bg)"/>
+  <circle cx="1250" cy="90" r="220" fill="#2563eb" opacity=".1"/><circle cx="1380" cy="580" r="230" fill="#06b6d4" opacity=".09"/>
+  <path d="M0 520C240 460 340 650 620 570S1040 440 1440 520V640H0Z" fill="#0a1221" opacity=".58"/>
+  <g font-family="Segoe UI,Inter,Arial,sans-serif">
+    <rect x="72" y="70" width="52" height="52" rx="16" fill="#132943" stroke="#2dd4bf" stroke-opacity=".5"/><path d="M90 84h17a10 10 0 0 1 0 20H90zm0 20h17a10 10 0 0 1 0 20H90z" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+    <text x="142" y="106" fill="#e6edf9" font-size="20" font-weight="700" letter-spacing="1">TIZENBREW REIMAGINED</text>
+    <text x="72" y="226" fill="#f8fbff" font-size="58" font-weight="760" letter-spacing="-2">Your TV. Your apps.</text>
+    <text x="72" y="294" fill="#f8fbff" font-size="58" font-weight="760" letter-spacing="-2">A simpler setup.</text>
+    <rect x="74" y="323" width="94" height="5" rx="3" fill="url(#accent)"/>
+    <text x="72" y="375" fill="#b9c7dc" font-size="21">Install TizenBrew on Samsung TVs with a clear,</text><text x="72" y="406" fill="#b9c7dc" font-size="21">beginner-friendly walkthrough and desktop launcher.</text>
+    <g transform="translate(72 463)"><rect width="154" height="42" rx="21" fill="#10273a" stroke="#22d3ee" stroke-opacity=".36"/><text x="77" y="27" text-anchor="middle" fill="#a5f3fc" font-size="14" font-weight="700">✨ INTERACTIVE GUIDE</text><rect x="166" width="131" height="42" rx="21" fill="#171f3b" stroke="#818cf8" stroke-opacity=".34"/><text x="231" y="27" text-anchor="middle" fill="#c7d2fe" font-size="14" font-weight="700">🌍 7 LANGUAGES</text></g>
+  </g>
+  <g filter="url(#shadow)" transform="translate(635 106)">
+    <rect x="44" y="0" width="700" height="426" rx="22" fill="#080d17" stroke="#43536d" stroke-width="2"/>
+    <rect x="57" y="13" width="674" height="400" rx="13" fill="#1e293b"/>
+    <path d="M57 26a13 13 0 0 1 13-13h648a13 13 0 0 1 13 13v48H57z" fill="#101827"/>
+    <circle cx="79" cy="39" r="5" fill="#fb7185"/><circle cx="96" cy="39" r="5" fill="#fbbf24"/><circle cx="113" cy="39" r="5" fill="#34d399"/>
+    <text x="140" y="46" fill="#e2e8f0" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">🍺 TizenBrew</text>
+    <rect x="523" y="25" width="119" height="29" rx="15" fill="#202d40" stroke="#475569"/><circle cx="541" cy="39" r="4" fill="#fb7185"/><text x="554" y="44" fill="#dbeafe" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">DISCONNECTED</text>
+    <rect x="235" y="100" width="333" height="277" rx="20" fill="url(#screen)" stroke="#315b8e"/>
+    <circle cx="401" cy="145" r="24" fill="#0e7490" opacity=".24"/><path d="M387 148h28v18h-28zm5 22h18m-9-4v4" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="401" y="207" text-anchor="middle" fill="#91a3ff" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">Connect to TV</text>
+    <rect x="267" y="224" width="269" height="43" rx="10" fill="#222d3e" stroke="#334155"/><text x="284" y="251" fill="#93a4ba" font-family="Segoe UI,Arial,sans-serif" font-size="15">TV IP address · 192.168.1.25</text>
+    <rect x="267" y="281" width="269" height="47" rx="12" fill="url(#accent)"/><text x="401" y="311" text-anchor="middle" fill="#071322" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">Connect to TV  →</text>
+    <rect x="286" y="345" width="230" height="20" rx="10" fill="#0d2935"/><text x="401" y="359" text-anchor="middle" fill="#91d5df" font-family="Segoe UI,Arial,sans-serif" font-size="10">📶 TV and computer on the same network</text>
+    <rect x="193" y="426" width="400" height="14" rx="7" fill="#34445c"/><path d="M120 440h547l48 27H72z" fill="#26344b" stroke="#45556b"/>
+    <g transform="translate(681 385)"><rect width="118" height="42" rx="12" fill="#0b1726" stroke="#385674"/><circle cx="23" cy="21" r="12" fill="#122c43"/><text x="23" y="26" text-anchor="middle" fill="#67e8f9" font-family="Segoe UI,Arial,sans-serif" font-size="15">✓</text><text x="44" y="18" fill="#c9d7e9" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">STEP-BY-STEP</text><text x="44" y="31" fill="#8294ac" font-family="Segoe UI,Arial,sans-serif" font-size="9">TV setup guide</text></g>
+  </g>
+  <text x="72" y="588" fill="#65758e" font-family="Segoe UI,Arial,sans-serif" font-size="13">A community-led desktop experience for Samsung Tizen TVs</text>
+</svg>
