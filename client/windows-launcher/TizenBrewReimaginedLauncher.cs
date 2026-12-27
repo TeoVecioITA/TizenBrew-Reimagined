@@ -37,6 +37,8 @@ namespace TizenBrewReimaginedLauncher
     internal sealed class LauncherForm : Form
     {
         private const string InstallerUrl = "http://127.0.0.1:8091/ui/dist/index.html/desktop";
+        private const string HealthUrl = "http://127.0.0.1:8091/__tizenbrew_reimagined/health";
+        private const string HealthMarker = "tizenbrew-reimagined-service-v1";
         private readonly Label status;
         private readonly Label detail;
         private readonly Button openButton;
@@ -47,6 +49,8 @@ namespace TizenBrewReimaginedLauncher
         private bool browserOpened;
         private bool shuttingDown;
         private string servicePath;
+        private readonly object logLock = new object();
+        private readonly string launcherLogPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TizenBrew Reimagined", "launcher.log");
 
         public LauncherForm()
         {
@@ -106,17 +110,27 @@ namespace TizenBrewReimaginedLauncher
                         return;
                     }
 
+                    StopLegacyInstallerProcesses();
+                    for (int attempt = 0; attempt < 20 && IsLegacyServiceResponding(); attempt++) Thread.Sleep(250);
+                    if (IsLegacyServiceResponding()) throw new InvalidOperationException("An older TizenBrew service is still using port 8091. Close the old TizenBrew Installer from Task Manager, then choose Retry.");
+
                     servicePath = ExtractService();
                     var start = new ProcessStartInfo
                     {
                         FileName = servicePath,
                         WorkingDirectory = Path.GetDirectoryName(servicePath),
                         UseShellExecute = false,
+                        RedirectStandardOutput = true,
+                        RedirectStandardError = true,
                         CreateNoWindow = true,
                         WindowStyle = ProcessWindowStyle.Hidden
                     };
                     serviceProcess = Process.Start(start);
                     if (serviceProcess == null) throw new InvalidOperationException("Windows could not start the installer service.");
+                    serviceProcess.OutputDataReceived += (s, e) => { if (!String.IsNullOrEmpty(e.Data)) WriteLauncherLog("INFO", e.Data); };
+                    serviceProcess.ErrorDataReceived += (s, e) => { if (!String.IsNullOrEmpty(e.Data)) WriteLauncherLog("ERROR", e.Data); };
+                    serviceProcess.BeginOutputReadLine();
+                    serviceProcess.BeginErrorReadLine();
                     serviceProcess.EnableRaisingEvents = true;
                     serviceProcess.Exited += (s, e) =>
                     {
@@ -125,7 +139,7 @@ namespace TizenBrewReimaginedLauncher
 
                     for (int attempt = 0; attempt < 50 && !shuttingDown; attempt++)
                     {
-                        if (serviceProcess.HasExited) throw new InvalidOperationException("The installer service closed during startup.");
+                        if (serviceProcess.HasExited) throw new InvalidOperationException("The installer service closed during startup (exit code " + serviceProcess.ExitCode + "). Details: " + launcherLogPath);
                         if (IsServiceReady())
                         {
                             OnReady(true);
@@ -176,13 +190,112 @@ namespace TizenBrewReimaginedLauncher
         {
             try
             {
+                var request = (HttpWebRequest)WebRequest.Create(HealthUrl);
+                request.Method = "GET";
+                request.Timeout = 1200;
+                request.ReadWriteTimeout = 1200;
+                using (var response = (HttpWebResponse)request.GetResponse())
+                using (var reader = new StreamReader(response.GetResponseStream()))
+                    return response.StatusCode == HttpStatusCode.OK && reader.ReadToEnd().Trim() == HealthMarker;
+            }
+            catch { return false; }
+        }
+
+        private static bool IsLegacyServiceResponding()
+        {
+            try
+            {
                 var request = (HttpWebRequest)WebRequest.Create(InstallerUrl);
                 request.Method = "GET";
-                request.Timeout = 900;
-                request.ReadWriteTimeout = 900;
+                request.Timeout = 600;
                 using (var response = (HttpWebResponse)request.GetResponse()) return response.StatusCode == HttpStatusCode.OK;
             }
             catch { return false; }
+        }
+
+        private void WriteLauncherLog(string level, string message)
+        {
+            try
+            {
+                lock (logLock)
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(launcherLogPath));
+                    File.AppendAllText(launcherLogPath, DateTime.UtcNow.ToString("o") + " [" + level + "] " + message + Environment.NewLine);
+                }
+            }
+            catch { }
+        }
+
+        private static int GetListeningProcessId(int port)
+        {
+            try
+            {
+                var start = new ProcessStartInfo
+                {
+                    FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "netstat.exe"),
+                    Arguments = "-ano -p tcp",
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true
+                };
+                using (var netstat = Process.Start(start))
+                {
+                    if (netstat == null) return 0;
+                    string output = netstat.StandardOutput.ReadToEnd();
+                    netstat.WaitForExit(2000);
+                    foreach (string line in output.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        string[] columns = line.Trim().Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                        if (columns.Length < 5 || !String.Equals(columns[0], "TCP", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (!columns[1].EndsWith(":" + port, StringComparison.OrdinalIgnoreCase) || !String.Equals(columns[3], "LISTENING", StringComparison.OrdinalIgnoreCase)) continue;
+                        int processId;
+                        if (Int32.TryParse(columns[columns.Length - 1], out processId)) return processId;
+                    }
+                }
+            }
+            catch { }
+            return 0;
+        }
+
+        private static void StopLegacyInstallerProcesses()
+        {
+            string[] legacyNames = { "TizenBrewInstaller-win-x64", "TizenBrewInstaller", "TizenBrewInstallerService" };
+            foreach (string name in legacyNames)
+            {
+                Process[] processes;
+                try { processes = Process.GetProcessesByName(name); }
+                catch { continue; }
+
+                foreach (Process process in processes)
+                {
+                    try
+                    {
+                        if (!process.HasExited) process.Kill();
+                        process.WaitForExit(3000);
+                    }
+                    catch { }
+                    finally { process.Dispose(); }
+                }
+            }
+
+            if (!IsLegacyServiceResponding()) return;
+            int ownerId = GetListeningProcessId(8091);
+            if (ownerId <= 0 || ownerId == Process.GetCurrentProcess().Id) return;
+            try
+            {
+                using (var owner = Process.GetProcessById(ownerId))
+                {
+                    string processName = owner.ProcessName;
+                    bool knownLegacy = processName.StartsWith("TizenBrewInstaller", StringComparison.OrdinalIgnoreCase);
+                    bool nodeServer = String.Equals(processName, "node", StringComparison.OrdinalIgnoreCase);
+                    if (knownLegacy || nodeServer)
+                    {
+                        if (!owner.HasExited) owner.Kill();
+                        owner.WaitForExit(3000);
+                    }
+                }
+            }
+            catch { }
         }
 
         private void OnReady(bool startedHere)

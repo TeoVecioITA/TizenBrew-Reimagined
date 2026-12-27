@@ -56,6 +56,7 @@ module.exports.onStart = function () {
     }
 
     const app = express();
+    app.get('/__tizenbrew_reimagined/health', (_, res) => res.type('text/plain').send('tizenbrew-reimagined-service-v1'));
     if (!isTV) {
         // Enable static file serving for frontend
                 log('INFO', 'Local installer UI is listening on port 8091.');
