@@ -1,5 +1,5 @@
-import { ArrowDownIcon, TvIcon } from '@heroicons/react/16/solid';
-import { useContext, useState, useRef } from 'react';
+import { ArrowDownIcon, TvIcon, ArrowRightIcon, ArrowPathIcon, QuestionMarkCircleIcon } from '@heroicons/react/16/solid';
+import { useContext, useState } from 'react';
 import { GlobalStateContext } from '../components/ClientContext.jsx';
 import Item from '../components/Item.jsx';
 import { useTranslation } from 'react-i18next';
@@ -12,7 +12,8 @@ export default function Desktop() {
     const { t } = useTranslation();
     const loc = useLocation();
     const [ip, setIp] = useState('');
-    const ipInputRef = useRef(null);
+    const connection = context.state.sharedData.connection || { status: 'DISCONNECTED' };
+    const isConnecting = connection.status === 'CONNECTING' || connection.status === 'RECONNECTING';
 
     useEffect(() => {
         if (
@@ -40,6 +41,12 @@ export default function Desktop() {
 
             reader.readAsDataURL(file);
         }
+    }
+
+    function connectToTv() {
+        const address = ip.trim();
+        if (!address) return;
+        context.state.client?.send({ type: Events.ConnectToTV, payload: address });
     }
 
     return (
@@ -115,37 +122,77 @@ export default function Desktop() {
                                 </span>
                             </h3>
                         </Item>
+                        <Item onClick={() => loc.route('/ui/dist/index.html/guide')}>
+                            <h3 className='text-indigo-400 text-base/7 font-semibold'>
+                                <span className='flex items-center gap-2'>
+                                    <QuestionMarkCircleIcon className='h-8 w-8 text-indigo-400' />
+                                    {t('setupGuide.openGuide')}
+                                </span>
+                            </h3>
+                        </Item>
                     </>
                 ) : (
-                    <Item>
-                        <h3 className='text-indigo-400 text-base/7 font-semibold'>
-                            <span className='flex items-center gap-2'>
-                                <TvIcon className='h-8 w-8 text-indigo-400' />
-                                {t('installer.connectToTV')}
-                            </span>
-                        </h3>
-                        <input
-                            type="text"
-                            value={ip}
-                            ref={ipInputRef}
-                            className="w-full p-2 rounded-lg bg-gray-800 text-gray-200"
-                            onChange={(e) => setIp(e.target.value)}
-                            onKeyDown={(e) => {
-                                if (e.keyCode === 13 || e.keyCode === 65376) {
-                                    ipInputRef.current.blur();
-                                }
-                            }}
-                            onBlur={(e) => {
-                                if (ip) {
-                                    state.client.send({
-                                        type: Events.ConnectToTV,
-                                        payload: ip
-                                    });
-                                }
-                            }}
-                            placeholder="TV IP (i.e. 192.168.1.2)"
-                        />
-                    </Item>
+                    <section className="connection-layout" aria-labelledby="connection-title">
+                        <div className="connection-card">
+                            <div className="connection-card-topline">
+                                <span className="connection-step-mark"><TvIcon className="h-4 w-4" /></span>
+                                <span>{t('installer.deviceSetup')}</span>
+                                <span className={`connection-ready ${context.state.sharedData.serviceConnected ? 'is-ready' : 'is-offline'}`}>
+                                    <span />
+                                    {context.state.sharedData.serviceConnected ? t('installer.serviceReady') : t('installer.serviceOffline')}
+                                </span>
+                            </div>
+
+                            <div className="connection-hero-icon"><TvIcon className="h-8 w-8" /></div>
+                            <h1 id="connection-title" className="connection-title">{t('installer.connectToTV')}</h1>
+                            <p className="connection-description">{t('installer.connectionSubtitle')}</p>
+
+                            <label className="connection-label" htmlFor="tv-ip-address">{t('installer.ipAddress')}</label>
+                            <div className="connection-input-wrap">
+                                <span className="connection-input-icon" aria-hidden="true">IP</span>
+                                <input
+                                    id="tv-ip-address"
+                                    type="text"
+                                    inputMode="decimal"
+                                    autoComplete="off"
+                                    spellCheck="false"
+                                    value={ip}
+                                    onChange={(e) => setIp(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.keyCode === 65376) connectToTv();
+                                    }}
+                                    placeholder="192.168.1.25"
+                                    aria-describedby="tv-ip-help"
+                                />
+                            </div>
+                            <p id="tv-ip-help" className="connection-help">{t('installer.ipAddressHint')}</p>
+
+                            <button
+                                type="button"
+                                disabled={!ip.trim() || !context.state.sharedData.serviceConnected || isConnecting}
+                                aria-busy={isConnecting}
+                                className={`connection-button ${ip.trim() && context.state.sharedData.serviceConnected ? 'can-connect' : ''}`}
+                                onClick={connectToTv}
+                            >
+                                {isConnecting ? <ArrowPathIcon className="connection-spinner h-5 w-5" /> : <span>{t('installer.connectToTV')}</span>}
+                                {!isConnecting && <ArrowRightIcon className="h-5 w-5" />}
+                            </button>
+
+                            <div className="connection-card-footer">
+                                <span className="connection-footer-dot" />
+                                <span>{t('installer.sameNetworkHint')}</span>
+                            </div>
+                            <button
+                                type="button"
+                                className="connection-guide-link"
+                                onClick={() => loc.route('/ui/dist/index.html/guide')}
+                            >
+                                {t('setupGuide.openGuide')}
+                                <ArrowRightIcon className="h-4 w-4" />
+                            </button>
+                            {isConnecting && <p className="connection-live-status" aria-live="polite">{t(`connection.${connection.status}`)}</p>}
+                        </div>
+                    </section>
                 )
                 }
             </div>

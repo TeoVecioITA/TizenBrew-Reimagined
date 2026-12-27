@@ -1,8 +1,8 @@
-const fetch = require('node-fetch');
+const request = require('./HttpClient.js');
 
 function fetchLatestRelease(repo) {
     const url = `https://api.github.com/repos/${repo}/releases/latest`;
-    return fetch(url)
+    return request(url, 15000)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`GitHub API error: ${response.statusText}`);

@@ -1,6 +1,8 @@
-# TizenBrew Installer
+# TizenBrew Reimagined
 
-TizenBrew Installer allows you to install TizenBrew and other Tizen apps easily, with resigning support for Tizen 7+ TVs!
+TizenBrew Reimagined is a beginner-friendly fork of TizenBrew Installer. It keeps the original installer workflow and adds a refreshed desktop interface, clearer connection guidance, and an interactive TV setup walkthrough.
+
+This project is based on [reisxd/TizenBrewInstaller](https://github.com/reisxd/TizenBrewInstaller). It allows you to install TizenBrew and other Tizen apps, with resigning support for Tizen 7+ TVs.
 
 [Discord Server Invite](https://discord.gg/m2P7v8Y2qR)
 
@@ -11,6 +13,10 @@ To install TizenBrew Installer, you'll need a PC or a mobile device. Since Samsu
 ## TizenBrew Installer Desktop
 
 TizenBrew Installer Desktop is TizenBrew Installer on your PC or (Android only) mobile device. Download the latest release from the [releases section](https://github.com/reisxd/TizenBrewInstaller/releases/latest).
+
+### Guided TV setup
+
+Open **Follow the setup guide** in the desktop installer for a step-by-step walkthrough. It covers enabling Developer Mode, using the computer IP for the TV's Host PC IP setting, connecting with the TV's separate network IP, installing TizenBrew, creating a Samsung certificate on Tizen 7+, and restoring the Host PC IP setting to `127.0.0.1` before restarting the TV.
 
 ### Using TizenBrew Installer Desktop manually
 

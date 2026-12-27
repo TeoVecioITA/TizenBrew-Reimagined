@@ -7,23 +7,56 @@ const Events = {
     InstallationStatus: 4,
     DeleteConfiguration: 5,
     ConnectToTV: 6,
-    InstallFile: 7
+    InstallFile: 7,
+    ConnectionStatus: 8
 };
 
 class Client {
     constructor(context) {
         this.context = context;
-        this.socket = new WebSocket('ws://localhost:8091');
-        this.socket.onopen = this.onOpen.bind(this);
-        this.socket.onmessage = this.onMessage.bind(this);
-        this.socket.onerror = () => location.reload();
+        this.retryDelay = 1000;
+        this.closed = false;
+        this.lastConnectionNotice = null;
+        this.connect();
+    }
+
+    notify(message, type = 'info', persistent = false) {
+        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        this.context.dispatch({ type: 'ADD_NOTIFICATION', payload: { id, message, type, timestamp: new Date().toISOString(), persistent } });
+        if (!persistent) setTimeout(() => this.context.dispatch({ type: 'REMOVE_NOTIFICATION', payload: id }), 5000);
+    }
+
+    connect() {
+        if (this.closed) return;
+        const socket = new WebSocket('ws://localhost:8091');
+        this.socket = socket;
+        socket.onopen = () => {
+            this.retryDelay = 1000;
+            this.context.dispatch({ type: 'SET_SERVICE_CONNECTED', payload: true });
+        };
+        socket.onmessage = this.onMessage.bind(this);
+        socket.onerror = () => {};
+        socket.onclose = () => {
+            this.context.dispatch({ type: 'SET_SERVICE_CONNECTED', payload: false });
+            this.context.dispatch({ type: 'SET_CONNECTION', payload: { status: 'DISCONNECTED', ip: null, attempt: 0 } });
+            if (!this.closed) {
+                const delay = this.retryDelay;
+                this.retryDelay = Math.min(this.retryDelay * 2, 15000);
+                setTimeout(() => this.connect(), delay);
+            }
+        };
     }
 
     onOpen() {
     }
 
     onMessage(event) {
-        const data = JSON.parse(event.data);
+        let data;
+        try { data = JSON.parse(event.data); }
+        catch (error) {
+            this.context.dispatch({ type: 'SET_ERROR', payload: { message: 'Received an invalid message from the installer service.', disappear: false } });
+            return;
+        }
         const { type, payload } = data;
 
         switch (type) {
@@ -79,6 +112,7 @@ class Client {
                         disappear: false
                     }
                 });
+                this.notify(i18next.t(payload), 'error', true);
                 break;
             }
 
@@ -88,6 +122,7 @@ class Client {
                     type: 'SET_STATE',
                     payload: payload
                 });
+                this.notify(i18next.t(payload), payload === 'installStatus.failed' ? 'error' : payload === 'installStatus.installed' ? 'success' : 'info', payload === 'installStatus.failed');
                 break;
             }
 
@@ -109,11 +144,26 @@ class Client {
                 }
                 break;
             }
+            case Events.ConnectionStatus: {
+                this.context.dispatch({ type: 'SET_CONNECTION', payload });
+                const signature = `${payload.status}:${payload.attempt || 0}`;
+                if (signature !== this.lastConnectionNotice) {
+                    this.lastConnectionNotice = signature;
+                    const kind = payload.status === 'CONNECTED' ? 'success' : ['ERROR', 'DISCONNECTED'].includes(payload.status) ? 'warning' : 'info';
+                    this.notify(i18next.t(`connection.${payload.status}`, payload.status), kind, payload.status === 'ERROR');
+                }
+                break;
+            }
         }
     }
 
     send(data) {
+        if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
+            this.context.dispatch({ type: 'SET_ERROR', payload: { message: 'The installer service is reconnecting. Please try again in a moment.', disappear: false } });
+            return false;
+        }
         this.socket.send(JSON.stringify(data));
+        return true;
     }
 }
 

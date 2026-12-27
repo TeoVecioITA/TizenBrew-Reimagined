@@ -5,7 +5,9 @@ class Connection {
     }
 
     send(data) {
+        if (!this.connection || this.connection.readyState !== 1) return false;
         this.connection.send(JSON.stringify(data));
+        return true;
     }
 
     Event(event, payload) {
@@ -23,7 +25,8 @@ const Events = {
     InstallationStatus: 4,
     DeleteConfiguration: 5,
     ConnectToTV: 6,
-    InstallFile: 7
+    InstallFile: 7,
+    ConnectionStatus: 8
 };
 
 module.exports = {

@@ -1,6 +1,9 @@
 {
   "presets": ["@babel/preset-env"],
   "ignore": [
+    "dist/**",
+    "transpiled/**",
+    "node_modules/@vercel/ncc/",
     "node_modules/@babel/",
     "node_modules/adbhost/",
     "node_modules/has-symbols/",

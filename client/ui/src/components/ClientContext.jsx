@@ -10,7 +10,10 @@ const initialState = {
             dissapear: false
         },
         qrCodeShow: false,
-        connectedToTV: false
+        connectedToTV: false,
+        connection: { status: 'DISCONNECTED', ip: null, attempt: 0 },
+        serviceConnected: false,
+        notifications: []
     },
     client: null
 };
@@ -32,6 +35,14 @@ function reducer(state, action) {
             return { ...state, sharedData: { ...state.sharedData, qrCodeShow: action.payload } };
         case 'SET_CONNECTED_TO_TV':
             return { ...state, sharedData: { ...state.sharedData, connectedToTV: action.payload } };
+        case 'SET_CONNECTION':
+            return { ...state, sharedData: { ...state.sharedData, connection: action.payload, connectedToTV: action.payload.status === 'CONNECTED' } };
+        case 'SET_SERVICE_CONNECTED':
+            return { ...state, sharedData: { ...state.sharedData, serviceConnected: action.payload } };
+        case 'ADD_NOTIFICATION':
+            return { ...state, sharedData: { ...state.sharedData, notifications: [...state.sharedData.notifications.slice(-24), action.payload] } };
+        case 'REMOVE_NOTIFICATION':
+            return { ...state, sharedData: { ...state.sharedData, notifications: state.sharedData.notifications.filter(item => item.id !== action.payload) } };
         default:
             return state;
     }

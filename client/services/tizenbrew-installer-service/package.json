@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "babel . --out-dir transpiled --copy-files && npx @vercel/ncc build transpiled/index.js -o ./dist"
+    "build": "babel . --out-dir transpiled --copy-files && node node_modules/@vercel/ncc/dist/ncc/cli.js build transpiled/index.js -o ./dist",
+    "postinstall": "node scripts/patch-dependencies.js"
   },
   "keywords": [],
   "author": "",
@@ -13,8 +14,8 @@
     "adbhost": "^0.0.2",
     "express": "^4.21.2",
     "jszip": "^3.10.1",
-    "node-fetch": "^2.7.0",
     "node-forge": "^1.3.1",
+    "punycode": "^1.4.1",
     "tizen": "https://github.com/reisxd/tizen.js/tarball/main",
     "ws-new": "npm:ws@^8.18.0",
     "ws-old": "npm:ws@^4.1.0",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@babel/cli": "^7.26.4",
     "@babel/core": "^7.26.0",
-    "@babel/preset-env": "^7.26.0"
+    "@babel/preset-env": "^7.26.0",
+    "@vercel/ncc": "^0.45.1"
   }
 }

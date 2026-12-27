@@ -1,6 +1,6 @@
-import { HomeIcon, QuestionMarkCircleIcon } from '@heroicons/react/16/solid';
+import { HomeIcon, QuestionMarkCircleIcon, BellIcon, XMarkIcon } from '@heroicons/react/16/solid';
 import { useFocusable } from '@noriginmedia/norigin-spatial-navigation';
-import { useEffect, useContext } from 'preact/hooks';
+import { useEffect, useContext, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { GlobalStateContext } from './ClientContext.jsx';
 import TBLogo from '../assets/tizenbrew.svg';
@@ -27,35 +27,81 @@ function Button({ children, route, focus, focusKey }) {
     );
 }
 export default function Header() {
-    const { state } = useContext(GlobalStateContext);
+    const { state, dispatch } = useContext(GlobalStateContext);
+    const [notificationsOpen, setNotificationsOpen] = useState(false);
     const { t } = useTranslation();
+    const connection = state?.sharedData?.connection || { status: 'DISCONNECTED' };
+    const statusColor = {
+        CONNECTED: 'bg-emerald-500',
+        CONNECTING: 'bg-sky-400 animate-pulse',
+        RECONNECTING: 'bg-amber-400 animate-pulse',
+        UNSTABLE: 'bg-amber-400',
+        ERROR: 'bg-rose-500',
+        DISCONNECTED: 'bg-rose-500'
+    }[connection.status] || 'bg-slate-400';
+    const operationState = state?.sharedData?.state;
+    const operationInProgress = ['installStatus.fetching', 'installStatus.resigning', 'installStatus.parsing', 'installStatus.installing'].includes(operationState);
 
     return (
-        <header className="inset-x-0 top-0 bg-slate-700 h-[8vh]">
-            <nav aria-label="Global" className="flex md:items-center lg:justify-between lg:px-8 h-[8vh]">
+        <header data-app-header className="inset-x-0 top-0 bg-slate-900 border-b border-slate-700 h-[8vh] min-h-[58px]">
+            <nav aria-label="Global" className="flex items-center justify-between px-4 lg:px-8 h-full gap-3">
                 <div className="flex lg:flex-1">
                     <a href="#" className="-m-1.5 p-1.5">
                         <img
                             src={TBLogo}
-                            className="h-[8vh] w-auto"
+                            className="h-[7vh] min-h-[42px] w-auto"
+                            alt="TizenBrew"
                         />
                     </a>
                 </div>
-                <div className="flex lg:gap-x-12">
-                    <div className="mx-auto lg:max-w-[30vw] h-[2.5vh]">
-                        <div className="sm:mb-8 sm:flex sm:justify-center">
-                            <div className="relative rounded-full px-3 py-1 text-xl text-gray-200 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-                                {t(state?.sharedData?.state || '...')}
-                            </div>
-                        </div>
+                <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100" role="status" aria-live="polite">
+                        <span className={`h-2.5 w-2.5 rounded-full ${statusColor}`} />
+                        <span className="font-semibold">{t(`connection.${connection.status}`, connection.status)}</span>
+                        {connection.ip && <span className="hidden text-slate-400 sm:inline">{connection.ip}</span>}
+                        {connection.status === 'RECONNECTING' && <span className="text-amber-200">{t('connection.attempt', { count: connection.attempt })}</span>}
+                    </div>
+                    <div className="hidden rounded-full bg-slate-800 px-3 py-2 text-sm text-slate-300 md:block">
+                        <span className="flex items-center gap-2">
+                            {operationInProgress && <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400" />}
+                            {t(operationState || 'service.waiting')}
+                        </span>
+                    </div>
+                    <div className="relative">
+                        <button
+                            type="button"
+                            aria-label={t('notifications.open')}
+                            aria-expanded={notificationsOpen}
+                            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-slate-100 hover:bg-slate-700"
+                            onClick={() => setNotificationsOpen(!notificationsOpen)}
+                        >
+                            <BellIcon className="h-5 w-5" />
+                            {!!state?.sharedData?.notifications?.length && <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-cyan-500 px-1 text-xs font-bold text-slate-950">{state.sharedData.notifications.length}</span>}
+                        </button>
+                        {notificationsOpen && (
+                            <section className="absolute right-0 top-12 z-40 w-[min(90vw,24rem)] rounded-2xl border border-slate-700 bg-slate-900 p-3 shadow-2xl" aria-label={t('notifications.title')}>
+                                <div className="mb-2 flex items-center justify-between px-1">
+                                    <h2 className="font-semibold text-white">{t('notifications.title')}</h2>
+                                    <button className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" onClick={() => setNotificationsOpen(false)} aria-label={t('notifications.close')}><XMarkIcon className="h-5 w-5" /></button>
+                                </div>
+                                <div className="max-h-72 space-y-2 overflow-auto">
+                                    {state?.sharedData?.notifications?.length ? [...state.sharedData.notifications].reverse().map(item => (
+                                        <button key={item.id} className="flex w-full items-start justify-between gap-3 rounded-xl bg-slate-800 p-3 text-left hover:bg-slate-700" onClick={() => dispatch({ type: 'REMOVE_NOTIFICATION', payload: item.id })}>
+                                            <span className="text-sm text-slate-100">{item.message}<span className="mt-1 block text-xs text-slate-400">{new Date(item.timestamp).toLocaleTimeString()}</span></span>
+                                            <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${item.type === 'error' ? 'bg-rose-500' : item.type === 'warning' ? 'bg-amber-400' : item.type === 'success' ? 'bg-emerald-500' : 'bg-sky-400'}`} />
+                                        </button>
+                                    )) : <p className="p-3 text-sm text-slate-400">{t('notifications.empty')}</p>}
+                                </div>
+                            </section>
+                        )}
                     </div>
                 </div>
-                <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:gap-x-2">
+                <div className="flex lg:flex-1 lg:justify-end lg:gap-x-2">
                     <Button route="/" focus={true} focusKey="sn:focusable-item-1">
-                        <HomeIcon className="h-[4vh] w-[2vw]" />
+                        <HomeIcon className="h-6 w-6" />
                     </Button>
                     <Button route="/about">
-                        <QuestionMarkCircleIcon className="h-[4vh] w-[2vw]" />
+                        <QuestionMarkCircleIcon className="h-6 w-6" />
                     </Button>
                 </div>
             </nav>
