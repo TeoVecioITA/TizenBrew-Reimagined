@@ -70,6 +70,12 @@ module.exports.onStart = function () {
         } else res.sendFile((join(__dirname, '../../ui/dist/index.html')));
     });
 
+    app.get('/ui/dist/index.html/guide', (_, res) => {
+        if (existsSync(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client`)) {
+            res.sendFile(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client/ui/dist/index.html`);
+        } else res.sendFile((join(__dirname, '../../ui/dist/index.html')));
+    });
+
     let isTizen7OrHigher = isTV && Number(tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').split('.')[0]) >= 7;
     const isTizen3 = isTV && tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').startsWith('3.0');
     const server = app.listen(8091);

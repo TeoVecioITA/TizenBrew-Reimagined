@@ -12,7 +12,7 @@ To install TizenBrew Installer, you'll need a PC or a mobile device. Since Samsu
 
 ## TizenBrew Installer Desktop
 
-TizenBrew Installer Desktop is TizenBrew Installer on your PC or (Android only) mobile device. Download the latest release from the [releases section](https://github.com/reisxd/TizenBrewInstaller/releases/latest).
+TizenBrew Installer Desktop is TizenBrew Installer on your PC or (Android only) mobile device. On Windows, start the **TizenBrew Reimagined** app: it starts the installer service, opens the browser automatically, and stays available to reopen the installer or stop the service. The upstream project’s packaged builds are in its [releases section](https://github.com/reisxd/TizenBrewInstaller/releases/latest).
 
 ### Guided TV setup
 
