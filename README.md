@@ -1,84 +1,207 @@
 <div align="center">
-  <img src="docs/assets/hero.svg" alt="TizenBrew Reimagined — a simpler way to set up TizenBrew" width="100%" />
+  <img src="docs/assets/hero.webp" alt="TizenBrew Reimagined: the installer's home page and its Marketplace" width="100%" />
+  <br /><br />
+  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined.exe"><img src="https://img.shields.io/badge/Download_for_Windows-2563eb?style=for-the-badge" alt="Download for Windows" /></a>
   <br />
-  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/stargazers"><img src="https://img.shields.io/github/stars/TeoVecioITA/TizenBrew-Reimagined?style=for-the-badge&logo=github&color=818cf8" alt="GitHub stars" /></a>
-  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/network/members"><img src="https://img.shields.io/github/forks/TeoVecioITA/TizenBrew-Reimagined?style=for-the-badge&logo=github&color=22d3ee" alt="GitHub forks" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/TeoVecioITA/TizenBrew-Reimagined?style=for-the-badge&color=34d399" alt="License" /></a>
+  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest"><img src="https://img.shields.io/github/v/release/TeoVecioITA/TizenBrew-Reimagined?style=flat-square&color=22d3ee&label=version" alt="Latest version" /></a>
+  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/stargazers"><img src="https://img.shields.io/github/stars/TeoVecioITA/TizenBrew-Reimagined?style=flat-square&color=818cf8" alt="GitHub stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/TeoVecioITA/TizenBrew-Reimagined?style=flat-square&color=34d399" alt="License" /></a>
   <br /><br />
-  <strong>Install TizenBrew and community apps on Samsung Tizen TVs—with a desktop launcher and a walkthrough built for first-timers.</strong>
+  <strong>Put TizenBrew and community apps on your Samsung TV, with a guide made for people who have never done it before.</strong>
   <br /><br />
-  <a href="#-get-started">Get started</a> · <a href="#-product-tour">Product tour</a> · <a href="#-the-guided-setup">Guided setup</a> · <a href="https://discord.gg/m2P7v8Y2qR">Community support</a>
+  <a href="#-download">Download</a> · <a href="#-a-look-inside">A look inside</a> · <a href="#-the-guide">The guide</a> · <a href="#-something-not-working">Help</a> · <a href="https://discord.gg/m2P7v8Y2qR">Discord</a>
 </div>
 
-## ✨ What is TizenBrew Reimagined?
+## 🚀 Download
 
-TizenBrew Reimagined is a community fork of [TizenBrew Installer](https://github.com/reisxd/TizenBrewInstaller) focused on making setup clearer and less intimidating. It keeps the original installer workflow and adds a refreshed desktop experience, a guided TV setup, and a language picker.
+1. Download **[TizenBrew-Reimagined.exe](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined.exe)** for Windows (64-bit). It is one file: nothing to install, and Node.js is built in.
+2. Open it. A small window starts the installer, and the page opens in your browser.
+3. Follow the [guide](#-the-guide), here or in the program.
 
-Use it to connect a Samsung TV to the installer, install TizenBrew, and install compatible community apps. TVs on Tizen 7 and newer may also need a Samsung certificate to sign packages.
+> The file is not signed with a paid certificate, so Windows may say **"Windows protected your PC"**. If you downloaded it from this page, choose **More info**, then **Run anyway**.
 
-## 🖥️ Product tour
+You need a **Samsung TV with Tizen 3.0 or newer** (2017 models or later), its remote, and a computer on the **same home network**. No USB drive.
 
-### Connect your TV
+On macOS, Linux or Android? [Run it from source](#-run-it-from-source).
 
-Enter the TV’s network IP, connect, and continue from a focused installer screen. The TV IP is different from the computer IP used in Developer Mode; the walkthrough explains where each one goes.
+## ✨ What is it?
 
-<p align="center"><img src="docs/assets/desktop-preview.svg" alt="Illustrated preview of the TizenBrew desktop connection screen" width="88%" /></p>
-<p align="center"><sub>Installer interface preview · the TV and computer must be on the same network.</sub></p>
+[TizenBrew](https://github.com/reisxd/TizenBrew) lets you use community apps on a Samsung TV, such as TizenTube. TizenBrew Reimagined is the program that puts it there: a community fork of [TizenBrew Installer](https://github.com/reisxd/TizenBrewInstaller) with a new interface, a step-by-step guide and tools for everything that comes after the first install.
 
-### Follow the walkthrough
+| | |
+| --- | --- |
+| 📡 **Finds your TV** | Shows the address to enter on the TV, then looks for the TV by itself. |
+| 🧭 **Guides you** | Seven small steps with drawings, also for people who have never opened Developer Mode. |
+| 🛍️ **Marketplace** | Community apps with their logos, installed with one click or one after another in a queue. |
+| 📱 **My apps** | See, update and remove the apps you added to the TV. |
+| 💬 **Clear errors** | Says what happened and what to do, instead of `install failed[118, -11]`. |
+| 🔑 **Certificate backup** | Keep updating your apps when you change computers. |
+| 🌍 **Seven languages** | English, Français, Italiano, Nederlands, Српски, Türkçe, Tiếng Việt. |
 
-The seven-part guide breaks setup into small actions. Each instruction includes a numbered cue, an icon, and a visual diagram. Progress stays in the current browser session.
+## 👀 A look inside
 
-<p align="center"><img src="docs/assets/guide-preview.svg" alt="Illustrated preview of the step-by-step TizenBrew setup guide" width="88%" /></p>
-<p align="center"><sub>Guide interface preview · TV menus vary by Samsung model and software version.</sub></p>
+<sub>These are screenshots of version 2.0.0, connected to a simulated TV.</sub>
 
-### A small Windows app, then your browser
+### Connect
 
-The Windows launcher has an app icon, starts the local installer service in the background, and opens the installer in your default browser. Keep the launcher open while using the installer; you can minimize it, reopen the page, or stop a service it started.
+The page shows the address of your computer, ready to copy onto the TV, and warns you if the computer has more than one network. While you restart the TV, the program looks for it and offers a **Connect** button as soon as it is ready. TVs you have already used stay in the list.
 
-## 🧭 The guided setup
+<p align="center"><img src="docs/assets/screenshot-connect.webp" alt="The connection page: a TV was found and is ready to connect, next to the address of this computer" width="90%" /></p>
 
-Open **Follow the setup guide** from the installer. It walks through:
+### Install
 
-1. 📶 Preparing the TV and computer on the same network.
-2. 🛠️ Enabling Developer Mode and entering the **computer’s** IPv4 address as **Host PC IP**.
-3. 🔄 Fully restarting the TV so the setting takes effect.
-4. 📺 Finding the **TV’s** network IP and connecting from the installer.
-5. 📦 Installing TizenBrew and completing the Samsung certificate prompt when needed.
-6. 🏠 Optionally setting Host PC IP to `127.0.0.1` for local TV apps.
-7. 🧩 Optionally installing other apps from GitHub.
+TizenBrew, any Tizen app published on GitHub, or a `.wgt` or `.tpk` file you already have.
 
-> **Two IP addresses, two jobs:** Developer Mode’s **Host PC IP** is the computer’s address. The installer’s **TV IP address** field is the TV’s address. The guide shows how to find each one.
+<p align="center"><img src="docs/assets/screenshot-home.webp" alt="The home page with the cards to install TizenBrew Installer, TizenBrew, an app from GitHub or a file" width="90%" /></p>
 
-## 🌍 Languages
+### Discover apps in the Marketplace
 
-The app can use the TV or browser language automatically. You can also choose a language from the header and the choice is remembered in that browser.
+**Install** puts an app on the TV with one click. **More details** opens its project page. Apps that need a newer TV say so before you try. Choose others while one is installing and they join the **queue**, which waits for you if the TV or the internet drops.
 
-**English · Français · Italiano · Nederlands · Srpski · Türkçe · Tiếng Việt**
+<p align="center"><img src="docs/assets/screenshot-marketplace.webp" alt="The Marketplace with categories, search and app cards" width="90%" /></p>
 
-## 🚀 Get started
+> [!IMPORTANT]
+> The packages are made available by the community, not by us, and we take no responsibility for any risk related to them. The Marketplace is only a simple way to install them.
 
-### Windows launcher
+The program checks the signature of the catalog and the SHA-256 of every package before it installs anything. App catalog by [Apps2Samsung community packages](https://github.com/Apps2Samsung/tizen-community-packages), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Build the launcher from this repository on Windows with PowerShell. It creates `client/dist/TizenBrew-Reimagined-App.exe` with the service embedded and an app icon.
+### Keep your apps up to date
 
-```powershell
-git clone https://github.com/TeoVecioITA/TizenBrew-Reimagined.git
-cd TizenBrew-Reimagined
-cd client/services/tizenbrew-installer-service
-npm install
-cd ../../ui
-npm install --force
-cd ../..
-npm install --no-save @yao-pkg/pkg
-powershell -ExecutionPolicy Bypass -File .\build-windows-app.ps1
-```
+**My apps** lists what you added to the connected TV and shows when there is a new version. Update one, update all, or remove what you no longer use.
 
-Launch `client/dist/TizenBrew-Reimagined-App.exe`. It opens the local installer in your default browser. The packaged app does not require you to install Node.js separately.
+<p align="center"><img src="docs/assets/screenshot-my-apps.webp" alt="My apps: five apps on the TV, two with a new version" width="90%" /></p>
 
-### Run the desktop installer from source
+### Understand what went wrong
 
-For other desktop environments or Android with Termux, install Node.js and Git first, then build the UI and service:
+Every known problem has its own explanation, with the steps to solve it and, when possible, a button that does it for you.
+
+<p align="center"><img src="docs/assets/screenshot-error.webp" alt="A message explaining that the TV has a version signed with another certificate, and how to solve it" width="90%" /></p>
+
+### Look after everything else
+
+<p align="center"><img src="docs/assets/screenshot-tools.webp" alt="The tools: certificate, saved TVs, diagnostics and version" width="90%" /></p>
+
+- **Certificate:** a TV refuses updates signed with a different certificate than the first install. Save yours in a password-protected file before you change computers. Nobody can recover that password.
+- **Your TVs:** give each one a name and connect with one click.
+- **Diagnostics:** a report to copy when you ask for help. Your name, email address, passwords and certificates are left out; read it before you send it.
+- **Version:** tells you when a new release is out. You decide when to download it.
+
+## 🧭 The guide
+
+The same guide is in the program, where it remembers the step you are on. Written by Teoz; the [original is on Notion](https://app.notion.com/p/TizenBrew-Guide-30437864d8618033bb03e818e894fd5c).
+
+<p align="center"><img src="docs/assets/screenshot-guide.webp" alt="The guide in the program, with its seven steps" width="90%" /></p>
+
+There are **two addresses**, and swapping them is the most common mistake:
+
+<p align="center"><img src="docs/assets/guide/ip-map.webp" alt="The computer's IP goes on the TV, in Host PC IP. The TV's IP goes on the computer, in the installer." width="70%" /></p>
+
+### 1. Find your computer's IP address
+
+1. Put the TV and the computer on the same network, by Wi-Fi or cable. Guest Wi-Fi often stops devices from seeing each other.
+2. Open the program and note the **IP address of this computer**.
+
+### 2. Turn on Developer Mode on the TV
+
+1. On the TV press **Home**, open **Apps**, then the app settings. Look for a gear, "Settings" or "View all apps installed".
+2. Press **1 2 3 4 5** on the remote. If it has no number buttons, use its on-screen keypad.
+3. Switch **Developer Mode** to **On**.
+4. Enter your **computer's IP** in **Host PC IP**, then choose **OK**.
+
+<p align="center">
+  <img src="docs/assets/guide/apps.webp" alt="Apps, then Settings" width="32%" />
+  <img src="docs/assets/guide/code.webp" alt="1 2 3 4 5 on the remote opens Developer Mode" width="32%" />
+  <img src="docs/assets/guide/host-pc.webp" alt="Developer Mode on, with the computer's address in Host PC IP" width="32%" />
+</p>
+
+### 3. Note the TV's IP, then restart it
+
+1. In the TV's network settings, write down its **IP address**.
+2. **Hold Power** on the remote until the Samsung logo appears. Keep holding when the screen goes dark: a quick press only puts the TV on standby, and that is not enough.
+
+<p align="center">
+  <img src="docs/assets/guide/tv-network.webp" alt="The TV's address in its network settings" width="40%" />
+  <img src="docs/assets/guide/power.webp" alt="Hold Power until the Samsung logo appears" width="40%" />
+</p>
+
+### 4. Connect
+
+If the TV appears in the program, choose **Connect**. Otherwise enter the **TV's IP** and choose **Connect to TV**.
+
+### 5. Install TizenBrew
+
+1. Choose **Install TizenBrew Installer**. If you are asked to allow a certificate to be created, answer Yes.
+2. On Tizen 7 or newer, sign in to your Samsung account on the page that opens. A black page is normal: it can take a few minutes. Wait until it says it has finished, then close it.
+3. If you had to sign in, choose **Install TizenBrew Installer** again: the first time only created the certificate.
+4. Choose **Install TizenBrew** and wait for it to finish.
+
+> [!TIP]
+> Use the same computer for future installs, or [back up the certificate](#look-after-everything-else).
+
+### 6. Install more apps (optional)
+
+Do it now, while the TV is connected: from the **Marketplace**, from GitHub, or from a file. TizenTube is already inside TizenBrew.
+
+### 7. Point the TV back to itself
+
+TizenTube only works with this setting. Open the Developer Mode panel again as in step 2, change **Host PC IP** to `127.0.0.1`, and restart the TV by holding Power. The program's **final check** follows these last steps with you.
+
+<p align="center">
+  <img src="docs/assets/guide/host-local.webp" alt="Host PC IP set to 127.0.0.1" width="36%" />
+  <img src="docs/assets/screenshot-final-check.webp" alt="The final check on the home page of the program" width="54%" />
+</p>
+
+- Is your TV set to a right-to-left language? Enter `1.0.0.127` instead.
+- To install apps later, put your computer's IP back in Host PC IP and restart the TV. When you have finished, go back to `127.0.0.1` and restart again.
+
+<sub>The drawings are simplified. Menu names and positions vary by TV model and software version.</sub>
+
+## 🛟 Something not working?
+
+<details>
+<summary><strong>The TV doesn't connect</strong></summary>
+
+Nearly always it is a swapped address or a TV that was not fully restarted.
+
+- On the TV, check that Host PC IP is the address of this computer. It can change. With more than one network adapter, use the one in use.
+- If Host PC IP is `127.0.0.1`, the TV only listens to itself. Put your computer's IP back.
+- In the program, check that you entered the TV's IP, not the computer's.
+- Restart the TV by holding Power until the Samsung logo appears.
+- Check that both are on the same network, not on guest Wi-Fi, and turn off any VPN on the computer.
+- Still nothing? Unplug the TV for 30 seconds, plug it back in and try again.
+
+</details>
+
+<details>
+<summary><strong>"Author certificate not match"</strong></summary>
+
+The TV already has this app, signed with another certificate, for example one made on another computer. Even with the same Samsung account, a new certificate has a new key, so the TV refuses the update.
+
+- If you have a backup of the first certificate, restore it in **Tools**, then install again.
+- Otherwise choose **Remove old version and reinstall** in the message. This also erases the app's data and the modules you added.
+
+</details>
+
+<details>
+<summary><strong>The Samsung sign-in page is black</strong></summary>
+
+That is normal: the page is working. Leave it open until it says it has finished, close it, and start the install again.
+
+</details>
+
+<details>
+<summary><strong>The TizenTube shortcut is missing</strong></summary>
+
+- Check that Host PC IP is `127.0.0.1` and that you fully restarted the TV afterwards.
+- Open TizenBrew on the TV, go to **Module Manager** and add `@foxreis/tizentube`, then go back to the Home screen.
+
+</details>
+
+Still stuck? Open **Tools**, prepare the **diagnostics** report and ask on the [TizenBrew Discord](https://discord.gg/m2P7v8Y2qR).
+
+## 🧑‍💻 Run it from source
+
+On macOS, Linux, or Android with Termux, install Node.js and Git first (on Termux: `pkg install nodejs git`).
 
 ```sh
 git clone https://github.com/TeoVecioITA/TizenBrew-Reimagined.git
@@ -91,32 +214,41 @@ npm run build
 node .
 ```
 
-Open `http://localhost:8091` in a browser. On Android/Termux, install Node.js and Git with `pkg install nodejs git` first.
+Then open `http://localhost:8091` in a browser. `npm test` in the service's folder runs the tests with a simulated TV.
 
-## ✅ Before you begin
+<details>
+<summary><strong>Build the Windows app</strong></summary>
 
-- A Samsung TV running Tizen 3.0 or newer (2017 models or newer, according to the upstream guide).
-- A computer and TV connected to the same local network. Guest Wi-Fi may prevent them from communicating.
-- Developer Mode enabled on the TV.
-- For Tizen 7+, access to a Samsung account may be needed to create the signing certificate.
+In PowerShell. The result is `client/dist/TizenBrew-Reimagined.exe`.
 
-## 🧰 Troubleshooting
+```powershell
+git clone https://github.com/TeoVecioITA/TizenBrew-Reimagined.git
+cd TizenBrew-Reimagined/client/services/tizenbrew-installer-service
+npm install
+cd ../../ui
+npm install --force
+cd ..
+npm install --no-save @yao-pkg/pkg
+powershell -ExecutionPolicy Bypass -File .\build-windows-app.ps1
+```
 
-| What you see | What to check |
-| --- | --- |
-| Installer stays disconnected | Confirm the TV is on, both devices share the same non-guest network, and the installer has the TV’s current network IP. |
-| SDB connection error | In Developer Mode, Host PC IP must be the computer’s local IPv4 address. Hold the TV remote’s Power button until the Samsung logo appears to perform a full restart. |
-| Installer connects, but an install fails | Keep the TV awake, read the installer notification, and on Tizen 7+ complete the Samsung certificate sign-in when prompted. |
-| A TV menu looks different | Samsung menu names vary by model and software version. Follow the closest matching option in the guide and ask in the community if you get stuck. |
+</details>
 
-## 💬 Community and credits
+<details>
+<summary><strong>Publish a new version</strong></summary>
 
-- Questions and setup help: [TizenBrew Discord](https://discord.gg/m2P7v8Y2qR)
-- Original project and installer workflow: [reisxd/TizenBrewInstaller](https://github.com/reisxd/TizenBrewInstaller)
-- TizenBrew app: [reisxd/TizenBrew](https://github.com/reisxd/TizenBrew)
+1. Raise `version` in `client/services/tizenbrew-installer-service/package.json` and `package-lock.json`.
+2. If you like, write the release notes in `docs/releases/vX.Y.Z.md`.
+3. Push a tag with the same number, such as `v2.0.1`. GitHub Actions tests the service, builds `TizenBrew-Reimagined.exe` and publishes the release.
 
-TizenBrew Reimagined is an independent community fork. TizenBrew Installer and TizenBrew are maintained by their respective upstream contributors.
+Programs that are already installed notice the new release by themselves.
 
-## 📄 License
+</details>
 
-See [LICENSE](LICENSE).
+## 💬 Credits
+
+- Original installer: [reisxd/TizenBrewInstaller](https://github.com/reisxd/TizenBrewInstaller)
+- TizenBrew: [reisxd/TizenBrew](https://github.com/reisxd/TizenBrew)
+- App catalog: [Apps2Samsung/tizen-community-packages](https://github.com/Apps2Samsung/tizen-community-packages)
+
+TizenBrew Reimagined is an independent community fork. It is not affiliated with Samsung. See the [license](LICENSE).
