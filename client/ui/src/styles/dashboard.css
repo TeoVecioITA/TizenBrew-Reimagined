@@ -178,7 +178,7 @@
 .dash-icon { width: 20px; height: 20px; flex: 0 0 auto; }
 .dash-icon-label { margin: 0 5px 0 7px; }
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 621px) {
     .dash-icon-button[data-tip]::after {
         position: absolute;
         top: 100%;
@@ -278,6 +278,8 @@
 .dash-grid > .dash-section { width: 100%; margin: 20px 8px 4px; }
 .dash-grid.dash-grid-tv > * { width: calc(33.33% - 16px); }
 .dash-section { color: #cbd5e1; font-size: 1.0625em; font-weight: 650; }
+.dash-grid > .dash-tip { display: flex; width: calc(100% - 16px); align-items: flex-start; border: 1px solid rgba(251, 191, 36, .32); border-radius: 14px; background: rgba(120, 80, 10, .16); padding: 12px 16px; color: #f3e3bd; font-size: .9em; line-height: 1.5; }
+.dash-tip svg { width: 1.5em; height: 1.5em; flex: 0 0 auto; margin-right: 12px; color: #fcd34d; }
 
 .dash-card {
     position: relative;
@@ -484,18 +486,23 @@ a.dash-help:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
     .dash-grid.dash-grid-tv > * { width: auto; margin: 0; }
     .dash-grid.dash-grid-tv > * { grid-column: span 4; }
     .dash-grid > .dash-section { grid-column: 1 / -1; width: auto; margin: 14px 0 0; }
+    .dash-grid > .dash-tip { grid-column: 1 / -1; width: auto; }
     .dash-span-5 { grid-column: span 5; }
     .dash-span-6 { grid-column: span 6; }
     .dash-span-7 { grid-column: span 7; }
 }
 
-@media (max-width: 1180px) {
-    .dash-icon-label,
+/* The state of the TV has to stay readable: first the language gets shorter, then the buttons lose their labels. */
+@media (max-width: 1400px) {
     .dash-language-name { display: none; }
     .dash-language-code { display: inline; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1270px) {
+    .dash-icon-label { display: none; }
+}
+
+@media (max-width: 980px) {
     .dash-header-inner { height: 104px; flex-wrap: wrap; align-content: center; justify-content: space-between; padding: 0 16px; }
     .dash-header-status { order: 3; flex: 0 0 100%; justify-content: flex-start; margin-top: 10px; padding: 0; }
     .dash-pill { height: 30px; }
@@ -513,7 +520,7 @@ a.dash-help:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
     .dash-panel { margin: 20px auto 48px; padding: 22px; }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
     .dash-header-inner { padding: 0 12px; }
     .dash-header-logo img { height: 28px; }
     .dash-header-actions > * + * { margin-left: 4px; }
@@ -531,10 +538,21 @@ a.dash-help:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
     .dash-help-action { flex: 0 0 100%; margin: 12px 0 0; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 455px) {
     /* The logo next to it also leads home. */
     .dash-header-actions > :first-child { display: none; }
     .dash-header-actions > :nth-child(2) { margin-left: 0; }
+}
+
+@media (max-width: 410px) {
+    /* Only the mug of the logo: the name does not fit next to the buttons. */
+    .dash-header-logo img { width: 24px; object-fit: cover; object-position: left center; }
+}
+
+@media (max-width: 340px) {
+    .dash-icon-button { min-width: 33px; }
+    .dash-language-trigger { padding: 0 5px; }
+    .dash-header-actions > * + * { margin-left: 3px; }
 }
 
 @keyframes dash-spin { to { transform: rotate(360deg); } }

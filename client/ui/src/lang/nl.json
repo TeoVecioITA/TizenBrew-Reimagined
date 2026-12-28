@@ -376,6 +376,7 @@
         "about": "Over"
     },
     "dashboard": {
+        "githubTip": "Tip: installeren via een GitHub-link kan soms mislukken. Download in dat geval zelf het .wgt-bestand en laad het met “$t(installer.selectToInstall)”.",
         "connectedTo": "Verbonden met de tv op {{ip}}",
         "title": "Wat wil je installeren?",
         "orderHint": "Eerste keer? Installeer eerst TizenBrew Installer en daarna TizenBrew.",
@@ -408,11 +409,13 @@
             "notConnected": "Verbind eerst met de tv via de startpagina."
         },
         "file": {
-            "description": "Heb je al een app gedownload? Kies het .wgt- of .tpk-bestand of sleep het hierheen.",
-            "action": "Bestand kiezen",
-            "drop": "Laat het bestand los om het te installeren.",
+            "description": "Heb je al apps gedownload? Kies een of meer .wgt- of .tpk-bestanden of sleep ze hierheen.",
+            "action": "Bestanden kiezen",
+            "drop": "Laat de bestanden los om ze te installeren.",
             "wrongType": "Dit bestand kan niet worden geïnstalleerd. Kies een .wgt- of .tpk-bestand.",
-            "unreadable": "Het bestand is leeg of kan niet worden gelezen. Download het opnieuw en probeer het nog eens."
+            "unreadable": "Het bestand is leeg of kan niet worden gelezen. Download het opnieuw en probeer het nog eens.",
+            "tooMany": "Kies maximaal {{max}} bestanden tegelijk.",
+            "skipped": "Overgeslagen: {{files}}. Alleen volledige .wgt- en .tpk-bestanden kunnen worden geïnstalleerd."
         },
         "usb": {
             "description": "Installeer een .wgt- of .tpk-bestand van een USB-stick die in de tv zit.",
@@ -480,7 +483,8 @@
             "close": "Sluiten",
             "notNow": "Niet nu",
             "understood": "OK",
-            "openTools": "Hulpmiddelen openen"
+            "openTools": "Hulpmiddelen openen",
+            "openDownload": "Downloadpagina openen"
         },
         "signInAgainNote": "Je huidige certificaat blijft staan tot opnieuw inloggen is gelukt. Het installatieprogramma houdt waar mogelijk dezelfde sleutel, zodat je eerder geïnstalleerde apps nog kunt updaten.",
         "removed": {
@@ -508,7 +512,11 @@
         "queueDoneWithErrors": "De wachtrij is klaar. Geïnstalleerd: {{count}}, mislukt: {{failed}}. In de lijst zie je waarom.",
         "newVersion": "Versie {{version}} van TizenBrew Reimagined is beschikbaar.",
         "backupCreated": "Back-up gemaakt. Bewaar het bestand ergens anders dan op deze computer en onthoud het wachtwoord.",
-        "backupRestored": "Certificaat hersteld. Je kunt de apps die je ermee hebt geïnstalleerd weer updaten."
+        "backupRestored": "Certificaat hersteld. Je kunt de apps die je ermee hebt geïnstalleerd weer updaten.",
+        "report": {
+            "text": "Lukt het nog steeds niet?",
+            "action": "Meld het op GitHub, al ingevuld"
+        }
     },
     "signing": {
         "title": "Log in bij Samsung om door te gaan",
@@ -1141,6 +1149,25 @@
             "action": "Verwijderen",
             "title": "{{app}} verwijderen?",
             "confirm": "Van de tv verwijderen"
+        }
+    },
+    "project": {
+        "issue": {
+            "title": "Meld een probleem",
+            "text": "Werkt er iets niet, of heb je een idee? Open een issue op GitHub."
+        },
+        "support": {
+            "title": "Steun het project gratis",
+            "text": "Ik vraag nergens om. Bekijk hoe je kunt helpen.",
+            "dialogTitle": "Steun het project, gratis",
+            "message": "Ik vraag nergens om. Ik vind het gewoon leuk om bepaalde procedures te moderniseren en eenvoudiger te maken voor mensen die hier nieuw in zijn.",
+            "ways": "Heb je er iets aan gehad en wil je iets terugdoen? Een ster op GitHub of het delen van de link is meer dan genoeg. Allebei gratis.",
+            "star": "Geef een ster op GitHub",
+            "copy": {
+                "idle": "Kopieer de link",
+                "copied": "Link gekopieerd",
+                "failed": "Kopiëren mislukt"
+            }
         }
     }
 }

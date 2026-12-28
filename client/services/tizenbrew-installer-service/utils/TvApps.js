@@ -110,8 +110,11 @@ function describeApps(listed, records, catalog, releases) {
         if (!record && !files.length && !own(app.packageId) && (app.isFromStore || !app.isRemovable)) return;
 
         // Several files can have the same package ID. Without a record nobody knows which one is installed.
+        // An app that was installed from a file is the one of the marketplace when the file is the same or the only one.
+        const isFromFile = record && !record.marketFile && !record.repo && !own(app.packageId);
         const entry = record && record.marketFile ? files.filter(item => item.file === record.marketFile)[0]
-            : !record && files.length === 1 ? files[0] : null;
+            : isFromFile && record.sha256 && files.filter(item => item.sha256 === record.sha256)[0]
+            || (!record || isFromFile) && files.length === 1 && files[0] || null;
         const repo = record && record.repo || !entry && own(app.packageId) && own(app.packageId).repo || null;
         const isRecorded = record && (!record.version || !app.version || record.version === app.version);
         let update = null;

@@ -1,17 +1,21 @@
 name: Build and release TizenBrew Reimagined
 
-# A tag such as v2.0.1 builds the Windows app and publishes it. The tag has to match the service's version,
-# because the app compares its own version with the latest release.
+# A tag such as v2.1.0 builds the app for every system and publishes it. The tag has to match the service's
+# version, because the app compares its own version with the latest release.
+# Started by hand, or from a branch such as build/2.1.0, it only builds and tests: nothing is published.
 on:
   push:
     tags:
       - 'v*.*.*'
+    branches:
+      - 'build/**'
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  windows:
     runs-on: windows-latest
     defaults:
       run:
@@ -24,6 +28,7 @@ jobs:
           node-version: 22
 
       - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
         run: |
           $version = (Get-Content client/services/tizenbrew-installer-service/package.json -Raw | ConvertFrom-Json).version
           if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "The tag is $env:GITHUB_REF_NAME, but the version is $version." }
@@ -44,14 +49,79 @@ jobs:
         working-directory: client/services/tizenbrew-installer-service
         run: npm test
 
-      - name: Build TizenBrew-Reimagined.exe
+      - name: Build TizenBrew-Reimagined_Windows_x64.exe
         run: ./client/build-windows-app.ps1
+
+      - name: Test the packaged service
+        run: node client/test-packaged-app.js client/dist/TizenBrewInstaller.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: client/dist/TizenBrew-Reimagined_Windows_x64.exe
+          if-no-files-found: error
+
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, target: node22-macos-arm64, name: MacOS_arm64 }
+          - { os: macos-15-intel, target: node22-macos-x64, name: MacOS_x64 }
+          - { os: ubuntu-latest, target: node22-linux-x64, name: Linux_x64 }
+          - { os: ubuntu-24.04-arm, target: node22-linux-arm64, name: Linux_arm64 }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the service's packages
+        working-directory: client/services/tizenbrew-installer-service
+        run: npm install
+
+      - name: Install the interface's packages
+        working-directory: client/ui
+        run: npm install --force
+
+      - name: Install the packager
+        working-directory: client
+        run: npm install --no-save @yao-pkg/pkg
+
+      - name: Test the service
+        working-directory: client/services/tizenbrew-installer-service
+        run: npm test
+
+      - name: Build and test the app
+        run: bash client/build-unix-app.sh ${{ matrix.target }} ${{ matrix.name }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: client/dist/TizenBrew-Reimagined_${{ matrix.name }}.*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, unix]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
 
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $notes = "docs/releases/$env:GITHUB_REF_NAME.md"
-          $text = if (Test-Path $notes) { @('--notes-file', $notes) } else { @('--generate-notes') }
-          gh release create $env:GITHUB_REF_NAME client/dist/TizenBrew-Reimagined.exe --title "TizenBrew Reimagined $env:GITHUB_REF_NAME" @text
-          if ($LASTEXITCODE -ne 0) { throw 'The release could not be created.' }
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          if [ -f "$notes" ]; then text=(--notes-file "$notes"); else text=(--generate-notes); fi
+          gh release create "$GITHUB_REF_NAME" files/* --title "TizenBrew Reimagined $GITHUB_REF_NAME" "${text[@]}"

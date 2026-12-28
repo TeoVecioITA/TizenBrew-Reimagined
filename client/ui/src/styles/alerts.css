@@ -101,6 +101,13 @@
 .alert-notice-danger { border-color: rgba(251, 113, 133, .36); background: rgba(190, 18, 60, .16); color: #fecdd3; }
 .alert-notice-danger svg { color: #fda4af; }
 
+
+.alert-report { display: flex; align-items: flex-start; margin: 1rem 0 0; color: #a5b4cb; font-size: .85rem; line-height: 1.5; }
+.alert-report svg { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; margin: .12rem .55rem 0 0; }
+.alert-report a { color: #67e8f9; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.alert-report a:hover { color: #a5f3fc; }
+.alert-report a:focus-visible { border-radius: 4px; outline: 2px solid #38bdf8; outline-offset: 2px; }
+
 .alert-details { margin: 1rem 0 0 -.5rem; }
 .alert-details-box { margin: .4rem 0 0 .5rem; padding: .85rem; border: 1px solid rgba(100, 116, 139, .32); border-radius: .85rem; background: rgba(2, 6, 23, .55); }
 .alert-details-box code { color: #93c5fd; font-size: .78rem; font-weight: 700; }

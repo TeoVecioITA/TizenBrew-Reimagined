@@ -7,6 +7,7 @@ import { isTv } from '../useInstaller.js';
 import AppLogo from './AppLogo.jsx';
 import VariantPicker from './VariantPicker.jsx';
 import { categoryName, formatSize, isTooNew } from './catalog.js';
+import CategoryIcon from './CategoryIcon.jsx';
 
 const knownFlags = ['root', 'closed-source', 'self-updating', 'paid', 'freemium'];
 
@@ -61,7 +62,7 @@ function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queu
 
             {app.category && (
                 <p className="market-card-category">
-                    <span className="market-dot" style={{ backgroundColor: app.category.color }} />
+                    <CategoryIcon id={app.category.id} color={app.category.color} />
                     {categoryName(t, app.category)}
                 </p>
             )}

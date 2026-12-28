@@ -144,3 +144,25 @@ test('diagnostics tell the version and hide the home folder', async t => {
     assert.match(text, /Error: \[AUTHOR_CERT_MISMATCH\]/);
     assert.ok(!text.includes(home) && !text.includes('Mario') && !text.includes('secret-id'));
 });
+
+test('installs several files of this computer one after another', async t => {
+    const { client, tv } = await setUp(t, {});
+    await client.connect();
+    const add = async (id, packageId) => client.send(Events.InstallQueue, { action: 'upload', id, label: `${packageId}.wgt`, data: await createWgt(packageId) });
+    await add('upload:1', 'FromFile01');
+    await add('upload:2', PACKAGE_ID);
+    await add('upload:3', 'FromFile03');
+    client.send(Events.InstallQueue, { action: 'add', files: ['upload:1', 'upload:2', 'upload:gone', 'upload:3'].map(file => ({ file, label: file })) });
+    const codes = [];
+    for (let i = 0; i < 4; i++) codes.push((await client.result()).payload.code || 'ok');
+    assert.deepStrictEqual(codes, ['ok', 'AUTHOR_CERT_MISMATCH', 'PACKAGE_INVALID', 'ok']);
+    const job = await client.next(Events.JobState);
+    assert.deepStrictEqual([job.uploadId, job.label, job.marketFile], ['upload:3', 'FromFile03.wgt', undefined]);
+    assert.deepStrictEqual((await client.next(Events.InstallQueue)).items.map(item => item.state), ['done', 'failed', 'failed', 'done']);
+    assert.deepStrictEqual([tv.installed.FromFile01, tv.installed.FromFile03], ['current', 'current']);
+
+    // The refused file is still there, so it can be repeated without choosing it again.
+    client.send(Events.UninstallPackage, { packageId: PACKAGE_ID, reinstall: true });
+    assert.strictEqual((await client.result()).payload.response, 0);
+    assert.deepStrictEqual((await client.next(Events.InstallQueue)).items.map(item => item.state), ['done', 'done', 'failed', 'done']);
+});

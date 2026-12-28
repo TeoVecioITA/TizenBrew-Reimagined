@@ -9,6 +9,7 @@ import { homePath, isTv, keepNativeKeys, marketCard, useInstaller } from '../com
 import { Events, connectFirstNotice } from '../components/WebSocketClient.js';
 import AppCard from '../components/market/AppCard.jsx';
 import { DetailsDialog, RootDialog } from '../components/market/MarketDialogs.jsx';
+import CategoryIcon from '../components/market/CategoryIcon.jsx';
 import { categoryName, formatDate, searchApps, sortApps } from '../components/market/catalog.js';
 import { useMarket } from '../components/market/useMarket.js';
 import '../styles/dashboard.css';
@@ -349,7 +350,7 @@ function Catalog({ catalog, tvVersion }) {
                         aria-pressed={category === chip.id ? 'true' : 'false'}
                         onClick={() => changeCategory(chip.id)}
                     >
-                        {chip.color && <span className="market-dot" style={{ backgroundColor: chip.color }} />}
+                        <CategoryIcon id={chip.id} color={chip.color} />
                         <span>{chip.name}</span>
                         <span className="market-chip-count">{chip.count}</span>
                     </FocusButton>

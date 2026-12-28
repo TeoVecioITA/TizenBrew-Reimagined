@@ -13,9 +13,12 @@ const request = require('../utils/HttpClient.js');
 
 const REQUIRE = `--require ${JSON.stringify(path.join(__dirname, 'stubMarket.js').replace(/\\/g, '/'))}`;
 
+let marketFolder;
+
 async function setUpMarket(t, tvOptions, apps) {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'tbi-market-'));
     t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
+    marketFolder = folder;
     const assets = [];
     const entries = [];
     for (const app of apps) {
@@ -24,7 +27,7 @@ async function setUpMarket(t, tvOptions, apps) {
         assets.push({
             name: app.file, size: content.length, digest: `sha256:${crypto.createHash('sha256').update(content).digest('hex')}`,
             browser_download_url: `https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1/${app.file}`,
-            required_version: app.requires || '3.0', package_version: '1.0.0', package_id: app.packageId || 'MarketApp1'
+            required_version: app.requires || '3.0', package_version: app.version || '1.0.0', package_id: app.packageId || 'MarketApp1'
         });
         entries.push({ file: app.file, name: app.name, description: 'Test', category: 'other', group: null, variant: 'x', repo: 'owner/app', host: 'github' });
     }
@@ -185,4 +188,25 @@ test('installs a queue of apps and goes on after a refused one', async t => {
     const one = apps.filter(app => app.packageId === 'MarketApp1')[0];
     assert.deepStrictEqual([one.source, one.update], ['market', null]);
     assert.strictEqual(updatesKnown, true);
+});
+
+test('a marketplace app that was installed from a file gets its updates', async t => {
+    const { client } = await setUpMarket(t, {}, [{ file: 'App.wgt', name: 'My App', version: '1.2.0' }]);
+    await client.connect();
+    const installAndList = async data => {
+        client.send(Events.InstallFile, { data, label: 'downloaded.wgt' });
+        assert.strictEqual((await client.result()).payload.response, 0);
+        client.send(Events.MyApps);
+        return (await client.next(Events.MyApps)).apps.filter(app => app.packageId === 'MarketApp1')[0];
+    };
+    const older = Buffer.from(await createWgt('MarketApp1'), 'base64');
+    older.writeUInt16LE(older.readUInt16LE(10) ^ 1, 10);
+    assert.deepStrictEqual((await installAndList(older.toString('base64'))).update, { marketFile: 'App.wgt', version: '1.2.0' });
+    client.send(Events.InstallPackage, { marketFile: 'App.wgt' });
+    assert.strictEqual((await client.result()).payload.response, 0);
+    client.send(Events.MyApps);
+    assert.strictEqual((await client.next(Events.MyApps)).apps.filter(app => app.packageId === 'MarketApp1')[0].update, null);
+    // The same file as the one of the marketplace, although the number inside it is lower.
+    const same = fs.readFileSync(path.join(marketFolder, 'App.wgt')).toString('base64');
+    assert.strictEqual((await installAndList(same)).update, null);
 });

@@ -1,11 +1,12 @@
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon, BookOpenIcon, ChevronDownIcon, ClipboardDocumentCheckIcon, ClipboardDocumentIcon, KeyIcon, TrashIcon } from '@heroicons/react/24/solid';
+import { ArrowPathIcon, ArrowTopRightOnSquareIcon, BookOpenIcon, BugAntIcon, ChevronDownIcon, ClipboardDocumentCheckIcon, ClipboardDocumentIcon, KeyIcon, TrashIcon } from '@heroicons/react/24/solid';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import AlertIcon from './AlertIcon.jsx';
 import Modal, { DialogButton } from './Modal.jsx';
-import { isTV, isConnectionProblem, problemInfo, problemKey, removedKey, textValues } from './problems.js';
+import { isTV, isConnectionProblem, problemInfo, problemKey, removedKey, downloadPage, textValues } from './problems.js';
+import { reportUrl } from './report.js';
 
 const TIZENBREW_ID = 'xvvl3S1bvH';
 
@@ -14,7 +15,8 @@ const actionIcons = {
     signInAgain: KeyIcon,
     openSignIn: KeyIcon,
     retry: ArrowPathIcon,
-    openGuide: BookOpenIcon
+    openGuide: BookOpenIcon,
+    openDownload: ArrowTopRightOnSquareIcon
 };
 
 // Removing the installer from the TV while it runs there would also remove what has to install it again.
@@ -69,7 +71,8 @@ function Problem({ problem }) {
         signInAgain: true,
         retry: isCurrent && (isRemoved || client.canRetry()),
         openSignIn: true,
-        openGuide: true
+        openGuide: true,
+        openDownload: !!downloadPage(code, context.repo)
     };
     const possibleActions = !isRemoved || info.actions.includes('retry') ? info.actions
         : info.actions.includes('signInAgain') ? ['signInAgain', 'retry'] : ['retry'];
@@ -95,6 +98,7 @@ function Problem({ problem }) {
         else if (action === 'retry') isRemoved ? client.finishReinstall() : client.retryInstall();
         else if (action === 'signInAgain' || action === 'openSignIn') dispatch({ type: 'SET_QR_CODE', payload: true });
         else if (action === 'openGuide') loc.route('/ui/dist/index.html/guide');
+        else if (action === 'openDownload') window.open(downloadPage(code, context.repo), '_blank', 'noopener');
     }
 
     function copyDetails() {
@@ -193,6 +197,15 @@ function Problem({ problem }) {
                         </div>
                     )}
                 </div>
+            )}
+            {!isTV && !info.toast && code !== 'IP_INVALID' && (
+                <p className="alert-report">
+                    <BugAntIcon aria-hidden="true" />
+                    <span>
+                        {t('alerts.report.text')}{' '}
+                        <a href={reportUrl(problem, { title: t(problemKey(code, 'title'), { ...textValues(t, context), lng: 'en' }), version: state.sharedData.appInfo?.version })} target="_blank" rel="noopener noreferrer">{t('alerts.report.action')}</a>
+                    </span>
+                </p>
             )}
         </Modal>
     );

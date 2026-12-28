@@ -21,16 +21,16 @@ const CATALOGUE = {
     TV_STORAGE_FULL: { icon: 'storage', actions: ['retry'] },
     TV_VERSION_UNSUPPORTED: { icon: 'tv', actions: [] },
     TV_VERSION_UNKNOWN: { icon: 'tv', actions: ['retry'] },
-    INSTALL_FAILED: { icon: 'error', actions: ['retry'] },
+    INSTALL_FAILED: { icon: 'error', actions: ['retry', 'openDownload'] },
     INSTALL_NO_RESPONSE: { icon: 'tv', actions: ['retry'] },
     UNINSTALL_FAILED: { icon: 'error', actions: ['retry'] },
     INSTALL_IN_PROGRESS: { icon: 'warning', actions: [], tone: 'warning', toast: true },
-    PACKAGE_INVALID: { icon: 'error', actions: [] },
+    PACKAGE_INVALID: { icon: 'error', actions: ['openDownload'] },
     FILE_TRANSFER_FAILED: { icon: 'connection', actions: ['retry'] },
     GITHUB_NOT_FOUND: { icon: 'download', actions: [] },
-    GITHUB_RATE_LIMIT: { icon: 'download', actions: [], tone: 'warning' },
-    GITHUB_NO_PACKAGE: { icon: 'download', actions: [] },
-    DOWNLOAD_FAILED: { icon: 'download', actions: ['retry'] },
+    GITHUB_RATE_LIMIT: { icon: 'download', actions: ['openDownload'], tone: 'warning' },
+    GITHUB_NO_PACKAGE: { icon: 'download', actions: ['openDownload'] },
+    DOWNLOAD_FAILED: { icon: 'download', actions: ['retry', 'openDownload'] },
     NETWORK_OFFLINE: { icon: 'connection', actions: ['retry'] },
     MARKET_UNAVAILABLE: { icon: 'connection', actions: ['retry'] },
     MARKET_INVALID: { icon: 'certificate', actions: [] },
@@ -79,6 +79,12 @@ export function isConnectionProblem(code) {
 export function problemKey(code, field) {
     const info = problemInfo(code);
     return `problems.${(isTV && info.tvText) || code}.${field}`;
+}
+
+// Where the file of a repository can be downloaded by hand. An older release may have it when the latest has none.
+export function downloadPage(code, repo) {
+    if (isTV || !/^[\w.-]+\/[\w.-]+$/.test(repo || '')) return null;
+    return `https://github.com/${repo}/releases${code === 'GITHUB_NO_PACKAGE' ? '' : '/latest'}`;
 }
 
 // The old version is gone. Without an answer from the TV nobody knows whether the new one is there.

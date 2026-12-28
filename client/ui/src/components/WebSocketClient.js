@@ -109,7 +109,8 @@ class Client {
     showProblem(raw, options = {}) {
         const problem = toProblem(raw, {
             ip: this.connection?.ip || undefined,
-            app: options.app
+            app: options.app,
+            repo: options.repo
         });
         if (options.noticeId) problem.noticeId = options.noticeId;
         if (options.jobId) problem.jobId = options.jobId;
@@ -366,10 +367,10 @@ class Client {
 
         const app = appName(job);
         // While other apps are waiting, the list of the queue shows what became of each one.
-        const goesOn = !!job.marketFile && !!this.queue && !this.queue.paused && this.queue.items.some(item => item.state === 'waiting');
+        const goesOn = !!(job.marketFile || job.uploadId) && !!this.queue && !this.queue.paused && this.queue.items.some(item => item.state === 'waiting');
         if (!result.ok) {
             const isListed = goesOn && !isRemoved && QUEUE_STOPPERS.indexOf(result.error?.code) === -1;
-            const problem = this.showProblem(result.error, { app, jobId: id, silent: wasShown || isListed });
+            const problem = this.showProblem(result.error, { app, repo: job.repo, jobId: id, silent: wasShown || isListed });
             if (isRemoved) this.removedApp = { packageId: problem.context.packageId, repo: job.repo, marketFile: job.marketFile, label: job.label, problem };
             else if (problem.code === 'AUTHOR_CERT_MISMATCH') this.removedApp = null;
             return;
@@ -416,6 +417,7 @@ class Client {
         const pending = this.pendingRequest;
         const { payload } = pending || {};
         if (job.marketFile) return { type: Events.InstallPackage, payload: { marketFile: job.marketFile } };
+        if (job.uploadId) return { type: Events.InstallPackage, payload: { uploadId: job.uploadId } };
         if (job.repo) return { type: Events.InstallPackage, payload: { url: job.repo } };
         if (pending?.type === Events.InstallFile && payload.label === job.label) return pending;
         if (pending?.type === Events.InstallPackage && repoName(payload.url) === (job.label || repoName(payload.url))) return pending;
@@ -536,6 +538,16 @@ class Client {
 
     queueInstall(files) {
         return this.send({ type: Events.InstallQueue, payload: { action: 'add', files } });
+    }
+
+    // Each file goes in its own message, because all of them together can be too large for one.
+    queueUploads(files) {
+        const start = Date.now().toString(36);
+        const added = files.map(({ label, data }, index) => {
+            const id = `upload:${start}-${index}`;
+            return this.send({ type: Events.InstallQueue, payload: { action: 'upload', id, label, data } }) && { file: id, label };
+        });
+        return added.every(Boolean) && this.queueInstall(added);
     }
 
     onAppInfo(appInfo) {

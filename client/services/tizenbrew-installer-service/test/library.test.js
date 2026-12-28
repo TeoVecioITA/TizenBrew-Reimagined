@@ -7,6 +7,7 @@ const os = require('os');
 const path = require('path');
 const { createLibrary } = require('../utils/Library.js');
 const { parseAppList, describeApps, compareVersions } = require('../utils/TvApps.js');
+const { createUploads } = require('../utils/Uploads.js');
 const { createInstallQueue } = require('../utils/InstallQueue.js');
 const { describeSetup } = require('../utils/FinalCheck.js');
 const { createUpdateCheck } = require('../utils/UpdateCheck.js');
@@ -93,6 +94,13 @@ test('lists what was installed by hand, with the updates that exist', () => {
     assert.strictEqual(find(recorded, 'xvvl3S1bvH').update, null);
     assert.strictEqual(find(recorded, 'Market0001').update, null);
     assert.deepStrictEqual(find(recorded, 'Twice00001').update, { marketFile: 'B.wgt', version: '8' });
+    // Installed from a file of this computer: the marketplace still tells when there is a newer one.
+    const fromFile = records => find(describe(records), 'Market0001').update;
+    assert.deepStrictEqual(fromFile({ Market0001: { sha256: 'other', version: '1.0.0' } }), { marketFile: 'Market.wgt', version: '1.2.0' });
+    assert.strictEqual(fromFile({ Market0001: { sha256: 'sha-Market.wgt', version: '1.0.0' } }), null);
+    const twice = sha256 => find(describe({ Twice00001: { sha256, version: '1.0' } }), 'Twice00001');
+    assert.deepStrictEqual([twice('other').update, twice('sha-A.wgt').update], [null, null]);
+    assert.deepStrictEqual(find(describe({ xvvl3S1bvH: { sha256: 'any', version: '2.0.4' } }), 'xvvl3S1bvH').update, { repo: 'reisxd/TizenBrew', version: '2.0.5' });
     // Without a list from the TV only the own records are left.
     assert.deepStrictEqual(describeApps(null, records, [], {}).map(app => app.packageId).sort(), Object.keys(records).sort());
 });
@@ -182,6 +190,22 @@ test('an install that is already running joins the queue', () => {
     current = null;
     queue.jobFinished({ kind: 'install', marketFile: 'a', result: { ok: true } });
     assert.deepStrictEqual(queue.getState().items.map(item => item.state), ['done', 'running']);
+});
+
+test('keeps the chosen files only while the queue needs them', () => {
+    const uploads = createUploads({ maxTotal: 10 });
+    const add = (id, size, owner) => uploads.add(id, { buffer: Buffer.alloc(size), label: id }, owner);
+    assert.deepStrictEqual([add('upload:a', 4, 1), add('upload:a', 1, 1), add('b.wgt', 1, 1), add('upload:../c', 1, 1), add('upload:d', 0, 1), add('upload:e', 7, 1), add('upload:f', 6, 1)],
+        [true, false, false, false, false, false, true]);
+    // An update of the queue between the upload and the request to install it changes nothing.
+    uploads.follow([{ file: 'Market.wgt', state: 'running' }]);
+    assert.strictEqual(uploads.count(), 2);
+    uploads.follow([{ file: 'upload:a', state: 'failed' }]);
+    uploads.forgetOwner(1);
+    assert.strictEqual(uploads.count(), 1);
+    assert.strictEqual(uploads.get('upload:a').label, 'upload:a');
+    uploads.follow([{ file: 'upload:a', state: 'done' }]);
+    assert.strictEqual(uploads.count(), 0);
 });
 
 test('the final check names the missing step', () => {

@@ -1,0 +1,17 @@
+/* Report a problem and free support: two cards on the home page, two icons in the top bar. */
+.project-links { display: flex; flex-wrap: wrap; align-items: stretch; margin: 6px -6px 0; }
+.project-links .dash-help { width: calc(50% - 12px); flex: 1 1 300px; flex-wrap: nowrap; margin: 6px; }
+.project-links .dash-card-arrow { flex: 0 0 auto; margin-left: 14px; color: #c7d2fe; }
+.project-support .dash-help-icon,
+.project-button-support { color: #fda4af; }
+.project-button-support:hover { color: #fecdd3; }
+.project-button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.find-layout > .project-links { max-width: 872px; margin: 0 4px; }
+
+.project-ways { margin-top: 12px; }
+.project-signature { margin: 14px 0 0; color: #fda4af; font-weight: 650; }
+
+/* No room next to the other icons: the home page has both. */
+@media (max-width: 620px) {
+    .project-button { display: none; }
+}

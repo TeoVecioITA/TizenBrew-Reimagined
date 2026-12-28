@@ -12,11 +12,11 @@ const PAUSE_REASONS = {
 };
 
 /**
- * Installs marketplace apps one after another. A refused app does not stop the others.
+ * Installs marketplace apps and files of this computer one after another. A refused app does not stop the others.
  * @param {Function} options.start Called with the file to install. Its result comes back through jobFinished.
  * @param {Function} options.isBusy Whether another job is running. The queue goes on when that one is finished.
  * @param {Function} options.isConnected
- * @param {Function} [options.current] The marketplace app that is being installed without the queue, as { file, label }.
+ * @param {Function} [options.current] The app that is being installed without the queue, as { file, label }.
  * @param {Function} options.onUpdate Called with the state after every change.
  */
 function createInstallQueue(options) {
@@ -24,6 +24,8 @@ function createInstallQueue(options) {
     let paused = null;
     let nextId = 1;
 
+    // What the queue calls a file: its name in the marketplace, or the ID of a file from this computer.
+    const fileOf = job => job.marketFile || job.uploadId;
     const isOpen = item => item.state === 'waiting' || item.state === 'running';
     const getState = () => ({ paused, items: items.map(item => Object.assign({}, item)) });
     const publish = () => options.onUpdate(getState());
@@ -66,9 +68,9 @@ function createInstallQueue(options) {
     /** Has to be called after every job, also after those that were not started from here. */
     function jobFinished(job) {
         const item = items.filter(entry => entry.state === 'running')[0]
-            || job.kind !== 'remove' && items.filter(entry => entry.file === job.marketFile && entry.state !== 'done')[0];
+            || job.kind !== 'remove' && items.filter(entry => entry.file === fileOf(job) && entry.state !== 'done')[0];
         const { result } = job;
-        if (item && item.file === job.marketFile) {
+        if (item && item.file === fileOf(job)) {
             if (!result) {
                 // The user has to sign in to Samsung first.
                 item.state = 'waiting';

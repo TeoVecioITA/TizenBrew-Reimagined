@@ -376,6 +376,7 @@
         "about": "Giới thiệu"
     },
     "dashboard": {
+        "githubTip": "Mẹo: cài đặt từ liên kết GitHub đôi khi có thể thất bại. Khi đó, hãy tự tải tệp .wgt về rồi chọn tệp bằng “$t(installer.selectToInstall)”.",
         "connectedTo": "Đã kết nối với TV tại {{ip}}",
         "title": "Bạn muốn cài đặt gì?",
         "orderHint": "Lần đầu? Hãy cài TizenBrew Installer trước, rồi đến TizenBrew.",
@@ -408,11 +409,13 @@
             "notConnected": "Hãy kết nối với TV từ trang chủ trước."
         },
         "file": {
-            "description": "Đã tải ứng dụng về? Chọn tệp .wgt hoặc .tpk, hoặc thả tệp vào đây.",
+            "description": "Đã tải ứng dụng về? Chọn một hoặc nhiều tệp .wgt hoặc .tpk, hoặc thả tệp vào đây.",
             "action": "Chọn tệp",
             "drop": "Thả tệp để cài đặt.",
             "wrongType": "Không thể cài đặt tệp này. Hãy chọn tệp .wgt hoặc .tpk.",
-            "unreadable": "Tệp trống hoặc không đọc được. Hãy tải lại và thử lần nữa."
+            "unreadable": "Tệp trống hoặc không đọc được. Hãy tải lại và thử lần nữa.",
+            "tooMany": "Chọn tối đa {{max}} tệp mỗi lần.",
+            "skipped": "Đã bỏ qua: {{files}}. Chỉ có thể cài đặt tệp .wgt và .tpk đầy đủ."
         },
         "usb": {
             "description": "Cài đặt tệp .wgt hoặc .tpk từ ổ USB cắm vào TV.",
@@ -480,7 +483,8 @@
             "close": "Đóng",
             "notNow": "Để sau",
             "understood": "OK",
-            "openTools": "Mở công cụ"
+            "openTools": "Mở công cụ",
+            "openDownload": "Mở trang tải xuống"
         },
         "signInAgainNote": "Chứng chỉ hiện tại vẫn được giữ cho đến khi đăng nhập mới thành công. Trình cài đặt giữ nguyên khóa khi có thể, nên các ứng dụng đã cài vẫn cập nhật được.",
         "removed": {
@@ -508,7 +512,11 @@
         "queueDoneWithErrors": "Đã xong hàng đợi. Đã cài đặt: {{count}}, không thành công: {{failed}}. Danh sách cho biết lý do.",
         "newVersion": "Đã có TizenBrew Reimagined phiên bản {{version}}.",
         "backupCreated": "Đã tạo bản sao lưu. Hãy cất tệp ở nơi khác ngoài máy tính này và nhớ mật khẩu.",
-        "backupRestored": "Đã khôi phục chứng chỉ. Bạn lại có thể cập nhật các ứng dụng đã cài bằng chứng chỉ này."
+        "backupRestored": "Đã khôi phục chứng chỉ. Bạn lại có thể cập nhật các ứng dụng đã cài bằng chứng chỉ này.",
+        "report": {
+            "text": "Vẫn không được?",
+            "action": "Báo lỗi trên GitHub, đã điền sẵn"
+        }
     },
     "signing": {
         "title": "Đăng nhập Samsung để tiếp tục",
@@ -1141,6 +1149,25 @@
             "action": "Gỡ",
             "title": "Gỡ {{app}}?",
             "confirm": "Gỡ khỏi TV"
+        }
+    },
+    "project": {
+        "issue": {
+            "title": "Báo lỗi",
+            "text": "Có gì không hoạt động, hoặc bạn có ý tưởng? Hãy tạo một issue trên GitHub."
+        },
+        "support": {
+            "title": "Ủng hộ dự án miễn phí",
+            "text": "Tôi không đòi hỏi gì. Xem bạn có thể giúp thế nào.",
+            "dialogTitle": "Ủng hộ dự án, miễn phí",
+            "message": "Tôi không đòi hỏi gì cả. Tôi chỉ thích hiện đại hóa một số quy trình và làm cho chúng đơn giản hơn với những người mới.",
+            "ways": "Nếu nó giúp ích cho bạn và bạn muốn đáp lại, một ngôi sao trên GitHub hoặc chia sẻ liên kết là quá đủ. Cả hai đều miễn phí.",
+            "star": "Tặng sao trên GitHub",
+            "copy": {
+                "idle": "Sao chép liên kết",
+                "copied": "Đã sao chép liên kết",
+                "failed": "Không sao chép được"
+            }
         }
     }
 }

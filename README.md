@@ -1,7 +1,8 @@
 <div align="center">
   <img src="docs/assets/hero.webp" alt="TizenBrew Reimagined: the installer's home page and its Marketplace" width="100%" />
   <br /><br />
-  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined.exe"><img src="https://img.shields.io/badge/Download_for_Windows-2563eb?style=for-the-badge" alt="Download for Windows" /></a>
+  <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined_Windows_x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-2563eb?style=for-the-badge" alt="Download for Windows" /></a>
+  <a href="#-download"><img src="https://img.shields.io/badge/macOS_and_Linux-334155?style=for-the-badge" alt="Downloads for macOS and Linux" /></a>
   <br />
   <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest"><img src="https://img.shields.io/github/v/release/TeoVecioITA/TizenBrew-Reimagined?style=flat-square&color=22d3ee&label=version" alt="Latest version" /></a>
   <a href="https://github.com/TeoVecioITA/TizenBrew-Reimagined/stargazers"><img src="https://img.shields.io/github/stars/TeoVecioITA/TizenBrew-Reimagined?style=flat-square&color=818cf8" alt="GitHub stars" /></a>
@@ -14,15 +15,27 @@
 
 ## 🚀 Download
 
-1. Download **[TizenBrew-Reimagined.exe](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined.exe)** for Windows (64-bit). It is one file: nothing to install, and Node.js is built in.
-2. Open it. A small window starts the installer, and the page opens in your browser.
-3. Follow the [guide](#-the-guide), here or in the program.
+| System | File |
+| --- | --- |
+| **Windows** (64-bit) | [TizenBrew-Reimagined_Windows_x64.exe](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined_Windows_x64.exe) |
+| **macOS**, Apple chip (M1 or newer) | [TizenBrew-Reimagined_MacOS_arm64.zip](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined_MacOS_arm64.zip) |
+| **macOS**, Intel | [TizenBrew-Reimagined_MacOS_x64.zip](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined_MacOS_x64.zip) |
+| **Linux**, 64-bit PC | [TizenBrew-Reimagined_Linux_x64.tar.gz](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined_Linux_x64.tar.gz) |
+| **Linux**, 64-bit ARM | [TizenBrew-Reimagined_Linux_arm64.tar.gz](https://github.com/TeoVecioITA/TizenBrew-Reimagined/releases/latest/download/TizenBrew-Reimagined_Linux_arm64.tar.gz) |
 
-> The file is not signed with a paid certificate, so Windows may say **"Windows protected your PC"**. If you downloaded it from this page, choose **More info**, then **Run anyway**.
+There is nothing to install, and Node.js is built in. Open the program, and its page opens in your browser. Then follow the [guide](#-the-guide), here or in the program.
+
+The files are not signed with a paid certificate, so your system may stop them the first time. If you downloaded them from this page:
+
+- **Windows** says "Windows protected your PC". Choose **More info**, then **Run anyway**.
+- **macOS** says that it cannot check the app. Close the message, open **System Settings › Privacy & Security**, scroll down and choose **Open Anyway**. If macOS asks whether Terminal may find devices on your local network, allow it: otherwise the program cannot reach the TV.
+- **Linux**: extract the file, open a terminal in its folder and run `./TizenBrew-Reimagined_Linux_x64` (or `_arm64`).
+
+On macOS and Linux, keep the terminal window open while you use the program. Closing it stops the program.
 
 You need a **Samsung TV with Tizen 3.0 or newer** (2017 models or later), its remote, and a computer on the **same home network**. No USB drive.
 
-On macOS, Linux or Android? [Run it from source](#-run-it-from-source).
+On Android? [Run it from source](#-run-it-from-source).
 
 ## ✨ What is it?
 
@@ -40,7 +53,7 @@ On macOS, Linux or Android? [Run it from source](#-run-it-from-source).
 
 ## 👀 A look inside
 
-<sub>These are screenshots of version 2.0.0, connected to a simulated TV.</sub>
+<sub>These are screenshots of version 2.1.0, connected to a simulated TV.</sub>
 
 ### Connect
 
@@ -50,7 +63,7 @@ The page shows the address of your computer, ready to copy onto the TV, and warn
 
 ### Install
 
-TizenBrew, any Tizen app published on GitHub, or a `.wgt` or `.tpk` file you already have.
+TizenBrew, any Tizen app published on GitHub, or the `.wgt` and `.tpk` files you already have. Choose several files and they are installed one after another. If an install from GitHub fails, download the file yourself and choose it here.
 
 <p align="center"><img src="docs/assets/screenshot-home.webp" alt="The home page with the cards to install TizenBrew Installer, TizenBrew, an app from GitHub or a file" width="90%" /></p>
 
@@ -67,13 +80,13 @@ The program checks the signature of the catalog and the SHA-256 of every package
 
 ### Keep your apps up to date
 
-**My apps** lists what you added to the connected TV and shows when there is a new version. Update one, update all, or remove what you no longer use.
+**My apps** lists what you added to the connected TV and shows when there is a new version, also for Marketplace apps that you installed from a file. Update one, update all, or remove what you no longer use.
 
 <p align="center"><img src="docs/assets/screenshot-my-apps.webp" alt="My apps: five apps on the TV, two with a new version" width="90%" /></p>
 
 ### Understand what went wrong
 
-Every known problem has its own explanation, with the steps to solve it and, when possible, a button that does it for you.
+Every known problem has its own explanation, with the steps to solve it and, when possible, a button that does it for you. If that is not enough, a link opens a report on GitHub with the technical details already filled in. You read it before you send it.
 
 <p align="center"><img src="docs/assets/screenshot-error.webp" alt="A message explaining that the TV has a version signed with another certificate, and how to solve it" width="90%" /></p>
 
@@ -197,11 +210,11 @@ That is normal: the page is working. Leave it open until it says it has finished
 
 </details>
 
-Still stuck? Open **Tools**, prepare the **diagnostics** report and ask on the [TizenBrew Discord](https://discord.gg/m2P7v8Y2qR).
+Still stuck? [Open an issue](https://github.com/TeoVecioITA/TizenBrew-Reimagined/issues/new), or ask on the [TizenBrew Discord](https://discord.gg/m2P7v8Y2qR). The **diagnostics** report in **Tools** helps to find the cause: read it before you share it.
 
 ## 💻 Run it from source
 
-On macOS, Linux, or Android with Termux, install Node.js and Git first (on Termux: `pkg install nodejs git`).
+On Windows, macOS, Linux, or Android with Termux, install Node.js and Git first (on Termux: `pkg install nodejs git`).
 
 ```sh
 git clone https://github.com/TeoVecioITA/TizenBrew-Reimagined.git
@@ -219,7 +232,7 @@ Then open `http://localhost:8091` in a browser. `npm test` in the service's fold
 <details>
 <summary><strong>Build the Windows app</strong></summary>
 
-In PowerShell. The result is `client/dist/TizenBrew-Reimagined.exe`.
+In PowerShell. The result is `client/dist/TizenBrew-Reimagined_Windows_x64.exe`.
 
 ```powershell
 git clone https://github.com/TeoVecioITA/TizenBrew-Reimagined.git
@@ -235,15 +248,32 @@ powershell -ExecutionPolicy Bypass -File .\build-windows-app.ps1
 </details>
 
 <details>
+<summary><strong>Build the macOS or Linux app</strong></summary>
+
+On the system the app is for, after the same three `npm install` commands. Targets are `node22-macos-arm64 MacOS_arm64`, `node22-macos-x64 MacOS_x64`, `node22-linux-x64 Linux_x64` and `node22-linux-arm64 Linux_arm64`. The result is in `client/dist`.
+
+```sh
+bash client/build-unix-app.sh node22-linux-x64 Linux_x64
+```
+
+</details>
+
+<details>
 <summary><strong>Publish a new version</strong></summary>
 
 1. Raise `version` in `client/services/tizenbrew-installer-service/package.json` and `package-lock.json`.
 2. If you like, write the release notes in `docs/releases/vX.Y.Z.md`.
-3. Push a tag with the same number, such as `v2.0.1`. GitHub Actions tests the service, builds `TizenBrew-Reimagined.exe` and publishes the release.
+3. Push a tag with the same number, such as `v2.1.0`. GitHub Actions tests and builds the app for Windows, macOS and Linux. It publishes the release only if every build starts correctly.
+
+To try the builds without publishing, start the workflow by hand in **Actions**.
 
 Programs that are already installed notice the new release by themselves.
 
 </details>
+
+## 💙 Support
+
+I'm not asking for anything. I just like modernizing some procedures and making them simpler for people who are new to this world. If it helped you, a star or sharing the link is more than enough.
 
 ## 💬 Credits
 

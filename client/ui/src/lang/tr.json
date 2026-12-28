@@ -376,6 +376,7 @@
         "about": "Hakkında"
     },
     "dashboard": {
+        "githubTip": "İpucu: GitHub bağlantısından yükleme bazen başarısız olabilir. Böyle bir durumda .wgt dosyasını kendiniz indirip “$t(installer.selectToInstall)” ile yükleyin.",
         "connectedTo": "{{ip}} adresindeki TV'ye bağlı",
         "title": "Ne kurmak istiyorsunuz?",
         "orderHint": "İlk kez mi? Önce TizenBrew Installer'ı, sonra TizenBrew'u kurun.",
@@ -408,11 +409,13 @@
             "notConnected": "Önce ana sayfadan TV'ye bağlanın."
         },
         "file": {
-            "description": "Uygulamayı zaten indirdiniz mi? .wgt veya .tpk dosyasını seçin ya da buraya sürükleyip bırakın.",
-            "action": "Dosya seç",
-            "drop": "Kurmak için dosyayı bırakın.",
+            "description": "Uygulamaları zaten indirdiniz mi? Bir veya daha fazla .wgt veya .tpk dosyası seçin ya da buraya sürükleyip bırakın.",
+            "action": "Dosyaları seç",
+            "drop": "Kurmak için dosyaları bırakın.",
             "wrongType": "Bu dosya kurulamaz. Bir .wgt veya .tpk dosyası seçin.",
-            "unreadable": "Dosya boş veya okunamıyor. Yeniden indirip tekrar deneyin."
+            "unreadable": "Dosya boş veya okunamıyor. Yeniden indirip tekrar deneyin.",
+            "tooMany": "Tek seferde en fazla {{max}} dosya seçin.",
+            "skipped": "Atlandı: {{files}}. Yalnızca eksiksiz .wgt ve .tpk dosyaları kurulabilir."
         },
         "usb": {
             "description": "TV'ye takılı bir USB bellekten .wgt veya .tpk dosyası kurun.",
@@ -480,7 +483,8 @@
             "close": "Kapat",
             "notNow": "Şimdi değil",
             "understood": "Tamam",
-            "openTools": "Araçları aç"
+            "openTools": "Araçları aç",
+            "openDownload": "İndirme sayfasını aç"
         },
         "signInAgainNote": "Yeni oturum açma başarılı olana kadar mevcut sertifikanız yerinde kalır. Kurulum programı mümkün olduğu sürece anahtarını korur, böylece daha önce kurduğunuz uygulamalar yine güncellenebilir.",
         "removed": {
@@ -508,7 +512,11 @@
         "queueDoneWithErrors": "Kuyruk tamamlandı. Kurulan: {{count}}, başarısız: {{failed}}. Nedenini listede görebilirsiniz.",
         "newVersion": "TizenBrew Reimagined {{version}} sürümü yayımlandı.",
         "backupCreated": "Yedek oluşturuldu. Dosyayı bu bilgisayardan başka bir yerde saklayın ve parolasını unutmayın.",
-        "backupRestored": "Sertifika geri yüklendi. Onunla kurduğunuz uygulamaları yeniden güncelleyebilirsiniz."
+        "backupRestored": "Sertifika geri yüklendi. Onunla kurduğunuz uygulamaları yeniden güncelleyebilirsiniz.",
+        "report": {
+            "text": "Hâlâ çalışmıyor mu?",
+            "action": "GitHub'da bildirin, form hazır doldurulmuş"
+        }
     },
     "signing": {
         "title": "Devam etmek için Samsung'da oturum açın",
@@ -1141,6 +1149,25 @@
             "action": "Kaldır",
             "title": "{{app}} kaldırılsın mı?",
             "confirm": "TV'den kaldır"
+        }
+    },
+    "project": {
+        "issue": {
+            "title": "Sorun bildir",
+            "text": "Çalışmayan bir şey mi var, yoksa bir fikriniz mi? GitHub'da bir kayıt açın."
+        },
+        "support": {
+            "title": "Projeyi ücretsiz destekle",
+            "text": "Hiçbir şey istemiyorum. Nasıl yardımcı olabileceğinize bakın.",
+            "dialogTitle": "Projeyi ücretsiz destekleyin",
+            "message": "Hiçbir şey istemiyorum. Sadece bazı işlemleri modernleştirmeyi ve bu dünyada yeni olanlar için kolaylaştırmayı seviyorum.",
+            "ways": "İşinize yaradıysa ve karşılık vermek isterseniz, GitHub'da bir yıldız vermek veya bağlantıyı paylaşmak fazlasıyla yeterli. İkisi de ücretsiz.",
+            "star": "GitHub'da yıldız ver",
+            "copy": {
+                "idle": "Bağlantıyı kopyala",
+                "copied": "Bağlantı kopyalandı",
+                "failed": "Kopyalanamadı"
+            }
         }
     }
 }

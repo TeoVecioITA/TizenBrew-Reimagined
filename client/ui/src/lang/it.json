@@ -376,6 +376,7 @@
         "about": "Informazioni"
     },
     "dashboard": {
+        "githubTip": "Suggerimento: a volte l'installazione da un link GitHub può fallire. In quel caso scarica tu il file .wgt e caricalo con “$t(installer.selectToInstall)”.",
         "connectedTo": "Connesso alla TV {{ip}}",
         "title": "Cosa vuoi installare?",
         "orderHint": "È la prima volta? Installa prima TizenBrew Installer, poi TizenBrew.",
@@ -408,11 +409,13 @@
             "notConnected": "Prima connettiti alla TV dalla pagina Home."
         },
         "file": {
-            "description": "Hai già scaricato un'app? Scegli il file .wgt o .tpk, oppure trascinalo qui.",
-            "action": "Scegli un file",
-            "drop": "Rilascia il file per installarlo.",
+            "description": "Hai già scaricato delle app? Scegli uno o più file .wgt o .tpk, oppure trascinali qui.",
+            "action": "Scegli i file",
+            "drop": "Rilascia i file per installarli.",
             "wrongType": "Questo file non si può installare. Scegli un file .wgt o .tpk.",
-            "unreadable": "Il file è vuoto o non si riesce a leggere. Scaricalo di nuovo e riprova."
+            "unreadable": "Il file è vuoto o non si riesce a leggere. Scaricalo di nuovo e riprova.",
+            "tooMany": "Scegli al massimo {{max}} file alla volta.",
+            "skipped": "Saltati: {{files}}. Si possono installare solo file .wgt e .tpk completi."
         },
         "usb": {
             "description": "Installa un file .wgt o .tpk da una chiavetta USB collegata alla TV.",
@@ -480,7 +483,8 @@
             "close": "Chiudi",
             "notNow": "Non ora",
             "understood": "OK",
-            "openTools": "Apri strumenti"
+            "openTools": "Apri strumenti",
+            "openDownload": "Apri la pagina di download"
         },
         "signInAgainNote": "Il certificato attuale resta al suo posto finché il nuovo accesso non riesce. Quando può, l'installer ne conserva la chiave, così le app già installate si possono ancora aggiornare.",
         "removed": {
@@ -508,7 +512,11 @@
         "queueDoneWithErrors": "Coda completata. Installate: {{count}}, non riuscite: {{failed}}. Nell'elenco trovi il motivo.",
         "newVersion": "È disponibile la versione {{version}} di TizenBrew Reimagined.",
         "backupCreated": "Backup creato. Conserva il file anche fuori da questo computer e ricorda la password.",
-        "backupRestored": "Certificato ripristinato. Puoi di nuovo aggiornare le app installate con quello."
+        "backupRestored": "Certificato ripristinato. Puoi di nuovo aggiornare le app installate con quello.",
+        "report": {
+            "text": "Non si risolve?",
+            "action": "Segnalalo su GitHub, è già compilato"
+        }
     },
     "signing": {
         "title": "Accedi a Samsung per continuare",
@@ -1138,6 +1146,25 @@
             "action": "Rimuovi",
             "title": "Rimuovere {{app}}?",
             "confirm": "Rimuovi dalla TV"
+        }
+    },
+    "project": {
+        "issue": {
+            "title": "Segnala un problema",
+            "text": "Qualcosa non va, o hai un'idea? Apri una segnalazione su GitHub."
+        },
+        "support": {
+            "title": "Sostieni il progetto, gratis",
+            "text": "Non chiedo nulla. Scopri come puoi aiutare.",
+            "dialogTitle": "Sostieni il progetto, gratis",
+            "message": "Non chiedo nulla. Mi piace solo modernizzare alcune procedure e renderle più semplici per chi è nuovo in questo mondo.",
+            "ways": "Se ti è stato utile e vuoi ricambiare, basta una stella su GitHub o condividere il link. Sono entrambi gratuiti.",
+            "star": "Metti una stella su GitHub",
+            "copy": {
+                "idle": "Copia il link",
+                "copied": "Link copiato",
+                "failed": "Copia non riuscita"
+            }
         }
     }
 }

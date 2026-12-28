@@ -1,9 +1,10 @@
 import { TvIcon, ArrowRightIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/16/solid';
-import { BookOpenIcon, ClipboardDocumentCheckIcon, DocumentArrowUpIcon, DocumentTextIcon, TvIcon as TvOutlineIcon } from '@heroicons/react/24/outline';
+import { BookOpenIcon, ClipboardDocumentCheckIcon, DocumentArrowUpIcon, DocumentTextIcon, LightBulbIcon, TvIcon as TvOutlineIcon } from '@heroicons/react/24/outline';
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
 import { GlobalStateContext } from '../components/ClientContext.jsx';
+import ProjectLinks from '../components/ProjectLinks.jsx';
 import Item, { FocusButton, GitHubMark } from '../components/Item.jsx';
 import PcAddress from '../components/discovery/PcAddress.jsx';
 import SavedTvs from '../components/discovery/SavedTvs.jsx';
@@ -16,6 +17,18 @@ import { Events } from '../components/WebSocketClient.js';
 import { keepNativeKeys, useInstaller } from '../components/useInstaller.js';
 import TBLogo from '../assets/tizenbrew.svg';
 import '../styles/dashboard.css';
+
+const MAX_FILES = 50;
+
+// The content as Base64, or null when the file is empty or cannot be read.
+function readFile(file) {
+    return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onerror = () => resolve(null);
+        reader.onload = () => resolve(reader.result.split(',')[1] || null);
+        reader.readAsDataURL(file);
+    });
+}
 
 function isIpv4(address) {
     const parts = address.split('.');
@@ -41,6 +54,7 @@ function Dashboard() {
     const fileInput = useRef(null);
     const [dragging, setDragging] = useState(false);
     const [fileError, setFileError] = useState(null);
+    const [reading, setReading] = useState(false);
     const ip = state.sharedData.connection?.ip;
     const progress = t(operation || 'dashboard.starting');
 
@@ -59,21 +73,31 @@ function Dashboard() {
         start(card, { type: Events.InstallPackage, payload: { url } });
     }
 
-    function installFile(file) {
-        if (!file || busy) return;
-        if (!/\.(wgt|tpk)$/i.test(file.name)) {
-            setFileError('dashboard.file.wrongType');
+    // One file is installed at once. Several go to the queue, which shows what became of each one.
+    async function installFiles(chosen) {
+        const files = Array.from(chosen);
+        if (!files.length || busy || reading) return;
+        if (files.length > MAX_FILES) {
+            setFileError(t('dashboard.file.tooMany', { max: MAX_FILES }));
             return;
         }
         setFileError(null);
-        const reader = new FileReader();
-        reader.onerror = () => setFileError('dashboard.file.unreadable');
-        reader.onload = () => {
-            const content = reader.result.split(',')[1];
-            if (content) start('file', { type: Events.InstallFile, payload: { data: content, label: file.name } });
-            else setFileError('dashboard.file.unreadable');
-        };
-        reader.readAsDataURL(file);
+        setReading(true);
+        const ready = [];
+        const skipped = [];
+        for (const file of files) {
+            const isApp = /\.(wgt|tpk)$/i.test(file.name);
+            const data = isApp ? await readFile(file) : null;
+            if (data) ready.push({ label: file.name, data });
+            else skipped.push({ name: file.name, isApp });
+        }
+        setReading(false);
+        if (skipped.length) {
+            setFileError(files.length > 1 ? t('dashboard.file.skipped', { files: skipped.map(file => file.name).join(', ') })
+                : t(skipped[0].isApp ? 'dashboard.file.unreadable' : 'dashboard.file.wrongType'));
+        }
+        if (ready.length > 1) state.client.queueUploads(ready);
+        else if (ready.length) start('file', { type: Events.InstallFile, payload: ready[0] });
     }
 
     function cardState(id) {
@@ -128,7 +152,7 @@ function Dashboard() {
                     icon={<DocumentArrowUpIcon />}
                     title={t('installer.selectToInstall')}
                     description={dragging ? t('dashboard.file.drop') : t('dashboard.file.description')}
-                    error={fileError && !dragging && t(fileError)}
+                    error={!dragging && fileError}
                     action={t('dashboard.file.action')}
                     dragging={dragging}
                     onClick={() => fileInput.current.click()}
@@ -143,19 +167,21 @@ function Dashboard() {
                     onDrop={(event) => {
                         event.preventDefault();
                         setDragging(false);
-                        installFile(event.dataTransfer.files[0]);
+                        installFiles(event.dataTransfer.files);
                     }}
                 />
+                <p className="dash-tip"><LightBulbIcon aria-hidden="true" /><span>{t('dashboard.githubTip')}</span></p>
             </div>
             <MarketplaceTeaser />
             <input
                 ref={fileInput}
                 type="file"
                 accept=".wgt,.tpk"
+                multiple
                 hidden
                 onChange={(event) => {
                     const input = event.currentTarget;
-                    installFile(input.files[0]);
+                    installFiles(input.files);
                     // Without this, choosing the same file again does not fire a change event.
                     input.value = '';
                 }}
@@ -196,6 +222,8 @@ function Dashboard() {
                 </span>
                 <span className="dash-help-action">{t('dashboard.notion.action')}<ArrowTopRightOnSquareIcon className="dash-card-arrow" /></span>
             </a>
+
+            <ProjectLinks />
         </div>
     );
 }
@@ -316,6 +344,7 @@ function ConnectCard() {
                     {['open', 'enter', 'restart'].map(id => <li key={id}>{t(`discovery.pc.steps.${id}`)}</li>)}
                 </ol>
             </aside>
+            <ProjectLinks />
             </div>
         </section>
     );

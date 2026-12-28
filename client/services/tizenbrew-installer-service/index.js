@@ -30,6 +30,10 @@ module.exports.onStart = function () {
     const { createLibrary } = require('./utils/Library.js');
     const { readAppList, describeApps } = require('./utils/TvApps.js');
     const { createInstallQueue } = require('./utils/InstallQueue.js');
+    const { createUploads } = require('./utils/Uploads.js');
+    const { shouldOpenBrowser, openBrowser } = require('./utils/BrowserLauncher.js');
+    const { createHash } = require('crypto');
+    const { spawn } = require('child_process');
     const { createFinalCheck } = require('./utils/FinalCheck.js');
     const { createUpdateCheck } = require('./utils/UpdateCheck.js');
     const { buildDiagnostics } = require('./utils/Diagnostics.js');
@@ -115,12 +119,22 @@ module.exports.onStart = function () {
     let managedApps = { tvId: null, ids: [] };
     const releases = new Map();
     const updateCheck = createUpdateCheck({ request, repo: ownRepo, version: appVersion, log });
+    const uploads = createUploads();
     const queue = createInstallQueue({
         isBusy: () => installInProgress,
         isConnected: () => Boolean(adbClient && isConnected),
-        current: () => jobState.running && jobState.marketFile ? { file: jobState.marketFile, label: jobState.label || jobState.marketFile } : null,
-        start: file => runJob({ kind: 'install', marketFile: file, queued: true }, () => installFromMarket(file)),
-        onUpdate: state => broadcast(Events.InstallQueue, state)
+        current: () => {
+            const file = jobState.marketFile || jobState.uploadId;
+            return jobState.running && file ? { file, label: jobState.label || file } : null;
+        },
+        start: file => {
+            if (uploads.isUpload(file)) startUpload(file, true);
+            else runJob({ kind: 'install', marketFile: file, queued: true }, () => installFromMarket(file));
+        },
+        onUpdate: state => {
+            uploads.follow(state.items);
+            broadcast(Events.InstallQueue, state);
+        }
     });
     const finalCheck = createFinalCheck({
         readInfo: ip => readTvInfo(ip, tvApiPort, 3000),
@@ -157,6 +171,8 @@ module.exports.onStart = function () {
     const isTizen3 = isTV && tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').startsWith('3.0');
     const wsServer = new WebSocket.Server({
         noServer: true,
+        // The files chosen on a computer arrive in one message. The default of 100 MB is too small for some of them.
+        maxPayload: (isTV ? 100 : 300) * 1024 * 1024,
         verifyClient: info => {
             const allowed = isAllowedOrigin(info.origin, info.req.headers.host, isTV);
             if (!allowed) log('WARNING', `Rejected a WebSocket connection from origin ${String(info.origin).slice(0, 200)}.`);
@@ -164,14 +180,40 @@ module.exports.onStart = function () {
         }
     });
 
+    const opensBrowser = !isTV && shouldOpenBrowser(process.platform, Boolean(process.pkg), process.env);
+    const pageUrl = `http://127.0.0.1:${uiPort}/ui/dist/index.html/desktop`;
+    let isOpenedTwice = false;
+
+    function showPage() {
+        return openBrowser(pageUrl, { platform: process.platform, spawn }).then(isOpen => {
+            console.log(`\n  TizenBrew Reimagined ${appVersion}\n  ${isOpen ? 'It is now open in your browser' : 'Open this address in your browser'}: ${pageUrl}\n  Keep this window open while you use it. To stop, close it or press Ctrl+C.\n`);
+        });
+    }
+
+    // The app was started a second time: its page is shown again, and the first one keeps running.
+    function showRunningApp(error) {
+        if (isOpenedTwice) return;
+        isOpenedTwice = true;
+        const fail = () => {
+            log('ERROR', `Could not listen on port ${uiPort}: ${error.message}`);
+            console.error(`\n  Another program is using port ${uiPort}. Close it, then start TizenBrew Reimagined again.\n`);
+            process.exit(1);
+        };
+        request(`http://127.0.0.1:${uiPort}/__tizenbrew_reimagined/health`, 5000)
+            .then(response => response.buffer())
+            .then(body => body.toString('utf8').startsWith('tizenbrew-reimagined-service') ? showPage().then(() => process.exit(0)) : fail(), fail);
+    }
+
     // On a computer only its own browser needs the service. "localhost" may resolve to either loopback address.
     // On the TV the sign-in page is opened from a phone, so it listens everywhere.
-    function listenLocally(handler, port, onUpgrade) {
+    function listenLocally(handler, port, onUpgrade, onListening) {
         const hosts = process.env.TBI_HOST ? [process.env.TBI_HOST] : isTV ? [undefined] : ['127.0.0.1', '::1'];
         hosts.forEach((host, index) => {
             const server = http.createServer(handler);
             if (onUpgrade) server.on('upgrade', onUpgrade);
+            if (onListening && index === 0) server.on('listening', onListening);
             server.on('error', error => {
+                if (isOpenedTwice || (opensBrowser && index === 0 && port === uiPort && error.code === 'EADDRINUSE')) return showRunningApp(error);
                 log(index === 0 ? 'ERROR' : 'WARNING', `Could not listen on ${host || 'all addresses'}, port ${port}: ${error.message}`);
                 if (index === 0) throw error;
             });
@@ -181,7 +223,7 @@ module.exports.onStart = function () {
     }
     listenLocally(app, uiPort, (req, socket, head) => {
         wsServer.handleUpgrade(req, socket, head, ws => wsServer.emit('connection', ws, req));
-    });
+    }, opensBrowser ? showPage : undefined);
 
     function setConnectionState(status, details = {}) {
         if (connectionState.status !== status) log(status === 'ERROR' ? 'ERROR' : status === 'UNSTABLE' ? 'WARNING' : 'INFO', `Connection state changed to ${status}.`);
@@ -583,7 +625,8 @@ module.exports.onStart = function () {
             repo: source.repo,
             tag: source.tag,
             marketFile: source.marketFile,
-            sha256: source.sha256
+            // Tells whether a file of this computer is also in the marketplace, and whether that one is newer.
+            sha256: source.sha256 || (source.repo ? undefined : createHash('sha256').update(source.buffer).digest('hex'))
         });
     }
 
@@ -716,6 +759,14 @@ module.exports.onStart = function () {
         });
     }
 
+    function startUpload(uploadId, queued) {
+        const file = uploads.get(uploadId);
+        runJob({ kind: 'install', uploadId, label: file ? file.label : undefined, queued }, () => installFrom(() => {
+            if (!file) throw createInstallerError('PACKAGE_INVALID', 'The chosen file is no longer available. Choose it again.');
+            return { buffer: file.buffer, label: file.label, uploadId };
+        }));
+    }
+
     async function installFrom(load) {
         const signing = await prepareSigning(false);
         if (!signing) return null;
@@ -786,6 +837,7 @@ module.exports.onStart = function () {
         ws.on('error', error => log('WARNING', `UI connection error: ${error.message}`));
         ws.on('close', () => {
             wsClients.delete(ws);
+            uploads.forgetOwner(ws);
             setDiscovery(false);
         });
         ws.on('message', (message) => {
@@ -849,8 +901,8 @@ module.exports.onStart = function () {
                 return;
             }
             if (!canStartJob()) return;
-            const { repo, label, marketFile } = target.source;
-            runJob({ kind: 'reinstall', repo, label, marketFile, packageId }, () => uninstallAndReinstall(target));
+            const { repo, label, marketFile, uploadId } = target.source;
+            runJob({ kind: 'reinstall', repo, label, marketFile, uploadId, packageId }, () => uninstallAndReinstall(target));
         }
 
         function connectToTV(ip) {
@@ -916,7 +968,12 @@ module.exports.onStart = function () {
                     return true;
                 }
                 case Events.InstallQueue: {
-                    if (payload.action === 'add') queue.add(payload.files);
+                    // Every file has its own message. Then all of them are added together.
+                    if (payload.action === 'upload') {
+                        const label = typeof payload.label === 'string' ? payload.label.slice(0, 160) : '';
+                        const isAccepted = typeof payload.data === 'string' && uploads.add(payload.id, { buffer: decodeBase64(payload.data), label }, ws);
+                        if (!isAccepted) log('WARNING', 'A chosen file was not accepted for the install queue.');
+                    } else if (payload.action === 'add') queue.add(payload.files);
                     else if (payload.action === 'resume') queue.resume();
                     else if (payload.action === 'remove') queue.remove(Number(payload.id));
                     else if (payload.action === 'clear') queue.remove();
@@ -959,6 +1016,10 @@ module.exports.onStart = function () {
                     if (payload && payload.marketFile !== undefined) {
                         const marketFile = String(payload.marketFile).slice(0, 200);
                         runJob({ kind: 'install', marketFile }, () => installFromMarket(marketFile));
+                        break;
+                    }
+                    if (!isTV && payload && uploads.isUpload(payload.uploadId)) {
+                        startUpload(payload.uploadId, false);
                         break;
                     }
                     const source = payload && payload.url;
