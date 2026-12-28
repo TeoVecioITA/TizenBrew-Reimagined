@@ -210,6 +210,9 @@
 
 /* Language menu */
 .dash-language { position: relative; }
+.dash-flag { width: 24px; height: 16px; flex: 0 0 auto; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+.dash-language-option .dash-flag { margin-right: 11px; }
+.dash-language-option .dash-flag + span { flex: 1 1 auto; }
 .dash-language-name,
 .dash-language-code { margin-left: 7px; }
 .dash-language-code { display: none; }
@@ -471,6 +474,7 @@ a.dash-help:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
 .dash-header.is-tv .dash-pill { height: 44px; font-size: 1.1rem; }
 .dash-header.is-tv .dash-icon-button { min-width: 52px; height: 52px; font-size: 1.1rem; }
 .dash-header.is-tv .dash-icon { width: 28px; height: 28px; }
+.dash-header.is-tv .dash-flag { width: 33px; height: 22px; }
 .dash-header.is-tv .dash-language-list { width: 260px; }
 .dash-header.is-tv .dash-language-option { min-height: 50px; font-size: 1.15rem; }
 
@@ -515,6 +519,7 @@ a.dash-help:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
     .dash-header-actions > * + * { margin-left: 4px; }
     .dash-icon-button { min-width: 38px; height: 38px; }
     .dash-language-trigger { padding: 0 7px; }
+    .dash-language-trigger .dash-flag { width: 21px; height: 14px; }
     .dash-language-code { margin-left: 4px; }
     .dash-language-chevron { display: none; }
     .dash-pill { padding: 0 10px; font-size: .75rem; }

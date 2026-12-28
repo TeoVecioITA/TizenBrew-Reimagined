@@ -1,6 +1,7 @@
-import { CheckIcon, ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/20/solid';
+import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
+import Flag from './Flag.jsx';
 import { FocusButton } from './Item.jsx';
 import { isTv } from './useInstaller.js';
 
@@ -124,7 +125,7 @@ export default function LanguageMenu() {
                 aria-label={`${t('language.label')}: ${languages[selected].name}`}
                 onClick={() => (open ? close() : openMenu())}
             >
-                <GlobeAltIcon className="dash-icon" />
+                <Flag code={languages[selected].code} />
                 <span className="dash-language-name">{languages[selected].name}</span>
                 <span className="dash-language-code">{current.toUpperCase()}</span>
                 <ChevronDownIcon className={`dash-language-chevron ${open ? 'is-open' : ''}`} />
@@ -150,6 +151,7 @@ export default function LanguageMenu() {
                             onMouseEnter={() => setActive(index)}
                             onClick={() => choose(index)}
                         >
+                            <Flag code={language.code} />
                             <span>{language.name}</span>
                             {index === selected && <CheckIcon className="dash-language-check" />}
                         </li>
