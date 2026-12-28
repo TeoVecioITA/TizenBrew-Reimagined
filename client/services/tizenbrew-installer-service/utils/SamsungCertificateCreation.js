@@ -1,22 +1,57 @@
 const { Signature, SamsungCertificateCreator } = require('tizen')
 const { getDuid } = require('./Buxton2.js');
+const { createInstallerError, redact } = require('./InstallerError.js');
 const forge = require('node-forge');
 const JSZip = require('jszip');
 
-function createSamsungCertificate(authorInfo, accessInfo, adbClient, isTV) {
-    return new Promise((resolve, reject) => {
-        getDuid(adbClient, isTV)
-            .then(duid => {
-                const creator = new SamsungCertificateCreator();
-                creator.createCertificate(authorInfo, accessInfo, [duid])
-                    .then(cert => {
-                        resolve(cert);
-                    })
-                    .catch(error => {
-                        reject(new Error(`Samsung Certificate Creation Error: ${error.message}`));
-                    });
-            })
-    });
+/**
+ * Returns the stored author certificate and its password if they can sign new packages, otherwise null.
+ * Apps can only be updated with the author certificate they were installed with, so it is kept while it works.
+ */
+function findReusableAuthor(config) {
+    if (!config.authorCert || !config.password || config.authorRejected) return null;
+    try {
+        const der = forge.util.decode64(config.authorCert);
+        const p12 = forge.pkcs12.pkcs12FromAsn1(forge.asn1.fromDer(der), false, config.password);
+        const getBags = type => p12.getBags({ bagType: type })[type] || [];
+        const keyBag = getBags(forge.pki.oids.pkcs8ShroudedKeyBag)[0];
+        const now = new Date();
+        const isUsable = getBags(forge.pki.oids.certBag).some(bag => bag.cert
+            && bag.cert.publicKey.n && bag.cert.publicKey.n.equals(keyBag.key.n)
+            && bag.cert.validity.notBefore <= now && bag.cert.validity.notAfter > now);
+        return isUsable ? { authorCert: der, password: config.password } : null;
+    } catch (_) {
+        return null;
+    }
+}
+
+// The steps of SamsungCertificateCreator.createCertificate without those for the author certificate.
+async function createWithExistingAuthor(authorInfo, accessInfo, duid, author) {
+    const creator = new SamsungCertificateCreator();
+    const info = Object.assign({}, authorInfo, { password: author.password });
+    await creator._downloadVDCertificates();
+    const request = creator._generateDistributorCert(info, [duid]);
+    const distributorXML = await creator._fetchDistributorCert(accessInfo, info, request);
+    const certificate = await creator._fetchDistributorCert(accessInfo, info, request);
+    return {
+        authorCert: author.authorCert,
+        distributorCert: await creator._generateDistributorPKCS12(request, certificate, info),
+        distributorXML,
+        password: author.password,
+        authorReused: true
+    };
+}
+
+function createSamsungCertificate(authorInfo, accessInfo, adbClient, isTV, reusableAuthor) {
+    return getDuid(adbClient, isTV)
+        .then(duid => {
+            if (reusableAuthor) return createWithExistingAuthor(authorInfo, accessInfo, duid, reusableAuthor);
+            return new SamsungCertificateCreator().createCertificate(authorInfo, accessInfo, [duid])
+                .then(certificate => Object.assign({ password: authorInfo.password, authorReused: false }, certificate));
+        })
+        .catch(error => {
+            throw createInstallerError('CERTIFICATE_CREATE_FAILED', redact(`Samsung Certificate Creation Error: ${error.message}`));
+        });
 }
 
 function resignPackage(certificates, packageBuffer) {
@@ -56,9 +91,9 @@ function resignPackage(certificates, packageBuffer) {
 
             resolve(await newZip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
         } catch (error) {
-            reject(new Error(`Resigning Package Error: ${error.message}`));
+            reject(createInstallerError('SIGNING_FAILED', `Resigning Package Error: ${error.message}`));
         }
     });
 }
 
-module.exports = { createSamsungCertificate, resignPackage };
+module.exports = { createSamsungCertificate, findReusableAuthor, resignPackage };

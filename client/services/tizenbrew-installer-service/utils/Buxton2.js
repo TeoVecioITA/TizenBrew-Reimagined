@@ -1,4 +1,5 @@
 const { execSync } = require('child_process');
+const { runCommand, outputToText } = require('./AdbShell.js');
 
 function getValue(valueName) {
     const cmd = execSync(`buxton2ctl get system ${valueName}`, { encoding: 'utf8' });
@@ -11,24 +12,21 @@ function setValue(valueName, type, value) {
 }
 
 function getDuid(adbClient, isTV) {
-    return new Promise((resolve, reject) => {
-        const stream = adbClient.createStream('shell:0 getduid')
-        stream.on('data', (data) => {
-            const duid = data.toString().trim();
-            if (adbClient._stream && isTV) {
-                adbClient._stream.removeAllListeners('connect');
-                adbClient._stream.removeAllListeners('error');
-                adbClient._stream.removeAllListeners('close');
-                adbClient._stream.end();
-                adbClient._stream.destroy();
-                adbClient._stream = null;
-                adbClient = null;
-            }
-            resolve(duid);
-        });
-        stream.on('error', (error) => {
-            reject(error);
-        });
+    return runCommand(adbClient, 'shell:0 getduid', {
+        timeoutMs: 15000,
+        settleAfter: output => outputToText(output).trim() ? 300 : null
+    }).then(result => {
+        if (adbClient._stream && isTV) {
+            adbClient._stream.removeAllListeners('connect');
+            adbClient._stream.removeAllListeners('error');
+            adbClient._stream.removeAllListeners('close');
+            adbClient._stream.end();
+            adbClient._stream.destroy();
+            adbClient._stream = null;
+        }
+        const duid = outputToText(result.output).trim();
+        if (!duid) throw new Error('The TV did not return its device ID (DUID).');
+        return duid;
     });
 }
 

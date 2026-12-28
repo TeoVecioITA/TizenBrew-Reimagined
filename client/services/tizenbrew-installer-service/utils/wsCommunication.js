@@ -26,7 +26,19 @@ const Events = {
     DeleteConfiguration: 5,
     ConnectToTV: 6,
     InstallFile: 7,
-    ConnectionStatus: 8
+    ConnectionStatus: 8,
+    UninstallPackage: 9,
+    JobState: 10,
+    MarketCatalog: 11,
+    DiscoverTVs: 12,
+    CertificateBackup: 13,
+    MyApps: 14,
+    RemoveApp: 15,
+    InstallQueue: 16,
+    FinalCheck: 17,
+    SavedTVs: 18,
+    Diagnostics: 19,
+    AppInfo: 20
 };
 
 module.exports = {

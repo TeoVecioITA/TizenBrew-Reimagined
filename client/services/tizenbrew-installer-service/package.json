@@ -1,11 +1,13 @@
 {
   "name": "tizenbrew-installer-service",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prebuild": "node -e \"fs.rmSync('transpiled', { recursive: true, force: true })\"",
     "build": "babel . --out-dir transpiled --copy-files && node node_modules/@vercel/ncc/dist/ncc/cli.js build transpiled/index.js -o ./dist",
-    "postinstall": "node scripts/patch-dependencies.js"
+    "postinstall": "node scripts/patch-dependencies.js",
+    "test": "node --test test/backup.test.js test/discovery.test.js test/installerError.test.js test/library.test.js test/marketplace.test.js test/marketplaceService.test.js test/service.test.js test/toolsService.test.js"
   },
   "keywords": [],
   "author": "",

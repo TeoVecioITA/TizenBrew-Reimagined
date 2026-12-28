@@ -7,19 +7,57 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 module.exports.onStart = function () {
     const express = require('express');
+    const http = require('http');
     const request = require('./utils/HttpClient.js');
     const adbhost = require('adbhost');
-    const { readConfig, writeConfig } = require('./utils/configuration.js');
+    const { readConfig, writeConfig, hasCertificates, backupConfig } = require('./utils/configuration.js');
     const { fetchLatestRelease } = require('./utils/GitHubAPI.js')
-    const { createSamsungCertificate, resignPackage } = require('./utils/SamsungCertificateCreation.js');
+    const { createSamsungCertificate, findReusableAuthor, resignPackage } = require('./utils/SamsungCertificateCreation.js');
     const { writeFileSync, readFileSync, readdirSync, statSync, mkdirSync, existsSync, appendFileSync } = require('fs');
     const { setValue } = require('./utils/Buxton2.js');
-    const { join, dirname } = require('path');
-    const { parsePackage, installPackage } = require('./utils/PackageInstallation.js');
+    const { join, dirname, basename } = require('path');
+    const { parsePackage, installPackage, uninstallPackage } = require('./utils/PackageInstallation.js');
     const { Connection, Events } = require('./utils/wsCommunication.js');
-    const { homedir } = require('os');
+    const { homedir, hostname, release: systemRelease, userInfo } = require('os');
     const AccessInfoHTMLPage = require('./utils/HTMLPage.js');
     const PushFile = require('./utils/FilePusher.js');
+    const { runCommand, outputToText } = require('./utils/AdbShell.js');
+    const { isAllowedOrigin } = require('./utils/OriginPolicy.js');
+    const { createMarketplace } = require('./utils/Marketplace.js');
+    const { createTvDiscovery, readTvInfo } = require('./utils/TvDiscovery.js');
+    const { isIP } = require('net');
+    const { createBackup, openBackup, readExpiry } = require('./utils/CertificateBackup.js');
+    const { createLibrary } = require('./utils/Library.js');
+    const { readAppList, describeApps } = require('./utils/TvApps.js');
+    const { createInstallQueue } = require('./utils/InstallQueue.js');
+    const { createFinalCheck } = require('./utils/FinalCheck.js');
+    const { createUpdateCheck } = require('./utils/UpdateCheck.js');
+    const { buildDiagnostics } = require('./utils/Diagnostics.js');
+    const { getNetwork } = require('./utils/NetworkInfo.js');
+    const appVersion = require('./package.json').version;
+    const {
+        createInstallerError, toInstallerError, toPayload, toLogLine, redact, isValidPackageId,
+        classifyConnectionError, classifyDownloadError
+    } = require('./utils/InstallerError.js');
+
+    function readPort(name, fallback) {
+        const port = Number.parseInt(process.env[name] || '', 10);
+        return port > 0 && port < 65536 ? port : fallback;
+    }
+    const uiPort = readPort('TBI_PORT', 8091);
+    const authPort = readPort('TBI_AUTH_PORT', 4794);
+    const adbPort = readPort('TBI_ADB_PORT', 26101);
+    const configuredCertificateTimeout = Number.parseInt(process.env.TBI_CERTIFICATE_TIMEOUT_MS || '', 10);
+    const certificateTimeout = configuredCertificateTimeout > 0 ? configuredCertificateTimeout : 180000;
+    const ownPackageId = 'xvvl3S1bTI';
+    const tizenBrewPackageId = 'xvvl3S1bvH';
+    const installerRepo = 'reisxd/TizenBrewInstaller';
+    const ownRepo = 'TeoVecioITA/TizenBrew-Reimagined';
+    const tvApiPort = readPort('TBI_TV_API_PORT', 8001);
+    const repoPattern = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+    // Buffer.alloc is checked on purpose: before Node 4.5 Buffer.from exists but is Uint8Array.from.
+    const decodeBase64 = value => Buffer.alloc ? Buffer.from(value, 'base64') : new Buffer(value, 'base64');
+    const encodeBinary = value => (Buffer.alloc ? Buffer.from(value, 'binary') : new Buffer(value, 'binary')).toString('base64');
 
     const logFile = join(homedir(), '.tizenbrew-installer', 'logs', 'installer.log');
     function log(level, message) {
@@ -33,6 +71,7 @@ module.exports.onStart = function () {
         }
     }
     log('INFO', 'Installer service started.');
+    const market = createMarketplace({ request, log, cacheDir: join(homedir(), '.tizenbrew-installer', 'market') });
 
     let WebSocket;
     let adbClient;
@@ -42,13 +81,55 @@ module.exports.onStart = function () {
     let reconnectTimer = null;
     let reconnectAttempt = 0;
     let installInProgress = false;
+    let certificateAttempt = null;
+    // Sent to every UI that connects. The ID keeps rising across restarts, so a UI can tell which outcome it already showed.
+    let jobState = { id: 0, running: false, kind: null, status: null };
+    let platformRequest = null;
+    // The last install refused because of a different author certificate, kept with its file so that it can be
+    // repeated without a second download, also after the old app was already removed.
+    let mismatchedInstall = null;
     let connectionState = { status: 'DISCONNECTED', ip: null, attempt: 0 };
     const wsClients = new Set();
     const configuredReconnectLimit = Number.parseInt(process.env.TBI_MAX_RECONNECT_ATTEMPTS || '5', 10);
     const maxReconnectAttempts = Number.isFinite(configuredReconnectLimit) ? Math.max(0, Math.min(20, configuredReconnectLimit)) : 5;
-    let wsClient = null;
     let canConnectToDevice = null;
     let isConnected = false;
+    // The UIs that wait for a TV. The network is only searched for them.
+    const discoveryClients = new Set();
+    const discovery = createTvDiscovery({
+        log,
+        adbPort,
+        apiPort: tvApiPort,
+        hosts: process.env.TBI_SCAN_HOSTS ? process.env.TBI_SCAN_HOSTS.split(',') : null,
+        isPaused: () => isConnected || Boolean(connectionPromise) || installInProgress,
+        onUpdate: state => {
+            discoveryClients.forEach(client => client.send(client.Event(Events.DiscoverTVs, state)));
+            // A saved TV is followed when the router gave it another address.
+            if (state.tvs.filter(tv => library.moveTv(tv.id, tv.ip)).length) sendSavedTvs();
+        }
+    });
+    const library = createLibrary({ file: join(homedir(), '.tizenbrew-installer', 'library.json'), log });
+    // The connected TV as { ip, promise, tv }. Its entry in the library is only known once it answered.
+    let connectedTv = null;
+    // The apps the last list offered for removal, so that no other package can be removed.
+    let managedApps = { tvId: null, ids: [] };
+    const releases = new Map();
+    const updateCheck = createUpdateCheck({ request, repo: ownRepo, version: appVersion, log });
+    const queue = createInstallQueue({
+        isBusy: () => installInProgress,
+        isConnected: () => Boolean(adbClient && isConnected),
+        current: () => jobState.running && jobState.marketFile ? { file: jobState.marketFile, label: jobState.label || jobState.marketFile } : null,
+        start: file => runJob({ kind: 'install', marketFile: file, queued: true }, () => installFromMarket(file)),
+        onUpdate: state => broadcast(Events.InstallQueue, state)
+    });
+    const finalCheck = createFinalCheck({
+        readInfo: ip => readTvInfo(ip, tvApiPort, 3000),
+        isConnected: ip => isConnected && activeDeviceIp === ip,
+        onUpdate: state => {
+            broadcast(Events.FinalCheck, state);
+            if (finalCheck.expectsDisconnect(activeDeviceIp) && !isConnected && !connectionPromise) stopExpecting();
+        }
+    });
     if (process.version === 'v4.4.3') {
         WebSocket = require('ws-old');
     } else {
@@ -56,39 +137,56 @@ module.exports.onStart = function () {
     }
 
     const app = express();
-    app.get('/__tizenbrew_reimagined/health', (_, res) => res.type('text/plain').send('tizenbrew-reimagined-service-v1'));
+    app.get('/__tizenbrew_reimagined/health', (_, res) => res.type('text/plain').send('tizenbrew-reimagined-service-v5'));
     if (!isTV) {
         // Enable static file serving for frontend
-                log('INFO', 'Local installer UI is listening on port 8091.');
+                log('INFO', 'Local installer UI is listening on port ' + uiPort + '.');
         if (existsSync(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client`)) {
             app.use(express.static(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client`));
         } else app.use(express.static(join(__dirname, '../../')));
     }
 
-    app.get('/ui/dist/index.html/desktop', (_, res) => {
+    // Pages are routed in the browser, so reloading any of them has to return the same document.
+    app.get('/ui/dist/index.html/:page', (_, res) => {
         if (existsSync(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client`)) {
             res.sendFile(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client/ui/dist/index.html`);
         } else res.sendFile((join(__dirname, '../../ui/dist/index.html')));
     });
 
-    app.get('/ui/dist/index.html/guide', (_, res) => {
-        if (existsSync(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client`)) {
-            res.sendFile(`${process.platform === 'win32' ? 'C:\\' : '/'}snapshot/client/ui/dist/index.html`);
-        } else res.sendFile((join(__dirname, '../../ui/dist/index.html')));
-    });
-
-    let isTizen7OrHigher = isTV && Number(tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').split('.')[0]) >= 7;
+    const platformMajor = isTV && Number(tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').split('.')[0]);
     const isTizen3 = isTV && tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').startsWith('3.0');
-    const server = app.listen(8091);
-    const wsServer = new WebSocket.Server({ server });
+    const wsServer = new WebSocket.Server({
+        noServer: true,
+        verifyClient: info => {
+            const allowed = isAllowedOrigin(info.origin, info.req.headers.host, isTV);
+            if (!allowed) log('WARNING', `Rejected a WebSocket connection from origin ${String(info.origin).slice(0, 200)}.`);
+            return allowed;
+        }
+    });
+
+    // On a computer only its own browser needs the service. "localhost" may resolve to either loopback address.
+    // On the TV the sign-in page is opened from a phone, so it listens everywhere.
+    function listenLocally(handler, port, onUpgrade) {
+        const hosts = process.env.TBI_HOST ? [process.env.TBI_HOST] : isTV ? [undefined] : ['127.0.0.1', '::1'];
+        hosts.forEach((host, index) => {
+            const server = http.createServer(handler);
+            if (onUpgrade) server.on('upgrade', onUpgrade);
+            server.on('error', error => {
+                log(index === 0 ? 'ERROR' : 'WARNING', `Could not listen on ${host || 'all addresses'}, port ${port}: ${error.message}`);
+                if (index === 0) throw error;
+            });
+            if (host) server.listen(port, host);
+            else server.listen(port);
+        });
+    }
+    listenLocally(app, uiPort, (req, socket, head) => {
+        wsServer.handleUpgrade(req, socket, head, ws => wsServer.emit('connection', ws, req));
+    });
 
     function setConnectionState(status, details = {}) {
         if (connectionState.status !== status) log(status === 'ERROR' ? 'ERROR' : status === 'UNSTABLE' ? 'WARNING' : 'INFO', `Connection state changed to ${status}.`);
         connectionState = { status, ip: activeDeviceIp, attempt: 0, ...details };
-        const event = JSON.stringify({ type: Events.ConnectionStatus, payload: connectionState });
-        for (const client of wsClients) {
-            if (client.readyState === WebSocket.OPEN) client.send(event);
-        }
+        broadcast(Events.ConnectionStatus, connectionState);
     }
 
     function stopReconnect() {
@@ -96,10 +194,24 @@ module.exports.onStart = function () {
         reconnectTimer = null;
     }
 
-    function scheduleReconnect() {
+    // The TV was set up for itself and now refuses this computer, which is not a problem to report.
+    function stopExpecting() {
+        if (!reconnectTimer && !reconnectEnabled) return;
+        stopReconnect();
+        reconnectEnabled = false;
+        setConnectionState('DISCONNECTED');
+    }
+
+    function scheduleReconnect(lastError) {
+        if (finalCheck.expectsDisconnect(activeDeviceIp)) {
+            stopExpecting();
+            return;
+        }
         if (isTV || !reconnectEnabled || reconnectTimer || connectionPromise) return;
         if (reconnectAttempt >= maxReconnectAttempts) {
-            setConnectionState('ERROR', { message: 'Reconnect attempts exhausted.' });
+            const error = createInstallerError('RECONNECT_FAILED', `Reconnecting failed after ${reconnectAttempt} attempts. ${lastError ? lastError.message : ''}`);
+            log('ERROR', toLogLine(error));
+            setConnectionState('ERROR', { code: error.installerCode, detail: error.detail });
             reconnectEnabled = false;
             return;
         }
@@ -111,7 +223,7 @@ module.exports.onStart = function () {
             createAdbConnection(activeDeviceIp, true).then(() => {
                 reconnectAttempt = 0;
                 setConnectionState('CONNECTED');
-            }).catch(() => scheduleReconnect());
+            }).catch(error => scheduleReconnect(error));
         }, delay);
     }
 
@@ -146,41 +258,56 @@ module.exports.onStart = function () {
                 if (error) reject(error);
                 else resolve(client);
             };
-            const onFailure = (error) => {
+            const onFailure = (streamError) => {
+                const error = streamError && classifyConnectionError(streamError, { ip: host });
                 const wasActiveClient = adbClient === client;
                 if (wasActiveClient) {
                     adbClient = null;
                     isConnected = false;
                 }
-                if (error) log('WARNING', `ADB connection ended: ${error.message}`);
+                if (error) log('WARNING', `ADB connection ended: ${toLogLine(error)}`);
                 if (connected && wasActiveClient) {
-                    setConnectionState('DISCONNECTED', { message: error?.message || 'ADB connection closed.' });
-                    scheduleReconnect();
+                    if (isTV && !error) {
+                        // The on-TV installer closes its own connection after each install.
+                        setConnectionState('DISCONNECTED');
+                        return;
+                    }
+                    const lost = createInstallerError('TV_CONNECTION_LOST', error ? error.detail : 'The TV closed the ADB connection.');
+                    setConnectionState('DISCONNECTED', { code: lost.installerCode, detail: lost.detail });
+                    scheduleReconnect(lost);
                 } else if (!connected) {
-                    finish(error || new Error('ADB connection closed before it was established.'));
+                    finish(error || createInstallerError('TV_RESET', 'The TV closed the ADB connection before it was established.', { ip: host }));
                 }
             };
             try {
-                client = adbhost.createConnection({ host, port: 26101 });
+                client = adbhost.createConnection({ host, port: adbPort });
+                ignoreUnknownStreams(client);
                 const stream = client._stream;
                 timeout = setTimeout(() => {
                     if (client === adbClient) adbClient = null;
                     try { stream.destroy(); } catch (_) { }
-                    finish(new Error('Connection to the TV timed out after 8 seconds.'));
+                    finish(createInstallerError('TV_TIMEOUT', 'Connection to the TV timed out after 8 seconds.', { ip: host }));
                 }, 8000);
-                stream.on('connect', () => {
+                // The client's own 'connect' follows the ADB handshake. A TV with another Host PC IP accepts the
+                // socket and closes it right away, so an open socket alone does not mean it is connected.
+                client.once('connect', () => {
+                    if (settled) return;
                     connected = true;
                     activeDeviceIp = host;
                     adbClient = client;
                     isConnected = true;
+                    if (!isTV) {
+                        reconnectEnabled = true;
+                        requestPlatformVersion();
+                        identifyTv(host);
+                    }
                     finish();
-                    if (!isTV) reconnectEnabled = true;
                     setConnectionState('CONNECTED');
                 });
                 stream.on('error', onFailure);
                 stream.on('close', () => onFailure());
             } catch (error) {
-                finish(new Error(`ADB connection error: ${error.message}`));
+                finish(classifyConnectionError(error, { ip: host }));
             }
         });
         connectionPromise = connecting.then(client => {
@@ -194,6 +321,72 @@ module.exports.onStart = function () {
     }
 
 
+    function sendSavedTvs() {
+        broadcast(Events.SavedTVs, { tvs: library.getTvs() });
+    }
+
+    function identifyTv(ip) {
+        const current = { ip, tv: null };
+        connectedTv = current;
+        current.promise = readTvInfo(ip, tvApiPort, 3000).then(info => {
+            current.tv = library.rememberTv(ip, info);
+            sendSavedTvs();
+            return current.tv;
+        });
+    }
+
+    // adbhost throws from its socket handler, ending the process, when a packet arrives for a stream it already closed.
+    function ignoreUnknownStreams(client) {
+        const handlePacket = client._onPacket;
+        client._onPacket = function () {
+            const packet = this._packet;
+            const isStreamPacket = packet.cmd === 'WRTE' || packet.cmd === 'OKAY' || packet.cmd === 'CLSE';
+            if (isStreamPacket && !this._userStreams[packet.arg2]) return;
+            handlePacket.call(this);
+        };
+    }
+
+    function requestPlatformVersion() {
+        const versionStart = 64 * 3;
+        const versionEnd = 64 * 4;
+        const request = {
+            client: adbClient,
+            ip: activeDeviceIp,
+            major: platformRequest && platformRequest.ip === activeDeviceIp ? platformRequest.major : null,
+            version: platformRequest && platformRequest.ip === activeDeviceIp ? platformRequest.version : null
+        };
+        request.promise = runCommand(adbClient, 'sysinfo:', {
+            timeoutMs: 5000,
+            settleAfter: output => output.length >= versionEnd ? 0 : null
+        }).then(result => {
+            const text = outputToText(result.output.slice(versionStart, versionEnd));
+            const major = Number.parseInt(text, 10);
+            // "6" alone could be a 6.5, so it is not enough to refuse an app that needs 6.5.
+            const version = /^\s*(\d+(?:\.\d+)+)/.exec(text);
+            if (major > 0) request.major = major;
+            if (version) request.version = version[1];
+            return request.major;
+        }).catch(() => request.major);
+        platformRequest = request;
+        return request.promise;
+    }
+
+    // Null when the TV does not report its version.
+    async function getPlatformMajor() {
+        if (isTV) return platformMajor;
+        const major = platformRequest && platformRequest.client === adbClient ? await platformRequest.promise : null;
+        return major || requestPlatformVersion();
+    }
+
+    // For example "6.5", or null without a connected TV or when the TV did not report it.
+    async function getPlatformVersion() {
+        if (isTV) return tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version');
+        const current = platformRequest;
+        if (!isConnected || !current || current.client !== adbClient) return null;
+        await current.promise;
+        return current.version;
+    }
+
     function mkdirRecursive(targetDir) {
         if (existsSync(targetDir)) return;
         const parent = dirname(targetDir);
@@ -203,155 +396,585 @@ module.exports.onStart = function () {
         mkdirSync(targetDir);
     }
 
+    function broadcast(type, payload) {
+        const event = JSON.stringify({ type, payload });
+        for (const client of wsClients) {
+            if (client.readyState === WebSocket.OPEN) client.send(event);
+        }
+    }
+
+    function broadcastError(error) {
+        log('ERROR', toLogLine(error));
+        broadcast(Events.Error, toPayload(error));
+    }
+
+    function sendStatus(status) {
+        jobState.status = `installStatus.${status}`;
+        broadcast(Events.InstallationStatus, jobState.status);
+    }
+
+    // Runs one install job at a time. Its progress and outcome go to every UI, so a reloaded page can follow it.
+    function runJob(details, job) {
+        installInProgress = true;
+        jobState = Object.assign({ id: Math.max(jobState.id + 1, Date.now()), running: true, status: 'installStatus.preparing' }, details);
+        log('INFO', `Job started: ${details.kind} ${details.repo || details.marketFile || details.label || details.packageId || ''}`);
+        broadcast(Events.JobState, jobState);
+        sendStatus('preparing');
+
+        const finish = (result) => {
+            installInProgress = false;
+            jobState.running = false;
+            if (result) jobState.result = result;
+        };
+        Promise.resolve().then(job).then(output => {
+            // Without output the job stopped because the user has to sign in to Samsung first.
+            finish(output === null ? null : { ok: true, notice: jobState.notice });
+            const isRemoval = details.kind === 'remove';
+            if (output === null) {
+                jobState.status = null;
+                broadcast(Events.InstallPackage, { response: 2 });
+            } else {
+                sendStatus(isRemoval ? 'removed' : 'installed');
+                broadcast(Events.InstallPackage, { response: 0, result: String(output), notice: jobState.notice });
+            }
+        }, error => {
+            finish({ ok: false, error: toPayload(error) });
+            sendStatus('failed');
+            broadcastError(error);
+        }).then(() => {
+            broadcast(Events.JobState, jobState);
+            queue.jobFinished(jobState);
+        });
+    }
+
+    function pushToTV(targetPath, content) {
+        return new Promise((resolve, reject) => {
+            PushFile(adbClient, targetPath, content, error => error ? reject(error) : resolve());
+        }).catch(error => { throw toInstallerError(error, 'FILE_TRANSFER_FAILED'); });
+    }
+
+    async function transferPackage(prepared) {
+        const packagePath = `/home/owner/share/tmp/sdk_tools/package.${prepared.isWgt ? 'wgt' : 'tpk'}`;
+        if (isTV) {
+            try {
+                if (!existsSync('/home/owner/share/tmp/sdk_tools')) mkdirRecursive('/home/owner/share/tmp/sdk_tools');
+                writeFileSync(packagePath, prepared.buffer);
+            } catch (error) {
+                throw createInstallerError(error.code === 'ENOSPC' ? 'TV_STORAGE_FULL' : 'FILE_TRANSFER_FAILED', error.message);
+            }
+            return packagePath;
+        }
+        await pushToTV(packagePath, prepared.buffer);
+        return packagePath;
+    }
+
+    // Lets the installer on the TV sign apps with the same certificate as this computer. Some TVs only accept files
+    // in the folder for packages. The installer is on the TV by then, so a refusal only adds a notice to the result.
+    async function copyCertificateToTv(prepared) {
+        const configPath = `${homedir()}/share/tizenbrewInstallerConfig.json`;
+        if (isTV || !prepared.isSigned || prepared.repo !== installerRepo) return;
+        try { await pushToTV('/home/owner/share/tizenbrewInstallerConfig.json', readFileSync(configPath)); }
+        catch (error) {
+            log('WARNING', `The certificate was not copied to the TV: ${toLogLine(error)}`);
+            jobState.notice = 'CERTIFICATE_NOT_COPIED';
+        }
+    }
+
+    async function runInstallCommand(packagePath, packageId) {
+        if (isTizen3 && isTV) {
+            try { return await installPackage(packagePath, packageId); }
+            finally {
+                setValue('db/sdk/develop/ip', 'string', '127.0.0.1');
+                setValue('db/sdk/develop/mode', 'int32', '1');
+            }
+        }
+        const client = isTV ? await createAdbConnection() : adbClient;
+        // Without a client installPackage would run the on-TV command on this computer.
+        if (!client) throw createInstallerError('TV_CONNECTION_LOST', 'The connection to the TV was lost before the installation.');
+        const result = await installPackage(packagePath, packageId, client);
+        if (isTV && client._stream) {
+            const stream = client._stream;
+            setTimeout(() => {
+                if (!stream.destroyed && !installInProgress) stream.destroy();
+            }, 5000);
+        }
+        return result;
+    }
+
+    // Returns null when the user has to sign in to Samsung first. An unsigned package on Tizen 7+ fails with
+    // certificate errors, so an unknown version never leads to an unsigned install or to removing an app.
+    async function prepareSigning(removesApp) {
+        const major = await getPlatformMajor();
+        const config = readConfig();
+        const usable = hasCertificates(config);
+        if (!major && (removesApp || !usable)) {
+            throw createInstallerError('TV_VERSION_UNKNOWN', 'The TV did not report its Tizen version, so nothing was changed on it.');
+        }
+        if (major && major < 7) return { certificates: null };
+        if (!usable) return null;
+        return {
+            certificates: {
+                authorCert: decodeBase64(config.authorCert).toString('binary'),
+                distributorCert: decodeBase64(config.distributorCert).toString('binary'),
+                password: config.password
+            }
+        };
+    }
+
+    async function preparePackage(source, signing) {
+        const pkg = await parsePackage(source.buffer);
+        jobState.packageId = pkg.packageId;
+        let buffer = source.buffer;
+        if (signing.certificates) {
+            sendStatus('resigning');
+            try { buffer = await resignPackage(signing.certificates, source.buffer); }
+            catch (error) { throw toInstallerError(error, 'SIGNING_FAILED', { packageId: pkg.packageId }); }
+        }
+        sendStatus('parsing');
+        return { source, buffer, repo: source.repo, packageId: pkg.packageId, name: pkg.name, version: pkg.version, isWgt: pkg.isWgt, isSigned: Boolean(signing.certificates) };
+    }
+
+    // The author certificate is reused when the user signs in again. If the TV refuses a package because of that
+    // certificate, the next sign-in has to create a new one.
+    function rememberCertificateResult(accepted) {
+        const config = readConfig();
+        if (!config.authorReused) return;
+        config.authorReused = false;
+        if (!accepted) config.authorRejected = true;
+        try { writeConfig(config); }
+        catch (error) { log('WARNING', `Could not save the certificate state: ${error.message}`); }
+    }
+
+    function describeFailure(error, prepared) {
+        const context = { packageId: prepared.packageId };
+        if (prepared.repo) context.repo = prepared.repo;
+        const failure = toInstallerError(error, 'INSTALL_FAILED', context);
+        if (failure.installerCode === 'CERTIFICATE_INVALID' && prepared.isSigned) rememberCertificateResult(false);
+        if (failure.installerCode === 'AUTHOR_CERT_MISMATCH') {
+            mismatchedInstall = {
+                packageId: prepared.packageId,
+                source: prepared.source,
+                ip: activeDeviceIp,
+                removed: false,
+                removalUnclear: false
+            };
+        }
+        return failure;
+    }
+
+    async function completeInstall(prepared) {
+        if (prepared.isSigned) rememberCertificateResult(true);
+        if (mismatchedInstall && mismatchedInstall.packageId === prepared.packageId) mismatchedInstall = null;
+        log('INFO', `Package ${prepared.packageId} was installed.`);
+        await copyCertificateToTv(prepared);
+        if (isTV) return;
+        await recordInstall(prepared);
+        if (prepared.packageId === tizenBrewPackageId && activeDeviceIp) finalCheck.start(activeDeviceIp);
+    }
+
+    async function recordInstall(prepared) {
+        const { source } = prepared;
+        const tv = connectedTv && connectedTv.ip === activeDeviceIp ? await connectedTv.promise : null;
+        if (!tv) return;
+        library.recordApp(tv.id, {
+            packageId: prepared.packageId,
+            name: prepared.name || source.label || null,
+            version: prepared.version,
+            repo: source.repo,
+            tag: source.tag,
+            marketFile: source.marketFile,
+            sha256: source.sha256
+        });
+    }
+
+    // The newest release of a repository, or null. GitHub only answers 60 requests per hour.
+    async function getLatestTag(repo) {
+        const key = repo.toLowerCase();
+        const known = releases.get(key);
+        if (known && Date.now() - known.time < 30 * 60 * 1000) return known.release;
+        let release = null;
+        try {
+            const latest = await fetchLatestRelease(repo);
+            if (latest && typeof latest.tag_name === 'string') release = { tag: latest.tag_name.slice(0, 60) };
+        } catch (error) {
+            log('WARNING', `The newest version of ${repo} is unknown: ${toLogLine(error)}`);
+        }
+        releases.set(key, { time: Date.now(), release });
+        return release;
+    }
+
+    async function listMyApps() {
+        const client = adbClient;
+        const tv = await connectedTv.promise;
+        const records = library.getApps(tv.id);
+        const attempt = (promise, description) => promise.catch(error => {
+            log('WARNING', `${description}: ${toLogLine(toInstallerError(error))}`);
+            return null;
+        });
+        const [listed, catalog] = await Promise.all([
+            attempt(readAppList(client), 'The apps on the TV could not be listed'),
+            attempt(market.listPackages(), 'The catalog is not available for the list of apps')
+        ]);
+        const known = {};
+        const describe = () => describeApps(listed, records, catalog || [], known);
+        const repos = describe().map(item => item.repo).filter((repo, index, all) => repo && all.indexOf(repo) === index).slice(0, 15);
+        await Promise.all(repos.map(repo => getLatestTag(repo).then(release => { if (release) known[repo.toLowerCase()] = release; })));
+        const apps = describe();
+        if (client !== adbClient) throw createInstallerError('TV_NOT_CONNECTED', 'The TV was disconnected in the meantime.');
+        managedApps = { tvId: tv.id, ids: apps.filter(item => item.isRemovable).map(item => item.packageId) };
+        return { apps, isFromTv: Boolean(listed), updatesKnown: Boolean(catalog) && repos.every(repo => known[repo.toLowerCase()]), tvId: tv.id };
+    }
+
+    async function removeApp(packageId, tvId) {
+        sendStatus('uninstalling');
+        try { await uninstallPackage(packageId, adbClient); }
+        catch (error) { throw toInstallerError(error, 'UNINSTALL_FAILED', { packageId }); }
+        library.removeApp(tvId, packageId);
+        if (mismatchedInstall && mismatchedInstall.packageId === packageId) mismatchedInstall = null;
+        log('INFO', `Package ${packageId} was removed.`);
+        return 'removed';
+    }
+
+    function describeCertificate() {
+        const config = readConfig();
+        const isPresent = hasCertificates(config);
+        return { isPresent, validUntil: isPresent ? readExpiry(config) : null, backedUpAt: isPresent ? library.getBackedUpAt() : null };
+    }
+
+    async function handleBackup(payload) {
+        if (payload.action === 'export') {
+            const content = await createBackup(readConfig(), payload.password);
+            library.setBackedUpAt(new Date().toISOString());
+            log('INFO', 'A backup of the certificates was created.');
+            return { file: { name: `TizenBrew-certificate-${new Date().toISOString().slice(0, 10)}.tbcert`, content } };
+        }
+        if (payload.action !== 'import') return {};
+        const imported = await openBackup(payload.content, payload.password);
+        // Checked last: an install may have started while the file was being decrypted.
+        if (installInProgress || certificateAttempt) {
+            const busy = new Error('The certificates are in use.');
+            busy.backupCode = 'BUSY';
+            throw busy;
+        }
+        if (backupConfig()) log('INFO', 'The previous certificates were backed up.');
+        writeConfig(Object.assign(readConfig(), imported));
+        library.setBackedUpAt(new Date().toISOString());
+        log('INFO', 'The certificates were restored from a backup.');
+        return {};
+    }
+
+    async function describeSystem() {
+        const network = await getNetwork();
+        const read = getValue => { try { return getValue(); } catch (_) { return ''; } };
+        const tv = connectedTv && connectedTv.tv;
+        return buildDiagnostics({
+            version: appVersion,
+            system: `${process.platform} ${systemRelease()} ${process.arch}, Node ${process.version}`,
+            date: new Date().toISOString(),
+            connection: connectionState,
+            tvModel: tv && tv.model,
+            tizenVersion: platformRequest && platformRequest.version,
+            hasCertificate: hasCertificates(readConfig()),
+            network: network.adapters.map(adapter => ({ address: adapter.address, kind: adapter.kind, isRecommended: adapter.address === network.recommended })),
+            lastJob: jobState.kind ? jobState : null,
+            log: read(() => readFileSync(logFile, 'utf8').slice(-200000))
+        }, { home: homedir(), name: read(() => userInfo().username), host: read(hostname) });
+    }
+
+    async function loadPackage(source) {
+        if (typeof source !== 'string' || !source) throw createInstallerError('PACKAGE_INVALID', 'No package or repository was selected.');
+        if (!repoPattern.test(source)) {
+            try { return { buffer: readFileSync(source), label: basename(source) }; }
+            catch (error) { throw createInstallerError('PACKAGE_INVALID', error.message); }
+        }
+        sendStatus('fetching');
+        const release = await fetchLatestRelease(source);
+        const assets = release && release.assets || [];
+        const asset = assets.find(a => a.name.endsWith('.wgt') || a.name.endsWith('.tpk'));
+        if (!asset || !asset.browser_download_url) throw createInstallerError('GITHUB_NO_PACKAGE', 'The latest release has no WGT or TPK package.', { repo: source });
+        try {
+            const response = await request(asset.browser_download_url, 60000);
+            if (!response.ok) throw createInstallerError('DOWNLOAD_FAILED', `Package download failed with HTTP ${response.status}.`, { httpStatus: response.status });
+            return { buffer: await response.buffer(), repo: source, tag: typeof release.tag_name === 'string' ? release.tag_name.slice(0, 60) : undefined };
+        } catch (error) {
+            throw classifyDownloadError(error, { repo: source });
+        }
+    }
+
+    // Only the name of a file in the signed catalog comes from the UI, never an address.
+    async function installFromMarket(marketFile) {
+        const target = await market.resolveFile(marketFile);
+        jobState.label = target.label;
+        broadcast(Events.JobState, jobState);
+        const tvVersion = await getPlatformVersion();
+        if (market.isTooNew(target.requiredVersion, tvVersion)) {
+            throw createInstallerError('TV_VERSION_UNSUPPORTED', `The app needs Tizen ${target.requiredVersion}, the TV has ${tvVersion}.`, { marketFile: target.file });
+        }
+        return installFrom(async () => {
+            sendStatus('fetching');
+            return { buffer: await market.download(target.file), label: target.label, marketFile: target.file, sha256: target.sha256 };
+        });
+    }
+
+    async function installFrom(load) {
+        const signing = await prepareSigning(false);
+        if (!signing) return null;
+        const prepared = await preparePackage(await load(), signing);
+        try {
+            sendStatus('installing');
+            const output = await runInstallCommand(await transferPackage(prepared), prepared.packageId);
+            await completeInstall(prepared);
+            return output;
+        } catch (error) {
+            throw describeFailure(error, prepared);
+        }
+    }
+
+    async function removeInstalledApp(target) {
+        sendStatus('uninstalling');
+        try {
+            const client = isTV ? await createAdbConnection() : adbClient;
+            await uninstallPackage(target.packageId, client);
+        } catch (error) {
+            const failure = toInstallerError(error, 'UNINSTALL_FAILED', { packageId: target.packageId });
+            // After an attempt with an unknown outcome the app may already be gone, which also makes the TV report a
+            // failure. The install that follows tells which one it is.
+            if (failure.installerCode !== 'UNINSTALL_FAILED' || failure.isTimeout) target.removalUnclear = true;
+            else if (target.removalUnclear) return;
+            throw failure;
+        }
+        target.removed = true;
+        log('INFO', `The uninstall command for ${target.packageId} finished.`);
+    }
+
+    // The old app is only removed once the signed replacement is on the TV. If something fails after that, the
+    // target is kept and the same request continues with the install.
+    async function uninstallAndReinstall(target) {
+        try {
+            const signing = await prepareSigning(!target.removed);
+            if (!signing) return null;
+            const prepared = await preparePackage(target.source, signing);
+            try {
+                // Repeated on every attempt, because a TV restart clears its temporary files.
+                const packagePath = await transferPackage(prepared);
+                if (!target.removed) await removeInstalledApp(target);
+                sendStatus('installing');
+                const output = await runInstallCommand(packagePath, prepared.packageId);
+                await completeInstall(prepared);
+                return output;
+            } catch (error) {
+                throw describeFailure(error, prepared);
+            }
+        } catch (error) {
+            const failure = toInstallerError(error, 'UNKNOWN', { packageId: target.packageId });
+            // A new mismatch proves that the old app is still there.
+            if (target.removed && failure.installerCode !== 'AUTHOR_CERT_MISMATCH') failure.context.removed = true;
+            throw failure;
+        }
+    }
+
     wsServer.on('connection', (ws) => {
         const wsConn = new Connection(ws);
-        wsClient = wsConn;
         wsClients.add(ws);
-        ws.send(JSON.stringify(wsConn.Event(Events.ConnectionStatus, connectionState)));
+        wsConn.send(wsConn.Event(Events.ConnectionStatus, connectionState));
+        wsConn.send(wsConn.Event(Events.JobState, jobState));
+        if (!isTV) {
+            wsConn.send(wsConn.Event(Events.SavedTVs, { tvs: library.getTvs() }));
+            wsConn.send(wsConn.Event(Events.InstallQueue, queue.getState()));
+            wsConn.send(wsConn.Event(Events.FinalCheck, finalCheck.getState()));
+        }
+        ws.on('error', error => log('WARNING', `UI connection error: ${error.message}`));
         ws.on('close', () => {
             wsClients.delete(ws);
-            if (wsClient === wsConn) wsClient = null;
+            setDiscovery(false);
         });
         ws.on('message', (message) => {
             let msg;
             try {
                 msg = JSON.parse(message)
             } catch (e) {
-                return wsConn.send(wsConn.Event(Events.Error, `Invalid JSON: ${message}`));
+                return sendError(createInstallerError('UNKNOWN', 'The service received a message that is not valid JSON.'));
             }
+            try { handleMessage(msg || {}); }
+            catch (error) { sendError(error); }
+        });
 
-            async function parseAndInstall(buffer) {
-                const pkg = await parsePackage(buffer);
-                if (!pkg) throw new Error('The selected file is not a supported Tizen WGT or TPK package.');
-                wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.installing'));
-                const packagePath = `/home/owner/share/tmp/sdk_tools/package.${pkg.isWgt ? 'wgt' : 'tpk'}`;
-                if (isTV) {
-                    if (!existsSync('/home/owner/share/tmp/sdk_tools')) mkdirRecursive('/home/owner/share/tmp/sdk_tools');
-                    writeFileSync(packagePath, buffer);
-                } else {
-                    if (!adbClient || !isConnected) throw new Error('The TV connection was lost before file transfer. Reconnect and start the install again.');
-                    await new Promise((resolve, reject) => {
-                        try { PushFile(adbClient, packagePath, buffer, error => error ? reject(error) : resolve()); }
-                        catch (error) { reject(error); }
-                    });
-                    if (payload.url === 'reisxd/TizenBrewInstaller' && existsSync(`${homedir()}/share/tizenbrewInstallerConfig.json`)) {
-                        await new Promise((resolve, reject) => {
-                            try {
-                                PushFile(adbClient, '/home/owner/share/tizenbrewInstallerConfig.json', readFileSync(`${homedir()}/share/tizenbrewInstallerConfig.json`), error => error ? reject(error) : resolve());
-                            } catch (error) { reject(error); }
-                        });
+        function setDiscovery(active, lastIp) {
+            if (active) {
+                discoveryClients.add(wsConn);
+                discovery.start(lastIp);
+                wsConn.send(wsConn.Event(Events.DiscoverTVs, discovery.getState()));
+            } else if (discoveryClients.delete(wsConn) && !discoveryClients.size) discovery.stop();
+        }
+
+        function sendError(error) {
+            log('ERROR', toLogLine(error));
+            wsConn.send(wsConn.Event(Events.Error, toPayload(error)));
+        }
+
+        function sendConnectFailure(error) {
+            log('WARNING', toLogLine(error));
+            wsConn.send(wsConn.Event(Events.ConnectToTV, { success: false, error: toPayload(error) }));
+        }
+
+        // Refusals concern only the UI that asked.
+        function canStartJob() {
+            if (installInProgress) {
+                sendError(createInstallerError('INSTALL_IN_PROGRESS', 'An installation is already in progress.'));
+                return false;
+            }
+            if (!isTizen3 && isTV && !canConnectToDevice) {
+                sendError(canConnectToDevice === null
+                    ? createInstallerError('TV_NOT_CONNECTED', 'The TV has not reported its developer mode settings yet.')
+                    : createInstallerError('DEBUGGING_NOT_ENABLED', 'Developer mode is off or its Host PC IP is not 127.0.0.1.'));
+                return false;
+            }
+            if (!isTV && (!adbClient || !isConnected)) {
+                sendConnectFailure(createInstallerError('TV_NOT_CONNECTED', 'There is no connection to the TV.'));
+                return false;
+            }
+            return true;
+        }
+
+        function requestReinstall(payload) {
+            const packageId = payload && payload.packageId;
+            const target = mismatchedInstall;
+            const context = isValidPackageId(packageId) ? { packageId } : {};
+            if (!context.packageId || payload.reinstall !== true || !target || target.packageId !== packageId || target.ip !== activeDeviceIp) {
+                sendError(createInstallerError('UNINSTALL_FAILED', 'Only the app whose last installation was refused because of its author certificate can be uninstalled.', context));
+                return;
+            }
+            if (isTV && packageId === ownPackageId) {
+                sendError(createInstallerError('UNINSTALL_FAILED', 'The installer cannot uninstall itself while it is running.', context));
+                return;
+            }
+            if (!canStartJob()) return;
+            const { repo, label, marketFile } = target.source;
+            runJob({ kind: 'reinstall', repo, label, marketFile, packageId }, () => uninstallAndReinstall(target));
+        }
+
+        function connectToTV(ip) {
+            const fail = (error) => {
+                // A rejected request leaves a working connection as it was.
+                if (!isConnected && !connectionPromise) setConnectionState('ERROR', { code: error.installerCode, detail: error.detail });
+                sendConnectFailure(error);
+            };
+            const isHostname = /[A-Za-z]/.test(ip) && /^[A-Za-z0-9.-]+$/.test(ip);
+            if (!isIP(ip) && !isHostname) return fail(createInstallerError('IP_INVALID', ip ? `"${ip.slice(0, 100)}" is not a valid IP address.` : 'No IP address was entered.'));
+            if (connectionPromise) return fail(createInstallerError('CONNECT_IN_PROGRESS', 'A TV connection attempt is already in progress.', { ip }));
+            if (installInProgress && activeDeviceIp !== ip) return fail(createInstallerError('INSTALL_IN_PROGRESS', 'The TV cannot be changed during an installation.', { ip }));
+
+            stopReconnect();
+            reconnectEnabled = false;
+            reconnectAttempt = 0;
+            if (adbClient && activeDeviceIp !== ip) {
+                const previousClient = adbClient;
+                adbClient = null;
+                isConnected = false;
+                try { previousClient._stream.destroy(); } catch (_) { }
+            }
+            activeDeviceIp = ip;
+            createAdbConnection(ip).then(() => {
+                reconnectEnabled = !isTV;
+                wsConn.send(wsConn.Event(Events.ConnectToTV, { success: true }));
+            }).catch(error => fail(classifyConnectionError(error, { ip })));
+        }
+
+        // The functions that only exist on a computer. Returns false for every other message.
+        function handleDesktopMessage(type, payload) {
+            const reply = data => wsConn.send(wsConn.Event(type, data));
+            switch (type) {
+                case Events.CertificateBackup: {
+                    const { action } = payload;
+                    handleBackup(payload).then(
+                        result => reply(Object.assign({ action, ok: true, certificate: describeCertificate() }, result)),
+                        error => {
+                            log('WARNING', `Certificate ${action === 'import' ? 'import' : 'backup'} failed: ${redact(error.message)}`);
+                            reply({ action, ok: false, error: error.backupCode || 'UNKNOWN', certificate: describeCertificate() });
+                        }
+                    );
+                    return true;
+                }
+                case Events.MyApps: {
+                    if (!adbClient || !isConnected || !connectedTv) reply({ error: { code: 'TV_NOT_CONNECTED' } });
+                    // The TV handles one of its app commands at a time.
+                    else if (installInProgress) reply({ error: { code: 'INSTALL_IN_PROGRESS' } });
+                    else listMyApps().then(reply, error => reply({ error: toPayload(toInstallerError(error)) }));
+                    return true;
+                }
+                case Events.RemoveApp: {
+                    const { packageId } = payload;
+                    const isListed = isValidPackageId(packageId) && managedApps.ids.indexOf(packageId) !== -1
+                        && connectedTv && connectedTv.tv && connectedTv.tv.id === managedApps.tvId;
+                    if (!isListed) {
+                        sendError(createInstallerError('UNINSTALL_FAILED', 'Only apps from the list of this TV can be removed.', isValidPackageId(packageId) ? { packageId } : {}));
+                        return true;
                     }
+                    if (!canStartJob()) return true;
+                    const label = typeof payload.label === 'string' ? payload.label.slice(0, 120) : undefined;
+                    runJob({ kind: 'remove', packageId, label }, () => removeApp(packageId, managedApps.tvId));
+                    return true;
                 }
-
-                if (isTizen3 && isTV) {
-                    const result = await Promise.resolve(installPackage(packagePath, pkg.packageId));
-                    setValue('db/sdk/develop/ip', 'string', '127.0.0.1');
-                    setValue('db/sdk/develop/mode', 'int32', '1');
-                    wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.installed'));
-                    wsConn.send(wsConn.Event(Events.InstallPackage, { response: 0, result: String(result) }));
-                    log('INFO', 'Package install command completed.');
-                    return;
+                case Events.InstallQueue: {
+                    if (payload.action === 'add') queue.add(payload.files);
+                    else if (payload.action === 'resume') queue.resume();
+                    else if (payload.action === 'remove') queue.remove(Number(payload.id));
+                    else if (payload.action === 'clear') queue.remove();
+                    return true;
                 }
-
-                const client = isTV ? await createAdbConnection() : adbClient;
-                const result = await installPackage(packagePath, pkg.packageId, client);
-                if (/install failed/i.test(String(result))) throw new Error(String(result).trim());
-                wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.installed'));
-                wsConn.send(wsConn.Event(Events.InstallPackage, { response: 0, result: String(result) }));
-                log('INFO', 'Package install command completed.');
-                if (isTV && client?._stream) {
-                    setTimeout(() => {
-                        if (!client._stream.destroyed) client._stream.destroy();
-                    }, 5000);
+                case Events.FinalCheck: {
+                    const last = library.getTvs()[0];
+                    const ip = isConnected ? activeDeviceIp : last && last.ip;
+                    if (!payload.active) finalCheck.stop();
+                    else if (ip) finalCheck.start(ip);
+                    else sendError(createInstallerError('TV_NOT_CONNECTED', 'No TV was connected yet.'));
+                    return true;
                 }
+                case Events.SavedTVs: {
+                    if (payload.action === 'rename') library.renameTv(payload.id, payload.label);
+                    else if (payload.action === 'forget') library.forgetTv(payload.id);
+                    sendSavedTvs();
+                    return true;
+                }
+                case Events.Diagnostics: {
+                    describeSystem().then(text => reply({ text }), error => reply({ error: toPayload(toInstallerError(error)) }));
+                    return true;
+                }
+                case Events.AppInfo: {
+                    reply(updateCheck.getState());
+                    updateCheck.check(Boolean(payload.force)).then(reply);
+                    return true;
+                }
+                default: return false;
             }
+        }
 
-            async function resignOrInstall(buffer) {
-                if (isTizen7OrHigher) {
-                    const config = readConfig();
-                    const certificates = {
-                        authorCert: Buffer.from(config.authorCert, 'base64').toString('binary'),
-                        distributorCert: Buffer.from(config.distributorCert, 'base64').toString('binary'),
-                        password: config.password
-                    };
-
-                    wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.resigning'));
-                    const resignedBuffer = await resignPackage(certificates, buffer);
-                    wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.parsing'));
-                    await parseAndInstall(resignedBuffer);
-                } else {
-                    wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.parsing'));
-                    await parseAndInstall(buffer);
-                }
-            }
-
-            function reportInstallError(error) {
-                const message = error && error.message ? error.message : String(error);
-                log('ERROR', 'Package installation failed.');
-                wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.failed'));
-                wsConn.send(wsConn.Event(Events.Error, message));
-            }
-
-            function checkPrecondition() {
-                if (!isTizen3 && isTV) {
-                    if (canConnectToDevice !== null && !canConnectToDevice) {
-                        wsConn.send(wsConn.Event(Events.Error, 'errors.debuggingNotEnabled'));
-                        return false;
-                    } else if (canConnectToDevice === null) return false;
-                }
-                if (isTizen7OrHigher) {
-                    // Check if we have author and distributor certificates
-                    const config = readConfig();
-                    if (!config.authorCert || !config.distributorCert || !config.password) {
-                        wsConn.send(wsConn.Event(Events.InstallPackage, { response: 2 }));
-                        return false;
-                    }
-                }
-
-                if (!isTV && (!adbClient || !isConnected)) {
-                    // Somethings wrong.
-                    wsConn.send(wsConn.Event(Events.ConnectToTV, { success: false }))
-                    return false;
-                }
-
-                return true;
-            }
-
+        function handleMessage(msg) {
             const { type, payload } = msg;
+            if (!isTV && handleDesktopMessage(type, payload && typeof payload === 'object' ? payload : {})) return;
 
             switch (type) {
                 case Events.InstallPackage: {
-                    if (!checkPrecondition()) return;
-                    if (installInProgress) {
-                        wsConn.send(wsConn.Event(Events.Error, 'An installation is already in progress. Please wait for it to finish.'));
-                        return;
+                    if (!canStartJob()) break;
+                    if (payload && payload.marketFile !== undefined) {
+                        const marketFile = String(payload.marketFile).slice(0, 200);
+                        runJob({ kind: 'install', marketFile }, () => installFromMarket(marketFile));
+                        break;
                     }
-                    installInProgress = true;
-                    log('INFO', 'Package installation started.');
-                    (async () => {
-                        if (typeof payload?.url !== 'string' || !payload.url) throw new Error('No package or repository was selected.');
-                        let buffer;
-                        if (payload.url.split('/').length === 2) {
-                            wsConn.send(wsConn.Event(Events.InstallationStatus, 'installStatus.fetching'));
-                            const release = await fetchLatestRelease(payload.url);
-                            const asset = release?.assets?.find(a => a.name.endsWith('.wgt') || a.name.endsWith('.tpk'));
-                            if (!asset?.browser_download_url) throw new Error('The latest release has no WGT or TPK package.');
-                            const response = await request(asset.browser_download_url, 60000);
-                            if (!response.ok) throw new Error(`Package download failed with HTTP ${response.status}.`);
-                            buffer = await response.buffer();
-                        } else {
-                            buffer = readFileSync(payload.url);
-                        }
-                        await resignOrInstall(buffer);
-                    })().then(() => { installInProgress = false; }, error => {
-                        reportInstallError(error);
-                        installInProgress = false;
-                    });
+                    const source = payload && payload.url;
+                    const isRepo = typeof source === 'string' && repoPattern.test(source);
+                    const label = typeof source === 'string' && !isRepo ? basename(source) : undefined;
+                    runJob({ kind: 'install', repo: isRepo ? source : undefined, label }, () => installFrom(() => loadPackage(source)));
                     break;
                 }
 
                 case Events.NavigateDirectory: {
-                    const directory = readdirSync(payload);
+                    let directory;
+                    try { directory = readdirSync(payload); }
+                    catch (error) {
+                        sendError(createInstallerError('UNKNOWN', `The folder could not be opened: ${error.message}`));
+                        break;
+                    }
                     const metadata = [{
                         name: 'Go up one directory',
                         path: payload !== '/media' ? join(payload, '..') : '/media',
@@ -372,78 +995,55 @@ module.exports.onStart = function () {
                     break;
                 }
                 case Events.InstallFile: {
-                    if (!checkPrecondition()) return;
-                    if (installInProgress) {
-                        wsConn.send(wsConn.Event(Events.Error, 'An installation is already in progress. Please wait for it to finish.'));
-                        return;
-                    }
-                    installInProgress = true;
-                    log('INFO', 'Local package installation started.');
-                    Promise.resolve().then(() => resignOrInstall(Buffer.from(payload, 'base64')))
-                        .then(() => { installInProgress = false; }, error => {
-                            reportInstallError(error);
-                            installInProgress = false;
+                    if (!canStartJob()) break;
+                    const file = payload && typeof payload === 'object' ? payload : { data: payload };
+                    const label = typeof file.label === 'string' && file.label ? file.label.slice(0, 200) : undefined;
+                    runJob({ kind: 'install', label }, () => installFrom(() => {
+                        if (typeof file.data !== 'string' || !file.data) throw createInstallerError('PACKAGE_INVALID', 'The selected file is empty.');
+                        return { buffer: decodeBase64(file.data), label };
+                    }));
+                    break;
+                }
+                case Events.DiscoverTVs: {
+                    if (!isTV) setDiscovery(Boolean(payload && payload.active), payload && payload.lastIp);
+                    break;
+                }
+                case Events.MarketCatalog: {
+                    const reply = data => wsConn.send(wsConn.Event(Events.MarketCatalog, data));
+                    getPlatformVersion()
+                        .then(tvVersion => market.getCatalog({ refresh: Boolean(payload && payload.refresh), tvVersion }))
+                        .then(reply, error => {
+                            log('WARNING', toLogLine(error));
+                            reply({ error: toPayload(error) });
                         });
                     break;
                 }
+                case Events.UninstallPackage: {
+                    requestReinstall(payload);
+                    break;
+                }
                 case Events.DeleteConfiguration: {
+                    if (backupConfig()) log('INFO', 'The previous certificates were backed up.');
                     const config = readConfig();
                     config.authorCert = null;
                     config.distributorCert = null;
                     config.password = null;
+                    config.authorReused = false;
+                    config.authorRejected = false;
                     writeConfig(config);
                     wsConn.send(wsConn.Event(Events.DeleteConfiguration, null));
                     break;
                 }
                 case Events.ConnectToTV: {
-                    if (typeof payload !== 'string' || !payload.trim()) {
-                        const message = 'Enter the TV IP address.';
-                        setConnectionState('ERROR', { message });
-                        wsConn.send(wsConn.Event(Events.ConnectToTV, { success: false, error: message }));
-                        break;
-                    }
-                    if (connectionPromise) {
-                        wsConn.send(wsConn.Event(Events.ConnectToTV, { success: false, error: 'A TV connection attempt is already in progress.' }));
-                        break;
-                    }
-                    stopReconnect();
-                    reconnectEnabled = false;
-                    reconnectAttempt = 0;
-                    if (adbClient && activeDeviceIp !== payload.trim()) {
-                        const previousClient = adbClient;
-                        adbClient = null;
-                        isConnected = false;
-                        try { previousClient._stream.destroy(); } catch (_) { }
-                    }
-                    activeDeviceIp = payload.trim();
-                    try {
-                        createAdbConnection(activeDeviceIp)
-                            .then(client => {
-                                adbClient = client;
-                                wsConn.send(wsConn.Event(Events.ConnectToTV, { success: true }));
-                                const sysinfoCommand = adbClient.createStream('sysinfo:');
-                                sysinfoCommand.on('data', (data) => {
-                                    const INFOBUF_MAXLEN = 64;
-                                    const platform_version = data.slice(INFOBUF_MAXLEN * 3, INFOBUF_MAXLEN * 4).toString().replace(/\0/g, '');
-                                    isTizen7OrHigher = Number(platform_version.split('.')[0]) >= 7;
-                                });
-                            })
-                            .catch(err => {
-                                setConnectionState('ERROR', { message: err.message });
-                                wsConn.send(wsConn.Event(Events.ConnectToTV, { success: false, error: err.message }));
-                            });
-                    } catch (e) {
-                        setConnectionState('ERROR', { message: e.message });
-                        wsConn.send(wsConn.Event(Events.ConnectToTV, { success: false, error: e.message }));
-                    }
+                    connectToTV(typeof payload === 'string' ? payload.trim() : '');
                     break;
                 }
                 default: {
-                    wsConn.send(wsConn.Event(Events.Error, 'Invalid event type.'));
+                    sendError(createInstallerError('UNKNOWN', 'The service received an unknown event type.'));
                     break;
                 }
             }
-        });
+        }
     });
 
     const appAccess = express();
@@ -452,66 +1052,102 @@ module.exports.onStart = function () {
 
     appAccess.use((request, response) => {
         if (request.method !== 'GET') {
-            const body = JSON.parse(request.body.code);
+            const reportFailure = (status, error) => {
+                const failure = toInstallerError(error, 'CERTIFICATE_CREATE_FAILED');
+                failure.detail = redact(failure.detail);
+                broadcastError(failure);
+                response.status(status).json({ error: failure.detail, code: failure.installerCode });
+            };
+
+            let body = null;
+            // The parser's own message would quote the input, which holds the access token.
+            try { body = JSON.parse(request.body.code); } catch (_) { }
+            if (!body || !body.access_token || !body.userId) {
+                reportFailure(400, createInstallerError('CERTIFICATE_CREATE_FAILED', 'The Samsung account response is incomplete or not valid JSON.'));
+                return;
+            }
+            if (certificateAttempt) {
+                // Two certificates from one double click would leave apps signed with the one that is overwritten.
+                reportFailure(409, createInstallerError('CERTIFICATE_CREATE_FAILED', 'A certificate is already being created. Please wait.'));
+                return;
+            }
+            if (!isTV && (!adbClient || !isConnected)) {
+                const error = createInstallerError('TV_NOT_CONNECTED', 'The connection to the TV was lost before the certificate was created.');
+                log('ERROR', toLogLine(error));
+                broadcast(Events.ConnectToTV, { success: false, error: toPayload(error) });
+                response.status(503).send('Connection between the TV and the device was broken. Please reconnect to your TV from the previous page and try again.');
+                return;
+            }
+
             const accessInfo = {
                 accessToken: body.access_token,
                 userId: body.userId
             };
 
-            // Randomly generate a password
-            const password = Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-4);
-
             const authorInfo = {
                 name: 'TizenBrew',
                 email: body.inputEmailID,
-                password: password,
+                // Randomly generate a password
+                password: Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-4),
                 privilegeLevel: 'Partner'
             };
 
-            function createCert() {
-                createSamsungCertificate(authorInfo, accessInfo, adbClient, isTV)
-                    .then(certificate => {
-                        const currentConfig = readConfig();
-                        currentConfig.authorCert = Buffer.from(certificate.authorCert, 'binary').toString('base64');
-                        currentConfig.distributorCert = Buffer.from(certificate.distributorCert, 'binary').toString('base64');
-                        currentConfig.password = password;
-                        if (isTV) {
-                            if (!existsSync('/home/owner/share/tmp/sdk_tools')) mkdirRecursive(`/home/owner/share/tmp/sdk_tools`);
-                            writeFileSync('/home/owner/share/tmp/sdk_tools/device-profile.xml', certificate.distributorXML);
-                        } else {
-                            PushFile(adbClient, '/home/owner/share/tmp/sdk_tools/device-profile.xml', Buffer.from(certificate.distributorXML, 'utf8'), () => {
-                                console.log('Device profile pushed to TV');
-                            });
-                        }
-                        writeConfig(currentConfig);
-                        if (wsClient) {
-                            wsClient.send(wsClient.Event(Events.InstallPackage, { response: 1 }));
-                        }
-                        response.status(200).send('Certificate creation was successful. You can now close this window.');
-                    })
-                    .catch(err => {
-                        response.status(500).json({ error: err.message });
-                    });
+            const attempt = {};
+            certificateAttempt = attempt;
+            // An attempt that already timed out may still finish later and must not replace anything then.
+            const checkActive = () => {
+                if (certificateAttempt !== attempt) throw createInstallerError('CERTIFICATE_CREATE_FAILED', 'The certificate arrived after the time limit and was discarded.');
+            };
+
+            async function createCert() {
+                const client = isTV ? await createAdbConnection() : adbClient;
+                const reusableAuthor = findReusableAuthor(readConfig());
+                log('INFO', `Certificate creation started with ${reusableAuthor ? 'the existing' : 'a new'} author certificate.`);
+                const certificate = await createSamsungCertificate(authorInfo, accessInfo, client, isTV, reusableAuthor);
+                checkActive();
+                const profilePath = '/home/owner/share/tmp/sdk_tools/device-profile.xml';
+                // The profile goes first: without it on the TV the new certificate is useless and the old one is kept.
+                if (isTV) {
+                    if (!existsSync('/home/owner/share/tmp/sdk_tools')) mkdirRecursive(`/home/owner/share/tmp/sdk_tools`);
+                    writeFileSync(profilePath, certificate.distributorXML);
+                } else {
+                    await pushToTV(profilePath, Buffer.alloc ? Buffer.from(certificate.distributorXML, 'utf8') : new Buffer(certificate.distributorXML, 'utf8'));
+                    checkActive();
+                }
+                if (backupConfig()) log('INFO', 'The previous certificates were backed up.');
+                const currentConfig = readConfig();
+                currentConfig.authorCert = encodeBinary(certificate.authorCert);
+                currentConfig.distributorCert = encodeBinary(certificate.distributorCert);
+                currentConfig.password = certificate.password;
+                currentConfig.authorReused = certificate.authorReused;
+                currentConfig.authorRejected = false;
+                writeConfig(currentConfig);
+                // An earlier backup does not have this certificate.
+                if (!isTV) library.setBackedUpAt(null);
+                return certificate.authorReused;
             }
 
-            if (isTV) {
-                if (!adbClient && !isConnected) {
-                    createAdbConnection().then(adbClient => {
-                        createCert();
-                    }).catch(err => {
-                        response.status(500).json({ error: err.message });
-                    });
-                } else createCert();
-            } else if (!adbClient || !isConnected) {
-                response.send('Connection between the TV and the device was broken. Please reconnect to your TV from the previous page and try again.');
-                if (wsClient) wsClient.send(wsClient.Event(Events.ConnectToTV, { success: false }))
-            } else createCert();
+            let timer;
+            const timeLimit = new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error(`Samsung did not answer within ${Math.round(certificateTimeout / 1000)} seconds.`)), certificateTimeout);
+            });
+            Promise.race([createCert(), timeLimit]).then(authorReused => {
+                clearTimeout(timer);
+                certificateAttempt = null;
+                log('INFO', 'The new certificate was saved.');
+                broadcast(Events.InstallPackage, { response: 1, authorReused });
+                response.status(200).send('Certificate creation was successful. You can now close this window.');
+            }, error => {
+                clearTimeout(timer);
+                certificateAttempt = null;
+                reportFailure(500, createInstallerError('CERTIFICATE_CREATE_FAILED', error.message));
+            });
         } else {
             response.send(AccessInfoHTMLPage);
         }
     });
 
-    appAccess.listen(4794);
+    listenLocally(appAccess, authPort);
 }
 
 !isTV && module.exports.onStart();

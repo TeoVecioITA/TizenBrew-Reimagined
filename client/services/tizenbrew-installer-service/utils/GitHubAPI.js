@@ -1,15 +1,16 @@
 const request = require('./HttpClient.js');
+const { classifyDownloadError, classifyGitHubStatus } = require('./InstallerError.js');
 
 function fetchLatestRelease(repo) {
     const url = `https://api.github.com/repos/${repo}/releases/latest`;
     return request(url, 15000)
         .then(response => {
-            if (!response.ok) {
-                throw new Error(`GitHub API error: ${response.statusText}`);
-            }
+            if (!response.ok) throw classifyGitHubStatus(response.status, response.statusText, repo);
             return response.json();
         })
-        .then(data => data);
+        .catch(error => {
+            throw classifyDownloadError(error, { repo });
+        });
 }
 
 module.exports = {

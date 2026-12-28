@@ -17,13 +17,19 @@ for (const [relativePath, pattern] of replacements) {
 }
 
 const packetPath = path.join(__dirname, '..', 'node_modules/adbhost/lib/packet.js');
-const packetSource = fs.readFileSync(packetPath, 'utf8');
+let packetSource = fs.readFileSync(packetPath, 'utf8');
+// On the TV's Node 4, Buffer.from is the unrelated Uint8Array.from, so only Buffer.alloc tells the two APIs apart.
+const repairedPacket = packetSource.replace('return Buffer.from ? Buffer.from', 'return Buffer.alloc ? Buffer.from');
+if (repairedPacket !== packetSource) {
+    fs.writeFileSync(packetPath, repairedPacket, 'utf8');
+    packetSource = repairedPacket;
+}
 if (!packetSource.includes('function createBuffer(value, encoding)')) {
     const patchedPacket = packetSource
         .replace('var commands = {};', `var commands = {};
 function createBuffer(value, encoding) {
    if (typeof value === 'number') return Buffer.alloc ? Buffer.alloc(value) : new Buffer(value);
-   return Buffer.from ? Buffer.from(value, encoding) : new Buffer(value, encoding);
+   return Buffer.alloc ? Buffer.from(value, encoding) : new Buffer(value, encoding);
 }`)
         .replace('Buffer(command)', 'createBuffer(command)')
         .replace('new Buffer(data.length + 1)', 'createBuffer(data.length + 1)')

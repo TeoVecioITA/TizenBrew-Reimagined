@@ -27,7 +27,7 @@ const accessInfoServerHtmlPage = `
                             'Content-Type': 'application/x-www-form-urlencoded'
                         },
                         body: \`code=\${encodeURIComponent(JSON.stringify(json))}\`,
-                        signal: AbortSignal.timeout(60000)
+                        signal: AbortSignal.timeout(200000)
                     });
 
                     if (req.ok) {

@@ -2,7 +2,8 @@ const http = require('http');
 const https = require('https');
 const url = require('url');
 
-function request(address, timeoutMs, redirectCount) {
+// maxBytes is optional. A larger response is cut off instead of filling the memory.
+function request(address, timeoutMs, maxBytes, redirectCount) {
     redirectCount = redirectCount || 0;
     return new Promise((resolve, reject) => {
         let parsed;
@@ -28,13 +29,26 @@ function request(address, timeoutMs, redirectCount) {
                     reject(new Error('Too many redirects while downloading the release asset.'));
                     return;
                 }
-                request(url.resolve(address, response.headers.location), timeoutMs, redirectCount + 1).then(resolve, reject);
+                request(url.resolve(address, response.headers.location), timeoutMs, maxBytes, redirectCount + 1).then(resolve, reject);
                 return;
             }
 
             const chunks = [];
-            response.on('data', chunk => chunks.push(chunk));
+            let received = 0;
+            response.on('data', chunk => {
+                received += chunk.length;
+                if (maxBytes && received > maxBytes) {
+                    const error = new Error(`The response is larger than ${maxBytes} bytes.`);
+                    error.code = 'RESPONSE_TOO_LARGE';
+                    chunks.length = 0;
+                    reject(error);
+                    req.abort();
+                    return;
+                }
+                chunks.push(chunk);
+            });
             response.on('error', reject);
+            response.on('aborted', () => reject(new Error('The connection was closed before the download finished.')));
             response.on('end', () => {
                 const body = Buffer.concat(chunks);
                 resolve({

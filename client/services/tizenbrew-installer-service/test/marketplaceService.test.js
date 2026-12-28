@@ -1,0 +1,174 @@
+"use strict";
+
+const test = require('node:test');
+const assert = require('node:assert');
+const crypto = require('crypto');
+const fs = require('fs');
+const http = require('http');
+const os = require('os');
+const path = require('path');
+const { PACKAGE_ID, createWgt, createConfig, writeConfig, setUp } = require('./serviceHarness.js');
+const { Events } = require('../utils/wsCommunication.js');
+const request = require('../utils/HttpClient.js');
+
+const REQUIRE = `--require ${JSON.stringify(path.join(__dirname, 'stubMarket.js').replace(/\\/g, '/'))}`;
+
+async function setUpMarket(t, tvOptions, apps) {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'tbi-market-'));
+    t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
+    const assets = [];
+    const entries = [];
+    for (const app of apps) {
+        const content = Buffer.from(await createWgt(app.packageId || 'MarketApp1'), 'base64');
+        fs.writeFileSync(path.join(folder, app.file), app.served || content);
+        assets.push({
+            name: app.file, size: content.length, digest: `sha256:${crypto.createHash('sha256').update(content).digest('hex')}`,
+            browser_download_url: `https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-1/${app.file}`,
+            required_version: app.requires || '3.0', package_version: '1.0.0', package_id: app.packageId || 'MarketApp1'
+        });
+        entries.push({ file: app.file, name: app.name, description: 'Test', category: 'other', group: null, variant: 'x', repo: 'owner/app', host: 'github' });
+    }
+    const payload = Buffer.from(JSON.stringify({
+        schemaVersion: 1, generatedAt: new Date().toISOString(),
+        providers: [{ id: 'tizen-community', releases: [{ assets }], catalog: { schemaVersion: 1, categories: { other: 'Other' }, apps: entries, removed: [] } }]
+    }));
+    const key = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+    fs.writeFileSync(path.join(folder, 'key.pem'), key.publicKey.export({ type: 'spki', format: 'pem' }));
+    const signature = crypto.createSign('RSA-SHA256').update(payload).sign(key.privateKey, 'base64');
+    fs.writeFileSync(path.join(folder, 'resolved.json.signed'), Buffer.concat([Buffer.from(`${signature}\n`), payload]));
+    return setUp(t, tvOptions, { STUB_MARKET: folder, NODE_OPTIONS: REQUIRE });
+}
+
+const installs = tv => tv.commands.filter(command => command.includes('vd_appinstall'));
+
+test('the catalog is available before and after connecting to a TV', async t => {
+    const { client } = await setUpMarket(t, { tizen: '6.5' }, [{ file: 'App.wgt', name: 'App' }]);
+    client.send(Events.MarketCatalog);
+    const before = await client.next(Events.MarketCatalog);
+    assert.strictEqual(before.tvVersion, null);
+    assert.deepStrictEqual(before.apps.map(app => app.name), ['App']);
+    await client.connect();
+    client.send(Events.MarketCatalog, {});
+    assert.strictEqual((await client.next(Events.MarketCatalog)).tvVersion, '6.5');
+});
+
+test('installs a marketplace app by its file name', async t => {
+    const { client, tv } = await setUpMarket(t, {}, [{ file: 'App.wgt', name: 'My App' }]);
+    await client.connect();
+    client.send(Events.InstallPackage, { marketFile: 'App.wgt', url: 'someone/else' });
+    const result = await client.result();
+    assert.deepStrictEqual(result.statuses, ['preparing', 'fetching', 'parsing', 'installing', 'installed']);
+    assert.strictEqual(result.payload.response, 0);
+    const job = await client.next(Events.JobState);
+    assert.strictEqual(job.label, 'My App');
+    assert.strictEqual(job.marketFile, 'App.wgt');
+    assert.deepStrictEqual(job.result, { ok: true });
+    assert.strictEqual(installs(tv).length, 1);
+});
+
+test('a mismatch can be solved by reinstalling the marketplace app', async t => {
+    const { client } = await setUpMarket(t, {}, [{ file: 'Brew.wgt', name: 'Brew', packageId: PACKAGE_ID }]);
+    await client.connect();
+    client.send(Events.InstallPackage, { marketFile: 'Brew.wgt' });
+    assert.strictEqual((await client.result()).payload.code, 'AUTHOR_CERT_MISMATCH');
+    await client.next(Events.JobState);
+    client.send(Events.UninstallPackage, { packageId: PACKAGE_ID, reinstall: true });
+    const job = await client.next(Events.JobState);
+    assert.strictEqual(job.kind, 'reinstall');
+    assert.strictEqual(job.marketFile, 'Brew.wgt');
+    assert.strictEqual((await client.result()).payload.response, 0);
+});
+
+test('refuses unknown, changed and too new marketplace files without touching the TV', async t => {
+    const { client, tv, log } = await setUpMarket(t, { tizen: '6.0' }, [
+        { file: 'Changed.wgt', name: 'Changed', served: Buffer.from('something else') },
+        { file: 'New.wgt', name: 'New', requires: '6.5' }
+    ]);
+    await client.connect();
+    for (const [marketFile, code] of [
+        ['Missing.wgt', 'MARKET_FILE_UNKNOWN'], ['../key.pem', 'MARKET_FILE_UNKNOWN'], [null, 'MARKET_FILE_UNKNOWN'],
+        ['Changed.wgt', 'MARKET_HASH_MISMATCH'], ['New.wgt', 'TV_VERSION_UNSUPPORTED']
+    ]) {
+        client.send(Events.InstallPackage, { marketFile });
+        assert.strictEqual((await client.result()).payload.code, code, String(marketFile));
+    }
+    assert.deepStrictEqual(installs(tv), []);
+    assert.deepStrictEqual(Object.keys(tv.files), []);
+    assert.doesNotMatch(log(), /STUB request .*New\.wgt/);
+});
+
+test('downloads stop at the size limit, also after a redirect', async t => {
+    const server = http.createServer((req, res) => {
+        if (req.url === '/moved') return res.writeHead(302, { location: '/file' }).end();
+        res.end(Buffer.alloc(200000));
+    });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    t.after(() => server.close());
+    const address = `http://127.0.0.1:${server.address().port}/moved`;
+    await assert.rejects(request(address, 5000, 199999), { code: 'RESPONSE_TOO_LARGE' });
+    assert.strictEqual((await (await request(address, 5000, 200000)).buffer()).length, 200000);
+    assert.strictEqual((await (await request(address, 5000)).buffer()).length, 200000);
+});
+
+const CONFIG_ON_TV = '/home/owner/share/tizenbrewInstallerConfig.json';
+
+async function installInstaller(t, tvOptions) {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'tbi-release-'));
+    t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
+    fs.writeFileSync(path.join(folder, 'key.pem'), 'unused');
+    fs.writeFileSync(path.join(folder, 'Installer.wgt'), Buffer.from(await createWgt('xvvl3S1bTI'), 'base64'));
+    fs.writeFileSync(path.join(folder, 'latest'), JSON.stringify({ assets: [{ name: 'Installer.wgt', browser_download_url: 'https://github.com/x/Installer.wgt' }] }));
+    const context = await setUp(t, tvOptions, { STUB_MARKET: folder, NODE_OPTIONS: REQUIRE });
+    writeConfig(context.home, createConfig());
+    await context.client.connect();
+    context.client.send(Events.InstallPackage, { url: 'reisxd/TizenBrewInstaller' });
+    context.outcome = await context.client.result();
+    return context;
+}
+
+test('a TV that refuses the certificate still gets the installer, with a notice', async t => {
+    const { client, tv, outcome, log } = await installInstaller(t, { tizen: '7.0', mode: 'packages-only' });
+    assert.strictEqual(outcome.payload.response, 0);
+    assert.strictEqual(outcome.payload.notice, 'CERTIFICATE_NOT_COPIED');
+    assert.strictEqual(outcome.statuses[outcome.statuses.length - 1], 'installed');
+    assert.ok(!tv.files[CONFIG_ON_TV]);
+    assert.match(log(), /certificate was not copied to the TV: \[FILE_TRANSFER_FAILED\]/);
+    assert.deepStrictEqual((await client.next(Events.JobState)).result, { ok: true, notice: 'CERTIFICATE_NOT_COPIED' });
+    // The notice belongs to that job only.
+    client.send(Events.InstallFile, await createWgt('OtherApp01'));
+    const next = await client.result();
+    assert.strictEqual(next.payload.response, 0);
+    assert.strictEqual(next.payload.notice, undefined);
+});
+
+test('the installer on the TV gets the certificate when the TV needs and accepts it', async t => {
+    const signed = await installInstaller(t, { tizen: '7.0' });
+    assert.strictEqual(signed.outcome.payload.response, 0);
+    assert.strictEqual(signed.outcome.payload.notice, undefined);
+    assert.ok(signed.tv.files[CONFIG_ON_TV]);
+    const older = await installInstaller(t, { tizen: '6.0' });
+    assert.strictEqual(older.outcome.payload.response, 0);
+    assert.ok(!older.tv.files[CONFIG_ON_TV]);
+});
+
+test('installs a queue of apps and goes on after a refused one', async t => {
+    const { client, tv } = await setUpMarket(t, {}, [
+        { file: 'One.wgt', name: 'One', packageId: 'MarketApp1' }, { file: 'Brew.wgt', name: 'Brew', packageId: PACKAGE_ID }, { file: 'Two.wgt', name: 'Two', packageId: 'MarketApp2' }
+    ]);
+    await client.connect();
+    client.send(Events.InstallQueue, { action: 'add', files: ['One.wgt', 'Brew.wgt', 'Missing.wgt', 'Two.wgt'].map(file => ({ file, label: file })) });
+    const codes = [];
+    for (let i = 0; i < 4; i++) codes.push((await client.result()).payload.code || 'ok');
+    assert.deepStrictEqual(codes, ['ok', 'AUTHOR_CERT_MISMATCH', 'MARKET_FILE_UNKNOWN', 'ok']);
+    const { items, paused } = await client.next(Events.InstallQueue);
+    assert.deepStrictEqual(items.map(item => item.state), ['done', 'failed', 'failed', 'done']);
+    assert.strictEqual(paused, null);
+    assert.strictEqual(tv.installed.MarketApp2, 'current');
+
+    // The installed files are known, so they are offered neither as an update nor for another package.
+    client.send(Events.MyApps);
+    const { apps, updatesKnown } = await client.next(Events.MyApps);
+    const one = apps.filter(app => app.packageId === 'MarketApp1')[0];
+    assert.deepStrictEqual([one.source, one.update], ['market', null]);
+    assert.strictEqual(updatesKnown, true);
+});
