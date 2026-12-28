@@ -1,96 +1,75 @@
-import { GlobalStateContext } from "../components/ClientContext.jsx";
-import { useContext, useEffect } from "preact/hooks";
-import { useLocation } from "preact-iso";
-import { setFocus, useFocusable } from "@noriginmedia/norigin-spatial-navigation";
-import { FolderIcon, DocumentIcon } from "@heroicons/react/16/solid";
-import { Events } from "../components/WebSocketClient.js";
+import { ArrowUturnLeftIcon, DocumentIcon, FolderIcon } from '@heroicons/react/24/outline';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import { useContext, useEffect } from 'preact/hooks';
+import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
+import { GlobalStateContext } from '../components/ClientContext.jsx';
+import { FocusButton } from '../components/Item.jsx';
+import { Events } from '../components/WebSocketClient.js';
+import { homePath, isTv, keepNativeKeys, useInstaller } from '../components/useInstaller.js';
+import '../styles/dashboard.css';
+
+function isPackage(file) {
+    return !file.isDirectory && /\.(wgt|tpk)$/i.test(file.name);
+}
 
 export default function InstallFromUSB() {
     const { state } = useContext(GlobalStateContext);
     const loc = useLocation();
     const { t } = useTranslation();
-
-
-    useEffect(() => {
-        setFocus('sn:focusable-item-1');
-    }, [state.sharedData.directory]);
+    const { busy, start } = useInstaller();
+    const { directory } = state.sharedData;
 
     useEffect(() => {
-        state.client.send({
+        state.client?.send({
             type: Events.NavigateDirectory,
             payload: '/media'
         });
+    }, [state.client]);
 
-        setFocus('sn:focusable-item-1');
-    }, []);
+    useEffect(() => {
+        if (isTv) setFocus(directory.length ? 'dash-file-0' : 'sn:focusable-item-1');
+    }, [directory]);
+
+    function open(file) {
+        if (file.isDirectory) {
+            state.client?.send({
+                type: Events.NavigateDirectory,
+                payload: file.path
+            });
+        } else if (start('usb', { type: Events.InstallPackage, payload: { url: file.path } })) {
+            loc.route(homePath);
+        }
+    }
 
     return (
-        <div className="min-h-screen flex flex-col items-center px-2 pt-8">
-            <h1 className="text-3xl font-bold text-indigo-400 mb-8 text-center w-full">{t('installer.usbTitle')}</h1>
-            <div className="w-full max-w-2xl rounded-lg shadow-md p-6 bg-slate-900 flex flex-col items-center">
-                <ul className="space-y-3 w-full">
-                    {!state.sharedData.directory.some((file) => !file.isDirectory && (file.name.endsWith('.wgt') || file.name.endsWith('.tpk'))) && <li className="rounded-xl bg-slate-800 p-5 text-center text-slate-300"><p>{t('installer.usbEmpty')}</p><p className="mt-2 text-sm text-slate-400">{t('installer.usbHint')}</p></li>}
-                    {state.sharedData.directory.map((file, idx) => {
+        <main className={`dash-page ${isTv ? 'is-tv' : ''}`} onKeyDown={keepNativeKeys}>
+            <section className="dash-panel dash-panel-wide" aria-labelledby="usb-title">
+                <span className="dash-card-icon"><FolderIcon /></span>
+                <h1 id="usb-title">{t('installer.usbTitle')}</h1>
+                <p className="dash-panel-text">{t('installer.usbHint')}</p>
+                {!directory.some(isPackage) && <p className="dash-empty">{t('installer.usbEmpty')}</p>}
+                <ul className="dash-files">
+                    {directory.map((file, index) => {
+                        // The service always sends the parent folder first.
+                        const isParent = index === 0 && file.isDirectory;
+                        const FileIcon = isParent ? ArrowUturnLeftIcon : file.isDirectory ? FolderIcon : DocumentIcon;
                         return (
-                            <FocusableListItem
-                                key={file.path}
-                                file={file}
-                                index={idx}
-                                onClick={() => {
-                                    if (file.isDirectory) {
-                                        state.client.send({
-                                            type: Events.NavigateDirectory,
-                                            payload: file.path
-                                        });
-                                    } else if (file.name.endsWith('.wgt') || file.name.endsWith('.tpk')) {
-                                        state.client.send({
-                                            type: Events.InstallPackage,
-                                            payload: {
-                                                url: file.path
-                                            }
-                                        });
-                                        setFocus('sn:focusable-item-1');
-                                        loc.route('/ui/dist/index.html');
-                                    }
-                                }}
-                            />
+                            <li key={`${index}-${file.path}`}>
+                                <FocusButton
+                                    className="dash-file"
+                                    focusKey={`dash-file-${index}`}
+                                    disabled={!file.isDirectory && (busy || !isPackage(file))}
+                                    onClick={() => open(file)}
+                                >
+                                    <FileIcon className="dash-file-icon" />
+                                    <span className="dash-file-name">{isParent ? t('dashboard.usb.parent') : file.name}</span>
+                                </FocusButton>
+                            </li>
                         );
                     })}
                 </ul>
-            </div>
-        </div>
-    );
-}
-
-function FocusableListItem({ file, onClick }) {
-    const { ref, focused } = useFocusable();
-    useEffect(() => {
-        if (focused) {
-            ref.current.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center',
-                inline: 'center',
-            });
-        }
-
-    }, [focused, ref]);
-
-    return (
-        <div
-            ref={ref}
-            tabIndex={0}
-            className={`flex items-center gap-4 py-4 px-5 rounded-lg cursor-pointer text-lg select-none border-2
-                ${focused ? "bg-slate-700 focus" : "bg-slate-900 border-transparent"} text-indigo-400`}
-            style={{ minHeight: 48 }}
-            onClick={onClick}
-        >
-            {file.isDirectory ? (
-                <FolderIcon className="h-7 w-7 text-indigo-400" />
-            ) : (
-                <DocumentIcon className="h-7 w-7 text-indigo-400" />
-            )}
-            <span className="font-medium truncate" style={{ fontSize: 20 }}>{file.name}</span>
-        </div>
+            </section>
+        </main>
     );
 }

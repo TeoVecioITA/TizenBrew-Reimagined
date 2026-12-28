@@ -1,0 +1,62 @@
+/* The times here belong to those in Intro.jsx. Only `transform` and `opacity` move. */
+.intro { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.intro-background { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #0b1120; background: radial-gradient(ellipse at center, #111c33 0%, #0b1120 62%); }
+.intro-lockup { position: relative; width: 84vw; max-width: 640px; transform-origin: 0 0; }
+.intro-lockup svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Above the light that passes behind the mug. */
+.intro-logo { position: relative; z-index: 1; }
+.intro-mug { transform-origin: 80px 90px; animation: intro-mug 1050ms linear both; }
+.intro-letter { animation: intro-letter 640ms cubic-bezier(.16, 1, .3, 1) both; }
+.intro-bubble { fill: rgba(255, 255, 255, .16); stroke: #fff; stroke-width: 1.6; animation: intro-bubble 760ms ease-out both; }
+
+/* Below the word of the logo, and as wide as it. */
+.intro-second { position: relative; width: 71.8%; margin: -3.2% 0 0 25.3%; }
+.intro-second text { font-size: 76px; font-weight: 300; }
+.intro-window { overflow: hidden; animation: intro-open 700ms cubic-bezier(.6, 0, .2, 1) 1300ms both; }
+.intro-window-content { animation: intro-open-content 700ms cubic-bezier(.6, 0, .2, 1) 1300ms both; }
+.intro-blade { position: absolute; top: 0; left: 0; width: 100%; height: 100%; animation: intro-open 700ms cubic-bezier(.6, 0, .2, 1) 1300ms both, intro-blade 860ms linear 1300ms both; }
+.intro-blade-trail { position: absolute; top: 0; right: 0; width: 70vw; height: 2px; background: linear-gradient(90deg, rgba(34, 211, 238, 0), rgba(34, 211, 238, .55) 70%, #e0fbff); }
+.intro-blade-edge { position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: linear-gradient(180deg, #fff, rgba(103, 232, 249, .9) 55%, rgba(103, 232, 249, 0)); box-shadow: 0 0 16px 2px rgba(34, 211, 238, .5); }
+
+.intro-skip { position: absolute; right: 24px; bottom: 24px; border: 1px solid #475569; border-radius: 999px; background: #1e293b; padding: 9px 16px; color: #e2e8f0; font-size: .875rem; }
+.intro-skip:hover { background: #26344d; }
+
+/* The lockup flies to the logo of the header while the page appears. */
+.intro.is-leaving { pointer-events: none; }
+.intro.is-leaving .intro-lockup { transition: transform 440ms cubic-bezier(.6, 0, .15, 1); }
+.intro.is-leaving .intro-background, .intro.is-leaving .intro-skip { opacity: 0; transition: opacity 400ms ease; }
+.intro.is-leaving .intro-second { opacity: 0; transition: opacity 160ms ease; }
+.intro.is-fading { opacity: 0; transition: opacity 240ms ease; }
+/* Without the flight everything fades as one. */
+.intro.is-fading .intro-background, .intro.is-fading .intro-skip, .intro.is-fading .intro-second { opacity: 1; transition: none; }
+.intro-playing .dash-header-logo img { opacity: 0; }
+.intro-reveal > * { animation: intro-page 520ms cubic-bezier(.16, 1, .3, 1) both; }
+
+@keyframes intro-mug {
+    0% { opacity: 0; transform: translate(244px, 16px) scale(.7); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+    30% { opacity: 1; transform: translate(244px, 0) scale(.8); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes intro-letter { from { transform: translate(0, 92px); } to { transform: translate(0, 0); } }
+@keyframes intro-bubble {
+    0% { opacity: 0; transform: translate(0, 10px); }
+    30% { opacity: .9; }
+    100% { opacity: 0; transform: translate(0, -46px); }
+}
+@keyframes intro-open { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes intro-open-content { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes intro-blade { 0% { opacity: 0; } 12% { opacity: 1; } 68% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes intro-page { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (min-width: 1900px) {
+    .intro-lockup { max-width: 860px; }
+}
+
+/* Reduced motion: the finished lockup, then a plain fade. */
+.intro.is-still * { animation: none !important; }
+.intro.is-still .intro-blade, .intro.is-still .intro-bubble { opacity: 0; }
+.intro.is-still.is-fading { transition: opacity 240ms ease !important; }
+@media (prefers-reduced-motion: reduce) {
+    .intro-reveal > * { animation: none; }
+}

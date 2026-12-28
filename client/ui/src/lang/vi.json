@@ -1,34 +1,1146 @@
 {
     "service": {
         "alreadyRunning": "Dịch vụ đang chạy.",
-        "started": "Dịch vụ bắt đầu chạy."
+        "started": "Dịch vụ bắt đầu chạy.",
+        "waiting": "Sẵn sàng",
+        "offline": "Dịch vụ không chạy"
+    },
+    "language": {
+        "label": "Ngôn ngữ"
+    },
+    "about": {
+        "appVersion": "Phiên bản ứng dụng",
+        "tizenVersion": "Phiên bản Tizen",
+        "tvModel": "Kiểu TV",
+        "title": "TizenBrew Installer",
+        "description": "Cài đặt TizenBrew và các ứng dụng Tizen khác lên TV Samsung của bạn.",
+        "service": "Dịch vụ cài đặt",
+        "connectedTv": "TV đã kết nối",
+        "noTv": "Không có",
+        "unknown": "Không rõ"
+    },
+    "app": {
+        "launchFailed": "Không khởi động được dịch vụ: {{message}}",
+        "globalNavigation": "Điều hướng chính"
+    },
+    "intro": {
+        "skip": "Bỏ qua giới thiệu"
+    },
+    "notifications": {
+        "title": "Hoạt động gần đây",
+        "open": "Mở hoạt động gần đây",
+        "close": "Đóng hoạt động gần đây",
+        "empty": "Chưa có hoạt động nào",
+        "dismiss": "Bỏ thông báo"
+    },
+    "connection": {
+        "CONNECTED": "Đã kết nối",
+        "CONNECTING": "Đang kết nối",
+        "RECONNECTING": "Đang kết nối lại",
+        "UNSTABLE": "Kết nối không ổn định",
+        "DISCONNECTED": "Đã ngắt kết nối",
+        "ERROR": "Lỗi kết nối",
+        "attempt_one": "Lần thử {{count}}",
+        "attempt_other": "Lần thử {{count}}"
     },
     "errors": {
-        "debuggingNotEnabled": "Lỗi: Không thể kết nối đến SDB Daemon. Bạn đã bật Chế độ nhà phát triển (Developer mode) và đổi Host PC IP thành 127.0.0.1 chưa? Vui lòng giữ nút nguồn cho đến khi logo Samsung hoặc hình ngôi nhà hiển thị nếu bạn đã hoàn thành."
+        "debuggingNotEnabled": "Lỗi: Không thể kết nối đến SDB Daemon. Bạn đã đổi Host PC IP thành 127.0.0.1 chưa? Nếu đổi rồi, hãy giữ nút nguồn cho đến khi thấy logo Samsung."
     },
     "installStatus": {
-        "fetching": "Đang nạp gói cài đặt",
-        "resigning": "Đang sign lại gói cài đặt",
-        "parsing": "Đang phân tích cú pháp gói",
-        "installing": "Đang cài đặt",
+        "fetching": "Đang tải ứng dụng xuống",
+        "resigning": "Đang ký ứng dụng",
+        "parsing": "Đang kiểm tra ứng dụng",
+        "installing": "Đang cài đặt lên TV",
         "installed": "Đã cài đặt",
-        "installFailed": "Không thể cài đặt: {{line}}"
+        "failed": "Cài đặt không thành công",
+        "installFailed": "Cài đặt không thành công: {{line}}",
+        "uninstalling": "Đang gỡ phiên bản cũ",
+        "preparing": "Đang chuẩn bị",
+        "removed": "Đã gỡ ứng dụng"
     },
     "resigning": {
-        "resigningRequired": "App cần được sign lại",
-        "resigningRequiredDesc": "Từ Tizen 7.0 (2023) trở lên, tất cả gói (file) cài đặt phải được sign lại với một chứng chỉ Samsung được tạo bằng tài khoản Samsung của bạn.\nVui lòng quét mã QR hiển thị bên dưới bằng thiết bị di động của bạn để đăng nhập, sau đó copy (sao chép) toàn bộ đoạn mã JSON trả về hiển thị trên màn hình.",
-        "resigningRequiredAccessInfo": "Sau khi copy đoạn mã JSON, truy cập http://{{ip}}:4794 trong trình duyệt trên thiết bị di động của bạn và paste (dán) vào phần điền thông tin và nhấn nút \"Submit\".",
-        "resigningDeviceSameNetwork": "Thiết bị di động và TV của bạn cần được kết nối chung 1 mạng Wi-Fi/LAN để đảm bảo hoạt động."
+        "resigningRequired": "Cần ký lại ứng dụng",
+        "resigningRequiredDesc": "Từ Tizen 7 trở đi, mọi gói cài đặt phải được ký lại bằng chứng chỉ Samsung.\nHãy quét mã QR để đăng nhập tài khoản Samsung, sau đó sao chép đoạn JSON nhận được sau khi đăng nhập.",
+        "resigningRequiredPCDesc": "Từ Tizen 7 trở đi, mọi gói cài đặt phải được ký lại bằng chứng chỉ Samsung.\nHãy bấm nút bên dưới để đăng nhập tài khoản Samsung.",
+        "resigningRequiredOpenAuthButton": "Đăng nhập tài khoản Samsung",
+        "resigningRequiredAccessInfo": "Sau khi sao chép đoạn JSON, hãy mở http://{{ip}}:4794, dán vào ô nhập rồi bấm nút \"Submit\".",
+        "resigningDeviceSameNetwork": "Hãy đảm bảo thiết bị của bạn dùng chung mạng với TV."
     },
     "installer": {
         "installTB": "Cài đặt TizenBrew",
+        "installTBI": "Cài đặt TizenBrew Installer",
+        "connectToTV": "Kết nối với TV",
+        "deviceSetup": "Thiết lập thiết bị",
+        "serviceReady": "Dịch vụ sẵn sàng",
+        "serviceOffline": "Dịch vụ không chạy",
+        "connectionSubtitle": "Kết nối TV Samsung với máy tính này để cài đặt ứng dụng Tizen.",
+        "ipAddress": "Địa chỉ IP của TV",
+        "ipAddressHint": "Xem địa chỉ này trong phần cài đặt Mạng trên TV.",
+        "sameNetworkHint": "TV và máy tính cần dùng chung một mạng.",
         "updateTB": "Cập nhật TizenBrew",
-        "installFromUSB": "Cài đặt app từ USB",
-        "installFromGH": "Cài đặt app từ GitHub",
-        "installingAgain": "TizenBrew Installer đã được cài đặt dưới dạng USB Demo Package. Bây giờ app sẽ tự cài lại như 1 app bình thường.",
-        "alreadyInstalled": "TizenBrew Installer dưới dạng USB Demo Package đang được cài đặt. Bây giờ bạn có thể gỡ cài đặt gói Demo này."
+        "installFromUSB": "Cài đặt từ USB",
+        "installFromGH": "Cài đặt từ GitHub",
+        "selectToInstall": "Chọn tệp để cài đặt",
+        "installingAgain": "TizenBrew Installer đang được cài đặt dưới dạng gói USB Demo. Bây giờ nó sẽ được cài đặt lại như một gói bình thường.",
+        "alreadyInstalled": "TizenBrew Installer dạng gói USB Demo đang được cài đặt. Bây giờ bạn có thể gỡ nó.",
+        "usbTitle": "Cài đặt từ USB",
+        "usbEmpty": "Không tìm thấy tệp nào cài đặt được trên ổ USB.",
+        "usbHint": "Mở một thư mục và chọn gói .wgt hoặc .tpk để cài đặt.",
+        "githubRepository": "Kho GitHub theo dạng owner/repository",
+        "githubHint": "Nhập owner/repository hoặc dán liên kết github.com."
+    },
+    "installerDesktop": {
+        "sdbConnectionRefused": "Không thể kết nối đến SDB Daemon. Hãy đảm bảo TV đang bật và địa chỉ IP đúng.",
+        "sdbConnectionReset": "Không thể kết nối đến SDB Daemon. Có thể bạn chưa đặt Host PC IP thành IP của máy này, hoặc chưa khởi động lại TV đúng cách. Để khởi động lại, hãy giữ nút nguồn cho đến khi thấy logo Samsung."
+    },
+    "setupGuide": {
+        "openGuide": "Lần đầu dùng? Làm theo hướng dẫn thiết lập",
+        "backToInstaller": "Quay lại trình cài đặt",
+        "openInstaller": "Mở trang cài đặt",
+        "title": "Hướng dẫn TizenBrew",
+        "intro": "Cách đơn giản để đưa TizenBrew lên TV Samsung của bạn, từng bước nhỏ một, dành cho người mới.",
+        "credit": "Hướng dẫn của Teoz",
+        "original": "Hướng dẫn gốc trên Notion",
+        "discord": "Discord chính thức",
+        "facts": {
+            "what": {
+                "title": "Đó là gì?",
+                "text": "TizenBrew cho phép bạn cài lên TV các ứng dụng web do cộng đồng làm hoặc chỉnh sửa, ví dụ TizenTube, mà không cần dùng Tizen Studio mỗi lần."
+            },
+            "tvs": {
+                "title": "TV nào dùng được?",
+                "text": "TV Samsung chạy Tizen 3.0 trở lên, tức là đời 2017 trở về sau."
+            },
+            "need": {
+                "title": "Bạn cần gì?",
+                "text": "Máy tính này, TV và điều khiển từ xa, dùng chung một mạng. Không cần ổ USB, và Node.js đã có sẵn."
+            }
+        },
+        "navigation": "Các bước hướng dẫn",
+        "progress": "Đã xong {{done}}/{{total}} bước",
+        "stepLabel": "Bước {{current}}/{{total}}",
+        "stepOpenLabel": "Bước {{number}}: {{title}}",
+        "stepDoneLabel": "Bước {{number}}: {{title}}, đã xong",
+        "optional": "Không bắt buộc",
+        "restartGuide": "Làm lại hướng dẫn từ đầu",
+        "previous": "Quay lại",
+        "next": "Xong, bước tiếp",
+        "finish": "Xong, về trình cài đặt",
+        "skipOptional": "Bỏ qua bước này",
+        "copy": "Sao chép",
+        "copyValue": "Sao chép {{value}}",
+        "copied": "Đã sao chép",
+        "copyFallback": "Không sao chép được. Hãy bôi đen đoạn chữ và tự sao chép.",
+        "visualNote": "Hình chỉ là bản vẽ đơn giản hóa. Tên và vị trí các mục có thể khác nhau tùy kiểu TV và phiên bản phần mềm.",
+        "ipMap": {
+            "title": "Hai địa chỉ, đừng nhầm lẫn",
+            "goesTo": "nhập vào",
+            "now": "Bạn cần địa chỉ này bây giờ",
+            "note": "Đây chỉ là ví dụ: địa chỉ của bạn sẽ khác.",
+            "pc": {
+                "from": "IP của máy tính",
+                "to": "Trên TV",
+                "where": "Chế độ nhà phát triển → Host PC IP"
+            },
+            "tv": {
+                "from": "IP của TV",
+                "to": "Trên máy tính",
+                "where": "Trình cài đặt → $t(installer.ipAddress)"
+            }
+        },
+        "visuals": {
+            "apps": "Ứng dụng",
+            "settings": "Cài đặt",
+            "developerMode": "Chế độ nhà phát triển",
+            "on": "Bật",
+            "network": "Mạng",
+            "status": "Trạng thái",
+            "connected": "Đã kết nối",
+            "ipAddress": "Địa chỉ IP",
+            "releaseNow": "Giờ thì thả nút ra",
+            "blackPage": "Trang đen là bình thường",
+            "blackPageWait": "Hãy chờ: có thể mất vài phút",
+            "orderCertificate": "tạo chứng chỉ",
+            "orderInstaller": "cài đặt ứng dụng",
+            "orderTizenbrew": "cài đặt ứng dụng",
+            "repositoryFormat": "owner/repository"
+        },
+        "steps": {
+            "prepare": {
+                "short": "IP máy tính",
+                "title": "Tìm địa chỉ IP của máy tính",
+                "description": "TV chỉ nhận kết nối từ máy tính mà nó biết, nên trước tiên bạn cần địa chỉ của máy tính này.",
+                "actions": {
+                    "sameNetwork": {
+                        "title": "Cho TV và máy tính dùng chung một mạng.",
+                        "text": "Cùng một bộ định tuyến ở nhà, qua Wi-Fi hoặc dây cáp. Wi-Fi dành cho khách thường chặn các thiết bị nhìn thấy nhau."
+                    },
+                    "ipv4": {
+                        "title": "Ghi lại địa chỉ IP của máy tính này.",
+                        "text": "Trình cài đặt đã tìm sẵn cho bạn. Bạn sẽ nhập nó vào TV ở bước sau."
+                    }
+                }
+            },
+            "developerMode": {
+                "short": "Chế độ nhà phát triển",
+                "title": "Bật Chế độ nhà phát triển (Developer mode) trên TV",
+                "description": "Đây là nơi bạn cho TV biết máy tính nào được phép cài đặt ứng dụng.",
+                "actions": {
+                    "openApps": {
+                        "title": "Trên TV, bấm Trang chủ, mở Ứng dụng, rồi mở phần cài đặt ứng dụng.",
+                        "text": "Tìm biểu tượng bánh răng, “Cài đặt” hoặc “Xem tất cả ứng dụng đã cài đặt”."
+                    },
+                    "enterCode": {
+                        "title": "Bấm 1 2 3 4 5 trên điều khiển từ xa.",
+                        "text": "Đừng mở ô tìm kiếm, chỉ cần bấm các số. Nếu điều khiển không có nút số, hãy dùng bàn phím số trên màn hình. Bảng Chế độ nhà phát triển sẽ hiện ra."
+                    },
+                    "turnOn": {
+                        "title": "Chuyển Chế độ nhà phát triển sang Bật.",
+                        "text": "Ô nhập địa chỉ nằm trong cùng bảng đó."
+                    },
+                    "hostIp": {
+                        "title": "Nhập IP của máy tính vào Host PC IP, rồi chọn OK.",
+                        "text": "Không phải IP của TV, cũng không phải 127.0.0.1: địa chỉ đó dành cho bước cuối."
+                    }
+                }
+            },
+            "restart": {
+                "short": "Khởi động lại TV",
+                "title": "Ghi lại IP của TV rồi khởi động lại",
+                "description": "Chế độ nhà phát triển chỉ hoạt động sau khi TV được khởi động lại hẳn.",
+                "actions": {
+                    "tvIp": {
+                        "title": "Trên TV, mở phần cài đặt mạng và ghi lại địa chỉ IP của TV.",
+                        "text": "Thường là Cài đặt → Mạng hoặc Wi-Fi, rồi đến phần cài đặt nâng cao hoặc cài đặt IP."
+                    },
+                    "holdPower": {
+                        "title": "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra.",
+                        "text": "Vẫn giữ khi màn hình tối đi. Bấm nhanh chỉ đưa TV vào chế độ chờ, như vậy chưa đủ."
+                    },
+                    "wait": {
+                        "title": "Chờ màn hình Trang chủ của TV.",
+                        "text": "Cứ để trình cài đặt mở trên máy tính: nó tự tìm TV và hiện TV ở đây ngay khi sẵn sàng."
+                    }
+                }
+            },
+            "connect": {
+                "short": "Kết nối",
+                "title": "Kết nối trình cài đặt với TV",
+                "description": "Quay lại máy tính. Lần này bạn dùng địa chỉ của TV.",
+                "actions": {
+                    "openPage": {
+                        "title": "Mở trang cài đặt.",
+                        "text": "Hướng dẫn sẽ nhớ bạn đang ở đâu, nên bạn có thể quay lại bất cứ lúc nào."
+                    },
+                    "enterIp": {
+                        "title": "Nhập IP của TV vào “$t(installer.ipAddress)”.",
+                        "text": "Nếu TV hiện ra bên dưới, chỉ cần chọn Kết nối. Nếu không, hãy nhập địa chỉ TV, có dấu chấm và không có khoảng trắng."
+                    },
+                    "connect": {
+                        "title": "Chọn “$t(installer.connectToTV)” và chờ đến khi hiện “$t(connection.CONNECTED)”.",
+                        "text": "Trạng thái hiển thị ở đầu trang."
+                    }
+                }
+            },
+            "install": {
+                "short": "Cài TizenBrew",
+                "title": "Cài đặt TizenBrew",
+                "description": "Lần đầu sẽ mất vài phút, vì Samsung phải tạo chứng chỉ cho bạn. Hãy để TV bật.",
+                "actions": {
+                    "installer": {
+                        "title": "Chọn “$t(installer.installTBI)”.",
+                        "text": "Nếu được hỏi có cho phép tạo chứng chỉ không, hãy trả lời Có."
+                    },
+                    "signIn": {
+                        "title": "Đăng nhập tài khoản Samsung trên trang vừa mở ra.",
+                        "text": "Bước này chỉ cần với Tizen 7 trở lên. Chờ đến khi trang báo đã xong rồi đóng trang."
+                    },
+                    "again": {
+                        "title": "Chọn “$t(installer.installTBI)” lần nữa và chờ.",
+                        "text": "Lần đầu đã tạo chứng chỉ, lần này mới cài đặt ứng dụng. Nếu bạn không bị yêu cầu đăng nhập thì ứng dụng đã được cài xong."
+                    },
+                    "tizenbrew": {
+                        "title": "Chọn “$t(installer.installTB)” và chờ hoàn tất.",
+                        "text": "Chỉ cần bấm một lần, dù có vẻ một lúc lâu không thấy gì xảy ra."
+                    }
+                },
+                "tips": {
+                    "sameComputer": "Hãy dùng chính máy tính này cho các lần cài đặt và cập nhật sau. TV từ chối bản cập nhật được ký bằng chứng chỉ khác."
+                }
+            },
+            "extras": {
+                "short": "Thêm ứng dụng",
+                "title": "Cài đặt thêm ứng dụng từ GitHub",
+                "description": "Khi TV còn đang kết nối, bạn có thể thêm các ứng dụng khác của cộng đồng. Ví dụ, Moonlight truyền trò chơi từ máy tính của bạn lên TV.",
+                "actions": {
+                    "repository": {
+                        "title": "Chọn “$t(installer.installFromGH)” và nhập tên kho.",
+                        "text": "Chỉ nhập phần owner/repository, không kèm github.com."
+                    },
+                    "confirm": {
+                        "title": "Bấm Enter và chờ hoàn tất.",
+                        "text": "Lặp lại với từng ứng dụng bạn muốn."
+                    }
+                },
+                "tips": {
+                    "included": "Bạn không cần cài TizenTube ở đây: nó đã có sẵn trong TizenBrew."
+                }
+            },
+            "restore": {
+                "short": "Thiết lập cuối",
+                "title": "Trỏ TV về chính nó",
+                "description": "Không bắt buộc nhưng nên làm: TizenTube chỉ chạy với thiết lập này.",
+                "actions": {
+                    "reopen": {
+                        "title": "Mở lại bảng Chế độ nhà phát triển trên TV.",
+                        "text": "Giống bước 2: Ứng dụng, cài đặt ứng dụng, rồi bấm 1 2 3 4 5."
+                    },
+                    "localIp": {
+                        "title": "Đổi Host PC IP thành 127.0.0.1, rồi chọn OK.",
+                        "text": "Địa chỉ này có nghĩa là “chính thiết bị này”. Cứ để Chế độ nhà phát triển bật."
+                    },
+                    "restart": {
+                        "title": "Khởi động lại TV hoàn toàn.",
+                        "text": "Giữ nút Nguồn cho đến khi logo Samsung hiện ra, như lúc trước."
+                    },
+                    "open": {
+                        "title": "Tìm TizenTube trên màn hình Trang chủ.",
+                        "text": "Nó sẽ tự xuất hiện. Nếu không, phần trợ giúp bên dưới sẽ chỉ cách thêm."
+                    }
+                },
+                "tips": {
+                    "rtl": "TV của bạn đang dùng ngôn ngữ viết từ phải sang trái? Hãy nhập 1.0.0.127.",
+                    "later": "Để cài thêm ứng dụng sau này, hãy nhập lại IP máy tính vào Host PC IP và khởi động lại TV. Khi xong, đổi về 127.0.0.1 và khởi động lại lần nữa."
+                }
+            }
+        },
+        "troubleshooting": {
+            "open": "Gặp trục trặc?",
+            "title": "Gặp trục trặc?",
+            "related": "Bị kẹt ở đây?",
+            "more": "Vẫn chưa được? Hãy hỏi cộng đồng:",
+            "noConnection": {
+                "title": "TV không kết nối",
+                "cause": "Hầu như luôn là do nhầm địa chỉ hoặc TV chưa được khởi động lại hẳn.",
+                "fixes": [
+                    "Trên TV, kiểm tra Host PC IP có đúng là IP của máy tính này không (xem ở trang kết nối): IP này có thể thay đổi. Nếu máy có nhiều bộ điều hợp mạng, hãy dùng địa chỉ của bộ đang sử dụng.",
+                    "Nếu Host PC IP là 127.0.0.1 thì TV chỉ lắng nghe chính nó. Hãy nhập lại IP của máy tính.",
+                    "Trong trình cài đặt, kiểm tra bạn đã nhập IP của TV, không phải của máy tính.",
+                    "Khởi động lại TV bằng cách giữ nút Nguồn cho đến khi logo Samsung hiện ra.",
+                    "Kiểm tra cả hai dùng chung một mạng, không phải Wi-Fi dành cho khách, và tắt VPN trên máy tính nếu có.",
+                    "Vẫn không được? Rút phích cắm TV 30 giây, cắm lại rồi thử lại."
+                ]
+            },
+            "disconnected": {
+                "title": "Trình cài đặt mất kết nối với TV",
+                "cause": "TV đã vào chế độ chờ, đổi địa chỉ hoặc đóng kết nối.",
+                "fixes": [
+                    "Khởi động lại TV hoàn toàn: giữ nút Nguồn cho đến khi logo Samsung hiện ra.",
+                    "Kiểm tra IP của TV trong phần cài đặt mạng, phòng khi nó đã đổi.",
+                    "Kết nối lại từ trang cài đặt, rồi thực hiện lại lần cài đặt bị gián đoạn."
+                ]
+            },
+            "blackPage": {
+                "title": "Trang đăng nhập Samsung bị đen",
+                "cause": "Điều này bình thường: trang đang hoạt động và có thể mất vài phút.",
+                "fixes": [
+                    "Cứ để trang mở cho đến khi nó báo đã xong, rồi đóng lại.",
+                    "Quay lại trình cài đặt và chọn “$t(installer.installTBI)” lần nữa.",
+                    "Nếu sau vài phút vẫn không có gì thay đổi, hãy đóng trang và bắt đầu cài đặt lại."
+                ]
+            },
+            "shortcut": {
+                "title": "Không thấy lối tắt TizenTube",
+                "cause": "Lối tắt chỉ xuất hiện khi Host PC IP là 127.0.0.1.",
+                "fixes": [
+                    "Kiểm tra Host PC IP là 127.0.0.1 và bạn đã khởi động lại TV hoàn toàn sau đó.",
+                    "Mở TizenBrew trên TV và vào Module Manager.",
+                    "Thêm mô-đun bên dưới, rồi quay về màn hình Trang chủ."
+                ]
+            },
+            "certificate": {
+                "title": "Lỗi “Author certificate not match”",
+                "cause": "TV đã có ứng dụng này, được ký bằng chứng chỉ khác, ví dụ chứng chỉ tạo trên máy tính khác. Chứng chỉ mới có khóa mới, dù cùng tài khoản Samsung, nên TV từ chối bản cập nhật.",
+                "fixes": [
+                    "Gỡ phiên bản cũ. Trong thông báo lỗi của trình cài đặt, chọn “Gỡ bản cũ và cài đặt lại”.",
+                    "Hoặc làm trên TV: Ứng dụng → cài đặt → chọn ứng dụng → Xóa. Sau đó cài đặt lại.",
+                    "Gỡ ứng dụng cũng sẽ xóa dữ liệu của nó và các mô-đun bạn đã thêm trên TV.",
+                    "Từ đó về sau, hãy tiếp tục dùng máy tính này. Trình cài đặt dùng lại cùng khóa chứng chỉ khi có thể, kể cả khi bạn đăng nhập lại."
+                ]
+            }
+        }
+    },
+    "header": {
+        "home": "Trang chủ",
+        "guide": "Hướng dẫn thiết lập",
+        "about": "Giới thiệu"
+    },
+    "dashboard": {
+        "connectedTo": "Đã kết nối với TV tại {{ip}}",
+        "title": "Bạn muốn cài đặt gì?",
+        "orderHint": "Lần đầu? Hãy cài TizenBrew Installer trước, rồi đến TizenBrew.",
+        "tvHint": "Chọn ứng dụng bằng các phím mũi tên trên điều khiển, rồi bấm OK.",
+        "busyHint": "{{status}}. Hãy để TV bật và giữ trang này mở.",
+        "starting": "Đang bắt đầu",
+        "step": "Bước {{number}}",
+        "install": "Cài đặt",
+        "update": "Cập nhật",
+        "cancel": "Hủy",
+        "otherApps": "Ứng dụng khác",
+        "ipInvalid": "Địa chỉ IP không hợp lệ. Địa chỉ gồm bốn số từ 0 đến 255, cách nhau bằng dấu chấm, ví dụ 192.168.1.25.",
+        "installer": {
+            "description": "Đưa trình cài đặt này lên TV, để sau này bạn cài đặt và cập nhật ứng dụng mà không cần máy tính."
+        },
+        "tizenbrew": {
+            "description": "Ứng dụng chính. Nó chạy TizenTube và các mô-đun khác trên TV của bạn. Cài đặt lại để cập nhật.",
+            "updateDescription": "TV này đã có TizenBrew. Tải phiên bản mới nhất từ GitHub."
+        },
+        "github": {
+            "description": "Cài bản phát hành mới nhất của bất kỳ ứng dụng Tizen nào trên GitHub, ví dụ Moonlight.",
+            "action": "Chọn kho",
+            "intro": "Trình cài đặt tải bản phát hành mới nhất của kho và cài gói .wgt hoặc .tpk lên TV.",
+            "label": "Kho GitHub",
+            "placeholder": "owner/repository",
+            "examples": "Ví dụ",
+            "required": "Hãy nhập tên kho trước.",
+            "invalid": "Đây có vẻ không phải kho GitHub. Hãy dùng dạng owner/repository hoặc liên kết github.com.",
+            "busy": "Đang có một lần cài đặt. Hãy chờ xong rồi mới bắt đầu lần khác.",
+            "notConnected": "Hãy kết nối với TV từ trang chủ trước."
+        },
+        "file": {
+            "description": "Đã tải ứng dụng về? Chọn tệp .wgt hoặc .tpk, hoặc thả tệp vào đây.",
+            "action": "Chọn tệp",
+            "drop": "Thả tệp để cài đặt.",
+            "wrongType": "Không thể cài đặt tệp này. Hãy chọn tệp .wgt hoặc .tpk.",
+            "unreadable": "Tệp trống hoặc không đọc được. Hãy tải lại và thử lần nữa."
+        },
+        "usb": {
+            "description": "Cài đặt tệp .wgt hoặc .tpk từ ổ USB cắm vào TV.",
+            "action": "Duyệt tệp",
+            "parent": "Về thư mục trước"
+        },
+        "guide": {
+            "title": "Cần trợ giúp?",
+            "description": "Hướng dẫn thiết lập giải thích từng bước, từ Chế độ nhà phát triển đến lần mở đầu tiên.",
+            "action": "Mở hướng dẫn"
+        },
+        "notion": {
+            "title": "Hướng dẫn gốc trên Notion",
+            "description": "Hướng dẫn của Teoz, là cơ sở của phần hướng dẫn thiết lập. Trang mở trong thẻ mới.",
+            "action": "Mở trên Notion"
+        }
+    },
+    "alerts": {
+        "thisApp": "ứng dụng này",
+        "thisAddress": "địa chỉ bạn đã nhập",
+        "whatToDo": "Cần làm gì",
+        "technicalDetails": "Chi tiết kỹ thuật",
+        "progress": "Tiến trình cài đặt",
+        "installingApp": "Đang cài đặt {{app}}",
+        "keepTvOn": "Hãy để TV bật. Việc này có thể mất vài phút.",
+        "inProgress": "Đang thực hiện",
+        "history": "Trước đó",
+        "clearAll": "Xóa tất cả",
+        "repeated": "{{times}} lần",
+        "showSolution": "Xem cách xử lý",
+        "openWithUnread": "Mở hoạt động gần đây, {{unread}} mục mới",
+        "tvConnected": "Đã kết nối TV ({{ip}}). Bạn có thể chọn thứ cần cài đặt.",
+        "tvReconnecting": "Mất liên lạc với TV. Đang thử lại, lần {{attempt}}.",
+        "tvLost": "Mất liên lạc với TV ({{ip}}).",
+        "tvUnstable": "Kết nối với TV không ổn định. Nếu được, hãy đặt thiết bị gần bộ định tuyến hơn.",
+        "serviceOffline": "Dịch vụ cài đặt không phản hồi. Trang này sẽ tự kết nối lại ngay khi dịch vụ hoạt động.",
+        "serviceBack": "Dịch vụ cài đặt đã hoạt động lại.",
+        "certificateReady": "Đã tạo chứng chỉ Samsung. Bạn có thể cài đặt ngay.",
+        "installed": "Đã cài đặt xong: {{app}}. Bạn sẽ thấy nó trong mục Ứng dụng trên TV.",
+        "installedTizenBrew": "Đã cài đặt TizenBrew. Tiếp theo, đặt Host PC IP trên TV thành 127.0.0.1 và khởi động lại TV, rồi mở TizenBrew từ mục Ứng dụng.",
+        "certificateNotCopied": "TV không nhận bản sao chứng chỉ của bạn. Hãy tiếp tục cài đặt và cập nhật ứng dụng từ máy tính này: trình cài đặt trên TV sẽ dùng chứng chỉ khác, và TV từ chối bản cập nhật được ký bằng chứng chỉ khác.",
+        "installedTizenBrewTv": "Đã cài đặt TizenBrew. Hãy mở nó từ mục Ứng dụng trên TV.",
+        "dataLoss": "Thao tác này xóa {{app}} khỏi TV cùng dữ liệu và thiết lập của nó. Không thể hoàn tác.",
+        "dataLossTizenBrew": "Thao tác này xóa TizenBrew khỏi TV cùng thiết lập và các mô-đun bạn đã thêm. Không thể hoàn tác: bạn sẽ phải thêm lại các mô-đun.",
+        "removeSelf": "Bạn đang dùng {{app}}, nên nó không thể tự gỡ. Dữ liệu và thiết lập của nó trên TV sẽ bị xóa khi bạn gỡ.",
+        "removeByHand": {
+            "title": "Muốn tự gỡ?",
+            "steps": [
+                "Trên TV bấm Trang chủ, mở Ứng dụng, rồi mở bánh răng Cài đặt.",
+                "Chọn ứng dụng ({{app}}), chọn Xóa và xác nhận. Dữ liệu và thiết lập của nó cũng bị xóa.",
+                "Quay lại đây và bấm Cài đặt lần nữa."
+            ]
+        },
+        "copy": {
+            "idle": "Sao chép chi tiết",
+            "copied": "Đã sao chép",
+            "failed": "Không sao chép được. Hãy bôi đen đoạn chữ ở trên."
+        },
+        "actions": {
+            "reinstall": "Gỡ bản cũ và cài đặt lại",
+            "signInAgain": "Đăng nhập lại Samsung",
+            "openSignIn": "Đăng nhập Samsung",
+            "retry": "Thử lại",
+            "openGuide": "Mở hướng dẫn",
+            "close": "Đóng",
+            "notNow": "Để sau",
+            "understood": "OK",
+            "openTools": "Mở công cụ"
+        },
+        "signInAgainNote": "Chứng chỉ hiện tại vẫn được giữ cho đến khi đăng nhập mới thành công. Trình cài đặt giữ nguyên khóa khi có thể, nên các ứng dụng đã cài vẫn cập nhật được.",
+        "removed": {
+            "title": "Phiên bản mới chưa được cài đặt",
+            "text": "Phiên bản cũ đã bị gỡ khỏi TV, nhưng không cài được phiên bản mới. Hiện TV đang không có {{app}}.",
+            "reason": "Nguyên nhân: {{reason}}",
+            "reconnectSteps": [
+                "Kiểm tra TV đang bật và chờ trạng thái ở trên cùng hiện Đã kết nối. Nếu không, hãy đóng cửa sổ này, nhập địa chỉ TV và kết nối lại.",
+                "Bấm Thử lại. Phiên bản mới đã sẵn sàng, không cần tải lại.",
+                "Nếu bạn đã đóng cửa sổ này, nó sẽ mở lại khi TV kết nối lại. Bạn cũng có thể tìm nó dưới biểu tượng chuông ở trên cùng."
+            ],
+            "startAgainSteps": [
+                "Chờ trạng thái ở trên cùng hiện Đã kết nối. Nếu không, hãy nhập địa chỉ TV và kết nối lại.",
+                "Chọn lại ứng dụng trên trang chính và cài đặt như lần đầu."
+            ],
+            "unconfirmed": {
+                "title": "TV chưa xác nhận phiên bản mới",
+                "text": "Phiên bản cũ đã bị gỡ khỏi TV, và TV không cho biết phiên bản mới đã được cài hay chưa. Có thể hiện TV đang không có {{app}}."
+            }
+        },
+        "removingApp": "Đang gỡ {{app}}",
+        "appRemoved": "Đã gỡ khỏi TV: {{app}}.",
+        "queueDone_one": "Đã xong hàng đợi: cài đặt {{count}} ứng dụng.",
+        "queueDone_other": "Đã xong hàng đợi: cài đặt {{count}} ứng dụng.",
+        "queueDoneWithErrors": "Đã xong hàng đợi. Đã cài đặt: {{count}}, không thành công: {{failed}}. Danh sách cho biết lý do.",
+        "newVersion": "Đã có TizenBrew Reimagined phiên bản {{version}}.",
+        "backupCreated": "Đã tạo bản sao lưu. Hãy cất tệp ở nơi khác ngoài máy tính này và nhớ mật khẩu.",
+        "backupRestored": "Đã khôi phục chứng chỉ. Bạn lại có thể cập nhật các ứng dụng đã cài bằng chứng chỉ này."
+    },
+    "signing": {
+        "title": "Đăng nhập Samsung để tiếp tục",
+        "why": "Từ Tizen 7 trở đi, TV Samsung chỉ cài ứng dụng được ký bằng chứng chỉ tạo riêng cho TV đó. Samsung tạo miễn phí bằng tài khoản của bạn. Thường bạn chỉ phải làm một lần.",
+        "steps": [
+            "Bấm Đăng nhập Samsung. Một thẻ mới sẽ mở ra.",
+            "Đăng nhập tài khoản Samsung và chờ. Trang có thể để trống khoảng một phút.",
+            "Khi trang báo đã tạo chứng chỉ, hãy đóng thẻ đó và quay lại đây."
+        ],
+        "signIn": "Đăng nhập Samsung",
+        "openAgain": "Mở lại trang đăng nhập",
+        "waitingTitle": "Đang chờ chứng chỉ Samsung",
+        "waitingText": "Hãy hoàn tất đăng nhập ở thẻ kia. Cửa sổ này sẽ tự thay đổi khi chứng chỉ sẵn sàng.",
+        "waitingSteps": [
+            "Để TV bật và giữ kết nối.",
+            "Đừng đóng thẻ Samsung, dù nó để trống một lúc.",
+            "Nếu thẻ báo lỗi hoặc không mở, hãy mở lại trang đăng nhập. Có thể trình duyệt đã chặn thẻ mới."
+        ],
+        "tvSteps": [
+            "Quét mã QR bằng điện thoại dùng chung mạng với TV.",
+            "Đăng nhập tài khoản Samsung, rồi sao chép toàn bộ đoạn chữ hiện ra cuối cùng.",
+            "Trên điện thoại, mở http://{{ip}}:4794, dán đoạn chữ vào ô rồi bấm Submit.",
+            "Chờ cửa sổ này thay đổi. Có thể mất một phút."
+        ],
+        "tvIpUnknown": "ĐỊA-CHỈ-IP-CỦA-TV",
+        "qrAlt": "Mã QR mở trang đăng nhập Samsung",
+        "reuseNote": "Chứng chỉ được lưu trên máy tính này và dùng lại cho mọi lần cài đặt, vì TV chỉ cập nhật ứng dụng được ký bằng cùng một khóa. Nếu bạn đăng nhập lại, trình cài đặt sẽ giữ khóa đó khi có thể.",
+        "reuseNoteTv": "Chứng chỉ được lưu trên TV này và dùng lại cho mọi lần cài đặt, vì TV chỉ cập nhật ứng dụng được ký bằng cùng một khóa. Nếu bạn đăng nhập lại, trình cài đặt sẽ giữ khóa đó khi có thể.",
+        "readyTitle": "Chứng chỉ đã sẵn sàng",
+        "readyText": "Samsung đã tạo chứng chỉ cho bạn. Giờ bạn có thể chọn thứ cần cài đặt trên trang chính.",
+        "installNow": "Cài đặt {{app}}",
+        "authorReused": "Trình cài đặt đã giữ khóa bạn có sẵn, nên các ứng dụng đã cài vẫn cập nhật bình thường.",
+        "authorNew": "Chứng chỉ này có khóa mới. Nếu trước đây bạn cài ứng dụng bằng chứng chỉ khác, bạn phải gỡ từng ứng dụng đó khỏi TV một lần trước khi cập nhật, và dữ liệu của chúng sẽ mất.",
+        "readyTextRetry": "Samsung đã tạo chứng chỉ cho bạn. Việc cài đặt chưa bắt đầu: bấm nút bên dưới để tiếp tục với {{app}}."
+    },
+    "problems": {
+        "AUTHOR_CERT_MISMATCH": {
+            "title": "TV có phiên bản được ký bằng chứng chỉ khác",
+            "cause": "Trên TV đã có một bản {{app}} được ký bằng chứng chỉ khác. Chứng chỉ mới có khóa mới, và TV chỉ nhận bản cập nhật ký bằng cùng khóa với lần cài đầu tiên. Mạng và TV của bạn vẫn hoạt động tốt.",
+            "steps": [
+                "Bấm Gỡ bản cũ và cài đặt lại. Trình cài đặt sẽ xóa bản cũ khỏi TV và cài bản mới bằng chứng chỉ hiện tại của bạn.",
+                "Để TV bật cho đến khi thấy báo đã cài đặt xong."
+            ]
+        },
+        "CERTIFICATE_INVALID": {
+            "title": "TV không chấp nhận chứng chỉ",
+            "cause": "Chứng chỉ Samsung dùng để ký {{app}} không hợp lệ với TV này. Có thể nó đã hết hạn hoặc được tạo cho TV khác.",
+            "steps": [
+                "Kiểm tra ngày giờ trên TV có đúng không.",
+                "Bấm Đăng nhập lại Samsung để lấy chứng chỉ hợp lệ cho TV này.",
+                "Khi chứng chỉ sẵn sàng, hãy cài đặt lại."
+            ]
+        },
+        "SIGNING_FAILED": {
+            "title": "Không ký được ứng dụng",
+            "cause": "Trình cài đặt không thêm được chứng chỉ của bạn vào {{app}}. TV không bị thay đổi gì.",
+            "steps": [
+                "Thử lại.",
+                "Nếu bạn tự chọn tệp, hãy tải lại: tệp có thể bị hỏng.",
+                "Nếu ứng dụng nào cũng lỗi, hãy đăng nhập lại Samsung để tạo chứng chỉ mới."
+            ]
+        },
+        "CERTIFICATE_CREATE_FAILED": {
+            "title": "Samsung chưa tạo được chứng chỉ",
+            "cause": "Đã đăng nhập xong nhưng không tạo được chứng chỉ. Thường đây là sự cố tạm thời của máy chủ Samsung hoặc của kết nối với TV.",
+            "steps": [
+                "Kiểm tra bạn có mạng Internet, TV đang bật và đã kết nối.",
+                "Chờ vài phút rồi đăng nhập lại.",
+                "Nếu bạn dán đoạn chữ đăng nhập bằng tay, hãy sao chép đầy đủ, gồm cả dấu ngoặc nhọn đầu và cuối."
+            ]
+        },
+        "TV_STORAGE_FULL": {
+            "title": "TV đã hết dung lượng",
+            "cause": "TV không còn đủ chỗ trống để cài đặt {{app}}.",
+            "steps": [
+                "Trên TV bấm Trang chủ, mở Ứng dụng, rồi mở bánh răng Cài đặt.",
+                "Xóa một hoặc vài ứng dụng bạn không dùng.",
+                "Thử lại."
+            ]
+        },
+        "TV_VERSION_UNSUPPORTED": {
+            "title": "Ứng dụng này cần hệ thống TV mới hơn",
+            "cause": "Phiên bản Tizen của TV quá cũ để chạy {{app}}.",
+            "steps": [
+                "Trên TV mở Cài đặt, Hỗ trợ, Cập nhật phần mềm và cài bản cập nhật nếu có.",
+                "Nếu không có bản cập nhật, hãy tìm trên trang của ứng dụng một bản phát hành cũ hơn dành cho phiên bản Tizen của bạn."
+            ]
+        },
+        "INSTALL_FAILED": {
+            "title": "TV từ chối cài đặt",
+            "cause": "Ứng dụng đã đến TV, nhưng TV dừng việc cài đặt {{app}}. Phần chi tiết kỹ thuật cho biết lý do TV đưa ra.",
+            "steps": [
+                "Khởi động lại TV: giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra.",
+                "Kết nối lại và thử lại.",
+                "Nếu vẫn lỗi, hãy sao chép chi tiết kỹ thuật và nhờ cộng đồng TizenBrew giúp."
+            ]
+        },
+        "INSTALL_NO_RESPONSE": {
+            "title": "TV không cho biết kết quả cài đặt",
+            "cause": "Việc cài đặt đã bắt đầu, nhưng TV không xác nhận kết quả. Có thể ứng dụng vẫn đã được cài.",
+            "steps": [
+                "Trên TV mở Ứng dụng và xem ứng dụng đã có chưa.",
+                "Nếu chưa có, hãy khởi động lại TV bằng cách giữ nút Nguồn cho đến khi logo Samsung hiện ra.",
+                "Kết nối lại và thử lại."
+            ]
+        },
+        "UNINSTALL_FAILED": {
+            "title": "Không gỡ được phiên bản cũ",
+            "cause": "TV không cho trình cài đặt xóa {{app}}, nên phiên bản mới chưa được cài.",
+            "steps": [
+                "Trên TV bấm Trang chủ, mở Ứng dụng, rồi mở bánh răng Cài đặt.",
+                "Chọn ứng dụng, chọn Xóa và xác nhận. Dữ liệu và thiết lập của nó cũng bị xóa.",
+                "Quay lại đây và thử lại."
+            ]
+        },
+        "INSTALL_IN_PROGRESS": {
+            "title": "Đang có một lần cài đặt khác. Hãy chờ nó xong.",
+            "cause": "Trình cài đặt chỉ xử lý mỗi lần một ứng dụng.",
+            "steps": [
+                "Chờ lần cài đặt hiện tại hoàn tất.",
+                "Sau đó bắt đầu lần tiếp theo."
+            ]
+        },
+        "PACKAGE_INVALID": {
+            "title": "Tệp này không phải ứng dụng TV",
+            "cause": "Trình cài đặt chỉ nhận ứng dụng TV Samsung, tức là tệp .wgt hoặc .tpk. Tệp này là loại khác hoặc đã bị hỏng.",
+            "steps": [
+                "Kiểm tra tên tệp có đuôi .wgt hoặc .tpk.",
+                "Nếu bạn tải về tệp .zip, hãy giải nén rồi chọn tệp .wgt hoặc .tpk bên trong.",
+                "Nếu tên đúng, hãy tải lại tệp."
+            ]
+        },
+        "FILE_TRANSFER_FAILED": {
+            "title": "Không chép được ứng dụng sang TV",
+            "cause": "Kết nối bị đứt khi đang gửi tệp, hoặc TV từ chối tệp. Chưa có gì được cài đặt.",
+            "steps": [
+                "Kiểm tra TV đang bật và trạng thái ở trên cùng hiện Đã kết nối.",
+                "Nếu được, hãy đến gần bộ định tuyến hơn hoặc dùng cáp mạng.",
+                "Thử lại."
+            ]
+        },
+        "GITHUB_NOT_FOUND": {
+            "title": "Không tìm thấy dự án trên GitHub",
+            "cause": "GitHub không có dự án công khai nào tên này, hoặc dự án chưa có bản phát hành nào.",
+            "steps": [
+                "Kiểm tra chính tả. Tên phải có dạng owner/project, ví dụ reisxd/TizenBrew.",
+                "Mở trang của dự án trên GitHub và xem có mục Releases không."
+            ]
+        },
+        "GITHUB_RATE_LIMIT": {
+            "title": "Quá nhiều yêu cầu đến GitHub",
+            "cause": "GitHub giới hạn số yêu cầu từ mạng của bạn mỗi giờ, và đã đạt giới hạn.",
+            "steps": [
+                "Chờ tối đa một giờ rồi thử lại.",
+                "Nếu đang vội, hãy tải tệp .wgt hoặc .tpk từ trang dự án và cài đặt từ tệp."
+            ]
+        },
+        "GITHUB_NO_PACKAGE": {
+            "title": "Dự án này không có ứng dụng TV để cài đặt",
+            "cause": "Bản phát hành mới nhất trên GitHub không có tệp .wgt hoặc .tpk.",
+            "steps": [
+                "Xem trang Releases của dự án: bản phát hành cũ hơn có thể có tệp.",
+                "Nếu tìm thấy, hãy tải về và cài đặt từ tệp."
+            ]
+        },
+        "DOWNLOAD_FAILED": {
+            "title": "Chưa tải xong",
+            "cause": "Việc tải {{app}} bị gián đoạn. TV không bị thay đổi gì.",
+            "steps": [
+                "Kiểm tra bạn mở được github.com trong trình duyệt.",
+                "Thử lại sau một phút."
+            ]
+        },
+        "NETWORK_OFFLINE": {
+            "title": "Không có kết nối Internet",
+            "cause": "Trình cài đặt không truy cập được Internet nên không tải được ứng dụng.",
+            "steps": [
+                "Kiểm tra Wi-Fi hoặc cáp mạng.",
+                "Tạm tắt VPN hoặc proxy.",
+                "Thử lại."
+            ]
+        },
+        "IP_INVALID": {
+            "title": "Địa chỉ TV không hợp lệ",
+            "cause": "Địa chỉ TV gồm bốn số cách nhau bằng dấu chấm, ví dụ 192.168.1.25.",
+            "steps": [
+                "Trên TV mở Cài đặt, Chung (hoặc Kết nối), Mạng, Trạng thái mạng, Cài đặt IP.",
+                "Chép chính xác địa chỉ IP, có dấu chấm và không có khoảng trắng."
+            ]
+        },
+        "CONNECT_IN_PROGRESS": {
+            "title": "Đang kết nối với TV rồi. Hãy chờ vài giây.",
+            "cause": "Một lần thử kết nối vẫn đang chạy.",
+            "steps": [
+                "Chờ vài giây để lần thử hiện tại kết thúc.",
+                "Nếu không được, hãy thử lại."
+            ]
+        },
+        "TV_REFUSED": {
+            "title": "TV từ chối kết nối",
+            "cause": "Có một thiết bị phản hồi tại {{ip}}, nhưng nó không nhận cài đặt ứng dụng. Có thể Chế độ nhà phát triển đang tắt, hoặc đây là địa chỉ của thiết bị khác.",
+            "steps": [
+                "Kiểm tra đây đúng là địa chỉ TV: trên TV mở Cài đặt, Mạng, Trạng thái mạng, Cài đặt IP.",
+                "Trên TV mở Ứng dụng, nhập 12345 và bật Chế độ nhà phát triển (Developer mode). Trong Host PC IP, nhập địa chỉ của máy tính này.",
+                "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra, chờ màn hình Trang chủ rồi kết nối lại."
+            ]
+        },
+        "TV_RESET": {
+            "title": "TV đã đóng kết nối",
+            "cause": "Tìm thấy TV nhưng TV không chấp nhận máy tính này. Có thể Host PC IP trên TV không phải địa chỉ của máy tính này, hoặc TV chưa được khởi động lại hẳn sau khi đổi.",
+            "steps": [
+                "Xem IP của máy tính này ở trang kết nối. Nếu máy có nhiều bộ điều hợp mạng, hãy dùng địa chỉ của bộ đang sử dụng.",
+                "Trên TV mở Ứng dụng, nhập 12345 và ghi địa chỉ đó vào Host PC IP.",
+                "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra. Tắt rồi bật TV thật nhanh là chưa đủ.",
+                "Chờ màn hình Trang chủ, rồi kết nối lại."
+            ]
+        },
+        "TV_TIMEOUT": {
+            "title": "TV không phản hồi",
+            "cause": "Không có gì phản hồi tại {{ip}}. TV có thể đang tắt, ở mạng khác, hoặc đã đổi địa chỉ.",
+            "steps": [
+                "Bật TV và chờ màn hình Trang chủ.",
+                "Kiểm tra TV và máy tính dùng chung một mạng, không phải mạng dành cho khách.",
+                "Xem lại địa chỉ trên TV: Cài đặt, Mạng, Trạng thái mạng, Cài đặt IP.",
+                "Tắt VPN trên máy tính nếu có và kết nối lại."
+            ]
+        },
+        "TV_CONNECTION_LOST": {
+            "title": "Đã mất kết nối với TV",
+            "cause": "TV ngừng phản hồi giữa chừng. Có thể TV đã tắt hoặc mạng bị rớt.",
+            "steps": [
+                "Kiểm tra TV đang bật.",
+                "Chờ trạng thái ở trên cùng hiện Đã kết nối. Nếu không, hãy nhập địa chỉ TV và kết nối lại.",
+                "Bắt đầu cài đặt lại."
+            ]
+        },
+        "TV_NOT_CONNECTED": {
+            "title": "Hãy kết nối với TV trước",
+            "cause": "Hiện trình cài đặt chưa kết nối với TV nào, nên không có nơi để cài ứng dụng.",
+            "steps": [
+                "Quay lại trang chính và nhập địa chỉ TV.",
+                "Bấm Kết nối với TV và chờ trạng thái hiện Đã kết nối.",
+                "Bắt đầu cài đặt lại."
+            ]
+        },
+        "RECONNECT_FAILED": {
+            "title": "Không liên lạc lại được với TV",
+            "cause": "Kết nối bị rớt và mọi lần tự thử lại đều không thành công.",
+            "steps": [
+                "Kiểm tra TV đang bật và dùng chung mạng với máy tính.",
+                "Kiểm tra địa chỉ TV: nó có thể đã đổi sau khi khởi động lại.",
+                "Nhập địa chỉ và kết nối lại."
+            ]
+        },
+        "DEBUGGING_NOT_ENABLED": {
+            "title": "TV chưa sẵn sàng để tự cài ứng dụng",
+            "cause": "Để cài đặt ngay từ TV, Chế độ nhà phát triển phải bật và Host PC IP phải là 127.0.0.1.",
+            "steps": [
+                "Bấm Trang chủ, mở Ứng dụng và nhập 12345 bằng điều khiển hoặc bàn phím số trên màn hình.",
+                "Bật Chế độ nhà phát triển (Developer mode), nhập 127.0.0.1 vào Host PC IP rồi bấm OK.",
+                "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra, rồi mở lại ứng dụng này."
+            ]
+        },
+        "SERVICE_OFFLINE": {
+            "title": "Dịch vụ cài đặt không chạy",
+            "cause": "Trang này không liên lạc được với chương trình giao tiếp với TV.",
+            "steps": [
+                "Trên máy tính, kiểm tra cửa sổ TizenBrew Reimagined đang mở. Nếu bạn đã đóng, hãy khởi động lại.",
+                "Trên TV, đóng ứng dụng này rồi mở lại.",
+                "Chờ vài giây: trang sẽ tự kết nối lại."
+            ]
+        },
+        "UNKNOWN": {
+            "title": "Đã xảy ra lỗi",
+            "cause": "Trình cài đặt nhận được một lỗi mà nó không nhận ra. Phần chi tiết kỹ thuật có thông báo gốc.",
+            "steps": [
+                "Thử lại thao tác đó.",
+                "Nếu lỗi lặp lại, hãy khởi động lại TV bằng cách giữ nút Nguồn cho đến khi logo Samsung hiện ra, rồi kết nối lại.",
+                "Nếu vẫn không được, hãy sao chép chi tiết kỹ thuật và hỏi cộng đồng TizenBrew."
+            ]
+        },
+        "TV_NOT_READY": {
+            "title": "TV vẫn đang chuẩn bị",
+            "cause": "Ứng dụng này chưa biết Chế độ nhà phát triển đã được thiết lập trên TV hay chưa.",
+            "steps": [
+                "Chờ khoảng mười giây rồi thử lại.",
+                "Nếu không có gì thay đổi, hãy bấm Trang chủ, mở Ứng dụng, nhập 12345 và kiểm tra Chế độ nhà phát triển (Developer mode) đang bật, Host PC IP là 127.0.0.1.",
+                "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra, rồi mở lại ứng dụng này."
+            ]
+        },
+        "TV_VERSION_UNKNOWN": {
+            "title": "TV không cho biết phiên bản Tizen",
+            "cause": "Trình cài đặt cần biết phiên bản Tizen để xác định có phải ký {{app}} hay không. Để an toàn, nó đã dừng trước khi thay đổi gì trên TV.",
+            "steps": [
+                "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra, rồi chờ màn hình Trang chủ.",
+                "Chờ trạng thái ở trên cùng hiện Đã kết nối, hoặc kết nối lại.",
+                "Thử lại."
+            ]
+        },
+        "MARKET_UNAVAILABLE": {
+            "title": "Danh mục Marketplace không phản hồi",
+            "cause": "Trình cài đặt không tải được danh sách ứng dụng. TV không bị thay đổi gì.",
+            "steps": [
+                "Kiểm tra kết nối Internet.",
+                "Thử lại sau vài phút: trang web của danh mục có thể tạm thời không truy cập được."
+            ]
+        },
+        "MARKET_INVALID": {
+            "title": "Danh mục không qua được kiểm tra bảo mật",
+            "cause": "Danh sách ứng dụng bị hỏng, quá cũ hoặc khác bản gốc, nên không được dùng. TV không bị thay đổi gì.",
+            "steps": [
+                "Kiểm tra ngày giờ trên thiết bị này có đúng không.",
+                "Thử lại sau."
+            ]
+        },
+        "MARKET_FILE_UNKNOWN": {
+            "title": "Ứng dụng này không còn trong Marketplace",
+            "cause": "Danh mục đã thay đổi và không thể cài gói này từ đây nữa. TV không bị thay đổi gì.",
+            "steps": [
+                "Tải lại trang Marketplace và tìm lại ứng dụng.",
+                "Nếu không còn, hãy xem trang của dự án."
+            ]
+        },
+        "MARKET_HASH_MISMATCH": {
+            "title": "Tệp tải về không đúng như mong đợi",
+            "cause": "Gói không khớp với gói trong danh mục, nên việc cài đặt đã được dừng cho an toàn. TV không bị thay đổi gì.",
+            "steps": [
+                "Thử lại: có thể tệp tải về chưa đầy đủ.",
+                "Nếu vẫn xảy ra, đừng cài ứng dụng này từ nguồn khác và hãy chờ danh mục được cập nhật."
+            ]
+        }
     },
     "__contributors": [
         "AXTRplayer (Intel Core i5-8350u)"
-    ]
+    ],
+    "market": {
+        "title": "Marketplace",
+        "intro": "Khám phá ứng dụng do người khác làm và đưa lên TV của bạn.",
+        "notice": {
+            "title": "Nên biết trước khi cài đặt",
+            "community": "Các gói này do cộng đồng cung cấp, không phải chúng tôi.",
+            "risk": "Chúng tôi không chịu trách nhiệm về bất kỳ rủi ro hay sự cố nào khi sử dụng chúng.",
+            "purpose": "Trang này chỉ là cách đơn giản để cài đặt chúng bằng một cú bấm."
+        },
+        "teaser": {
+            "text": "Rất nhiều ứng dụng cộng đồng, cài đặt chỉ với một cú bấm.",
+            "textCount_one": "{{count}} ứng dụng cộng đồng, cài đặt chỉ với một cú bấm.",
+            "textCount_other": "{{count}} ứng dụng cộng đồng, cài đặt chỉ với một cú bấm.",
+            "action": "Xem ứng dụng"
+        },
+        "search": "Tìm theo tên, mô tả hoặc tác giả",
+        "searchPlaceholder": "Tìm ứng dụng",
+        "clearSearch": "Xóa tìm kiếm",
+        "sort": "Sắp xếp ứng dụng",
+        "order": {
+            "new": "Mới nhất",
+            "name": "A–Z"
+        },
+        "categories": "Lọc theo danh mục",
+        "all": "Tất cả",
+        "results": "Ứng dụng",
+        "count_one": "{{count}} ứng dụng",
+        "count_other": "{{count}} ứng dụng",
+        "found_one": "Tìm thấy {{count}} ứng dụng",
+        "found_other": "Tìm thấy {{count}} ứng dụng",
+        "more_one": "Hiện thêm {{count}}",
+        "more_other": "Hiện thêm {{count}}",
+        "shown": "Đang hiện {{shown}}/{{total}}",
+        "by": "của {{author}}",
+        "version": "Phiên bản {{version}}",
+        "minimumTizen": "Tizen {{version}} trở lên",
+        "flagsLabel": "Nên biết",
+        "flags": {
+            "root": "Quyền root",
+            "closed-source": "Mã nguồn đóng",
+            "self-updating": "Tự cập nhật",
+            "paid": "Trả phí",
+            "freemium": "Miễn phí, có tính năng trả phí"
+        },
+        "variant": "Chọn gói",
+        "yourTizen": "TV của bạn dùng Tizen {{version}}.",
+        "install": "Cài đặt",
+        "installApp": "Cài đặt {{app}}",
+        "installing": "Đang cài đặt…",
+        "details": "Xem thêm",
+        "detailsOf": "Xem thêm về {{app}}",
+        "needsTizen": "Cần Tizen {{required}} trở lên. TV của bạn dùng Tizen {{current}}.",
+        "needsSettings": "Ứng dụng này cần được thiết lập trước khi cài đặt, ví dụ nhập địa chỉ máy chủ. Trang của ứng dụng có hướng dẫn.",
+        "notInstallable": "Không thể cài ứng dụng này từ đây. Trang của ứng dụng chỉ cách lấy nó.",
+        "connectFirst": "Hãy kết nối TV trước, rồi quay lại Marketplace để cài đặt {{app}}.",
+        "openElsewhere": "Mở địa chỉ này trên điện thoại hoặc máy tính để tìm hiểu thêm về ứng dụng:",
+        "root": {
+            "title": "Ứng dụng này có toàn quyền điều khiển TV",
+            "text": "Với quyền root, {{app}} còn có thể thay đổi những phần hệ thống mà ứng dụng khác không chạm tới được. Chỉ cài nếu bạn biết nó làm gì và tin tưởng tác giả.",
+            "confirm": "Vẫn cài đặt"
+        },
+        "loading": "Đang tải danh sách ứng dụng…",
+        "updated": "Danh mục cập nhật ngày {{date}}.",
+        "stale": "Hiện chưa cập nhật được danh mục. Bạn đang xem bản từ ngày {{date}}.",
+        "refresh": "Cập nhật ngay",
+        "refreshing": "Đang cập nhật…",
+        "retry": "Thử lại",
+        "empty": {
+            "title": "Không tìm thấy ứng dụng",
+            "text": "Thử từ khác, hoặc tìm trong tất cả danh mục.",
+            "action": "Hiện tất cả ứng dụng"
+        },
+        "errors": {
+            "MARKET_UNAVAILABLE": {
+                "title": "Không tải được danh mục",
+                "text": "Kiểm tra kết nối Internet rồi thử lại. Trang web của danh mục cũng có thể đang tạm ngừng."
+            },
+            "MARKET_INVALID": {
+                "title": "Danh mục không qua được kiểm tra an toàn",
+                "text": "Tệp nhận được bị hỏng, quá cũ hoặc không phải bản gốc, nên các ứng dụng trong đó không được hiển thị. Hãy thử lại sau."
+            },
+            "SERVICE_OFFLINE": {
+                "title": "Dịch vụ cài đặt không chạy",
+                "text": "Các ứng dụng sẽ tự hiện ở đây ngay khi dịch vụ hoạt động lại."
+            }
+        },
+        "category": {
+            "media": "Máy chủ & trình phát đa phương tiện",
+            "iptv": "IPTV & truyền hình trực tiếp",
+            "streaming": "Xem trực tuyến",
+            "games": "Trò chơi & trình giả lập",
+            "casting": "Truyền màn hình & camera",
+            "home": "Màn hình chính & màn hình chờ",
+            "tools": "Công cụ & hệ thống",
+            "tizenforge": "TizenForge",
+            "other": "Khác"
+        }
+    },
+    "discovery": {
+        "pc": {
+            "title": "Chuẩn bị TV trước",
+            "text": "Mỗi lần TV chỉ nhận một máy tính. Trên TV, nhập địa chỉ này vào Host PC IP trong Chế độ nhà phát triển (Developer mode).",
+            "label": "Địa chỉ IP của máy tính này",
+            "adapter": "Bộ điều hợp mạng đang dùng: {{name}}",
+            "loading": "Đang tìm địa chỉ của máy tính này…",
+            "manual": "Không đọc được địa chỉ máy tính từ đây. Trên máy tính, mở PowerShell, chạy lệnh này và tìm dòng “IPv4 Address”.",
+            "steps": {
+                "open": "Trên TV bấm Trang chủ, mở Ứng dụng và bấm 1 2 3 4 5 trên điều khiển.",
+                "enter": "Bật Chế độ nhà phát triển và nhập địa chỉ ở trên vào Host PC IP.",
+                "restart": "Khởi động lại TV bằng cách giữ nút nguồn cho đến khi logo Samsung hiện ra."
+            }
+        },
+        "warning": {
+            "title": "Lưu ý: máy tính này có {{count}} bộ điều hợp mạng đang hoạt động",
+            "text": "Trên TV, hãy nhập {{address}}, IP của bộ điều hợp đang dùng ({{name}}). Với địa chỉ khác, TV sẽ từ chối kết nối.",
+            "others": "Đừng dùng các địa chỉ này:",
+            "virtual": "VPN hoặc ảo"
+        },
+        "tv": {
+            "title": "TV tìm thấy trên mạng",
+            "unnamed": "TV chưa đặt tên",
+            "connect": "Kết nối",
+            "connectTo": "Kết nối với {{name}}",
+            "states": {
+                "ready": "Sẵn sàng kết nối.",
+                "restart": "Đã thiết lập đúng. Giờ hãy khởi động lại TV bằng cách giữ nút nguồn.",
+                "wrong-host": "Host PC IP đang là {{host}}. Hãy nhập {{address}}, rồi khởi động lại TV.",
+                "developer-off": "Chế độ nhà phát triển đang tắt. Hãy bật lên, nhập {{address}} vào Host PC IP và khởi động lại TV.",
+                "unknown": "Đã tìm thấy nhưng TV chưa nhận kết nối. Hãy bật Chế độ nhà phát triển và khởi động lại TV.",
+                "offline": "Không phản hồi. Nếu bạn đang khởi động lại TV, hãy chờ: nó sẽ tự xuất hiện lại."
+            }
+        },
+        "search": {
+            "running": "Đang tìm TV của bạn trên {{networks}}…",
+            "notYet": "Chưa thấy TV, vẫn đang tìm trên {{networks}}. Hãy bật TV và giữ trang này mở.",
+            "updating": "Vẫn đang kiểm tra: bạn cứ từ từ thiết lập và khởi động lại TV.",
+            "stopped": "Đã dừng tìm TV.",
+            "again": "Tìm lại",
+            "noNetwork": "Máy tính này chưa kết nối mạng gia đình nên không thể tìm TV."
+        }
+    },
+    "tools": {
+        "title": "Công cụ",
+        "intro": "Chứng chỉ, TV, phiên bản và trợ giúp khi có trục trặc.",
+        "hints": {
+            "backup": "Chứng chỉ của bạn chưa được sao lưu",
+            "update": "Đã có phiên bản {{version}}"
+        }
+    },
+    "certificate": {
+        "title": "Chứng chỉ",
+        "text": "TV chỉ nhận bản cập nhật được ký bằng cùng chứng chỉ với lần cài đầu tiên. Nhờ bản sao lưu, bạn vẫn cập nhật được ứng dụng từ máy tính mới.",
+        "status": "Trên máy tính này",
+        "present": "Đã có",
+        "missing": "Chưa có",
+        "missingText": "Chứng chỉ được tạo khi bạn đăng nhập Samsung trong lần cài đầu tiên lên TV chạy Tizen 7 trở lên. TV cũ hơn không cần.",
+        "validUntil": "Có hiệu lực đến",
+        "lastBackup": "Sao lưu gần nhất",
+        "never": "Chưa bao giờ",
+        "export": "Tạo bản sao lưu",
+        "import": "Khôi phục bản sao lưu",
+        "password": "Mật khẩu",
+        "repeatPassword": "Nhập lại mật khẩu",
+        "exportDialog": {
+            "title": "Tạo bản sao lưu chứng chỉ",
+            "text": "Tệp chứa khóa riêng của bạn, nên được bảo vệ bằng mật khẩu do bạn chọn.",
+            "help": "Ít nhất 8 ký tự. Không có mật khẩu thì không mở được bản sao lưu, và không ai khôi phục lại được."
+        },
+        "importDialog": {
+            "title": "Khôi phục chứng chỉ",
+            "text": "Nhập mật khẩu bạn đã đặt cho {{file}}.",
+            "replaces": "Thao tác này thay thế chứng chỉ trên máy tính này. Một bản sao của chứng chỉ hiện tại vẫn nằm trong thư mục của nó."
+        },
+        "errors": {
+            "NO_CERTIFICATE": "Máy tính này không có chứng chỉ để sao lưu.",
+            "PASSWORD_SHORT": "Hãy dùng ít nhất 8 ký tự.",
+            "PASSWORD_DIFFERENT": "Hai mật khẩu không giống nhau.",
+            "PASSWORD_WRONG": "Sai mật khẩu, hoặc tệp bị hỏng.",
+            "FILE_INVALID": "Tệp này không phải bản sao lưu chứng chỉ. Hãy chọn tệp .tbcert bạn đã lưu.",
+            "FILE_TOO_NEW": "Bản sao lưu này được tạo bằng phiên bản mới hơn. Hãy cập nhật TizenBrew Reimagined trước.",
+            "BUSY": "Đang cài đặt. Hãy chờ xong rồi thử lại.",
+            "UNKNOWN": "Không thành công. Hãy thử lại."
+        }
+    },
+    "savedTvs": {
+        "title": "TV của bạn",
+        "text": "Mọi TV bạn kết nối đều được ghi nhớ, kể cả khi bộ định tuyến cấp cho TV địa chỉ khác.",
+        "empty": "Chưa có TV nào. TV sẽ hiện ở đây sau lần kết nối đầu tiên.",
+        "manage": "Quản lý",
+        "rename": "Đổi tên",
+        "renameTv": "Đổi tên {{name}}",
+        "forget": "Xóa khỏi danh sách",
+        "forgetTv": "Xóa {{name}} khỏi danh sách",
+        "forgetTitle": "Xóa {{name}} khỏi danh sách?",
+        "forgetText": "TV không bị thay đổi gì. TV sẽ trở lại danh sách khi bạn kết nối lần sau.",
+        "name": "Tên",
+        "nameHelp": "Ví dụ “Phòng khách”. Để trống để dùng tên của TV.",
+        "save": "Lưu"
+    },
+    "diagnostics": {
+        "title": "Chẩn đoán",
+        "text": "Nếu có gì đó không hoạt động, hãy sao chép báo cáo này và gửi cho người đang giúp bạn.",
+        "prepare": "Tạo báo cáo",
+        "again": "Tạo lại",
+        "copy": "Sao chép",
+        "check": "Tên, địa chỉ email, mật khẩu và chứng chỉ của bạn đã được loại bỏ. Tên tệp của bạn vẫn có thể xuất hiện: hãy đọc qua trước khi gửi.",
+        "unavailable": "Không tạo được báo cáo. Hãy thử lại."
+    },
+    "version": {
+        "title": "Phiên bản",
+        "text": "Phiên bản mới được đăng trên GitHub. Bạn quyết định khi nào tải về.",
+        "installed": "Phiên bản đang dùng",
+        "available": "Đã có phiên bản {{version}}.",
+        "latest": "Chưa có phiên bản nào mới hơn.",
+        "failed": "Hiện không truy cập được GitHub, nên chưa biết có phiên bản mới hơn hay không.",
+        "check": "Kiểm tra ngay",
+        "download": "Mở trang tải xuống"
+    },
+    "finalCheck": {
+        "title": "Kiểm tra cuối",
+        "close": "Đóng phần kiểm tra cuối",
+        "finished": "(đã xong)",
+        "steps": {
+            "host": "Đổi Host PC IP trên TV về lại 127.0.0.1",
+            "restart": "Khởi động lại TV bằng cách giữ nút nguồn"
+        },
+        "states": {
+            "checking": "Đang hỏi TV về các thiết lập…",
+            "host-pc": "TizenBrew chỉ khởi động khi TV chấp nhận địa chỉ của chính nó. Mở Ứng dụng, bấm 1 2 3 4 5 và đổi Host PC IP. Nếu bạn còn muốn cài ứng dụng khác từ máy tính này, hãy cài trước.",
+            "restart": "Địa chỉ đã đúng. Giờ hãy khởi động lại TV: trang này sẽ tự nhận ra.",
+            "done": "Mọi thứ đã sẵn sàng. Mở TizenBrew từ mục Ứng dụng trên TV.",
+            "developer-off": "Chế độ nhà phát triển (Developer mode) đang tắt. Hãy bật lại và đặt Host PC IP thành 127.0.0.1.",
+            "unknown": "TV này không cho biết thiết lập của nó, nên không kiểm tra được từ đây. Hãy làm theo hai bước, rồi mở TizenBrew.",
+            "offline": "TV không phản hồi. Nếu bạn đang khởi động lại TV, hãy chờ: việc kiểm tra sẽ tự tiếp tục."
+        },
+        "teaser": {
+            "title": "Đã cài đặt xong?",
+            "text": "Kiểm tra TV đã được thiết lập để khởi động TizenBrew chưa.",
+            "action": "Bắt đầu kiểm tra"
+        }
+    },
+    "queue": {
+        "title": "Hàng đợi cài đặt",
+        "progress": "{{done}}/{{total}}",
+        "add": "Xếp hàng",
+        "addApp": "Thêm {{app}} vào hàng đợi",
+        "waiting": "Đang chờ",
+        "removeApp": "Xóa {{app}} khỏi hàng đợi",
+        "retry": "Thử lại",
+        "retryApp": "Cài đặt lại {{app}}",
+        "resume": "Tiếp tục",
+        "close": "Đóng hàng đợi",
+        "states": {
+            "waiting": "Đang chờ",
+            "running": "Đang cài đặt…",
+            "done": "Đã cài đặt",
+            "failed": "Không thành công"
+        },
+        "paused": {
+            "sign-in": "Đăng nhập Samsung để tiếp tục.",
+            "connection": "TV đã bị ngắt kết nối. Hãy kết nối lại rồi tiếp tục.",
+            "network": "Không có kết nối Internet. Hãy kiểm tra rồi tiếp tục.",
+            "storage": "TV đã đầy. Hãy xóa bớt rồi tiếp tục."
+        }
+    },
+    "myApps": {
+        "title": "Ứng dụng của tôi",
+        "intro": "Các ứng dụng bạn đã thêm vào TV đang kết nối. Ứng dụng từ cửa hàng Samsung không hiển thị ở đây.",
+        "loading": "Đang hỏi TV danh sách ứng dụng…",
+        "busy": "Danh sách sẽ hiện khi tác vụ hiện tại xong.",
+        "error": "Không tải được danh sách. Hãy thử làm mới.",
+        "count_one": "{{count}} ứng dụng, không có bản cập nhật",
+        "count_other": "{{count}} ứng dụng, không có bản cập nhật",
+        "countUpdates_one": "{{count}} ứng dụng, bản cập nhật: {{updates}}",
+        "countUpdates_other": "{{count}} ứng dụng, bản cập nhật: {{updates}}",
+        "refresh": "Làm mới",
+        "updateAll": "Cập nhật tất cả ({{count}})",
+        "updateApp": "Cập nhật {{app}}",
+        "newVersion": "Phiên bản mới: {{version}}",
+        "installedOn": "cài đặt ngày {{date}}",
+        "removing": "Đang gỡ khỏi TV",
+        "removeApp": "Gỡ {{app}} khỏi TV",
+        "onlyOwn": "TV này không cung cấp danh sách ứng dụng. Bạn chỉ thấy các ứng dụng đã cài từ máy tính này.",
+        "updatesUnknown": "Một số phiên bản mới không kiểm tra được, nên có thể thiếu bản cập nhật.",
+        "connect": {
+            "title": "Hãy kết nối TV trước",
+            "text": "Danh sách được lấy trực tiếp từ TV.",
+            "action": "Kết nối TV"
+        },
+        "empty": {
+            "title": "Chưa thêm ứng dụng nào",
+            "text": "Cài một ứng dụng từ Marketplace và nó sẽ hiện ở đây."
+        },
+        "remove": {
+            "action": "Gỡ",
+            "title": "Gỡ {{app}}?",
+            "confirm": "Gỡ khỏi TV"
+        }
+    }
 }

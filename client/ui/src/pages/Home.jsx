@@ -1,21 +1,34 @@
-import { ArrowDownIcon, ArrowPathIcon } from '@heroicons/react/16/solid';
-import { useContext } from 'react';
-import { GlobalStateContext } from '../components/ClientContext.jsx';
-import Item from '../components/Item.jsx';
-import SignInQrCode from '../assets/signInQrCode.png';
-import { useTranslation } from 'react-i18next';
+import { FolderOpenIcon } from '@heroicons/react/24/outline';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import { useContext, useEffect } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
+import { useTranslation } from 'react-i18next';
+import { GlobalStateContext } from '../components/ClientContext.jsx';
+import Item, { GitHubMark } from '../components/Item.jsx';
+import MarketplaceTeaser from '../components/market/MarketplaceTeaser.jsx';
 import { Events } from '../components/WebSocketClient.js';
-import { useEffect } from 'preact/hooks';
+import { useInstaller } from '../components/useInstaller.js';
+import TBLogo from '../assets/tizenbrew.svg';
+import '../styles/dashboard.css';
 
 export default function Home() {
+    const loc = useLocation();
     // Check if Tizen API is available
     const isTizenApiAvailable = typeof tizen !== 'undefined' && tizen.application && tizen.application.getAppInfo;
+
+    useEffect(() => {
+        if (!isTizenApiAvailable) loc.route('/ui/dist/index.html/desktop', true);
+    }, []);
+
+    return isTizenApiAvailable ? <TvHome /> : null;
+}
+
+function TvHome() {
     const context = useContext(GlobalStateContext);
     const { t } = useTranslation();
     const loc = useLocation();
-
-    if (!isTizenApiAvailable) loc.route('/ui/dist/index.html/desktop');
+    const { busy, activeCard, operation, start } = useInstaller();
+    const progress = t(operation || 'dashboard.starting');
 
     // Check if TizenBrew is already installed.
     let isTizenBrewInstalled = false;
@@ -24,6 +37,7 @@ export default function Home() {
         isTizenBrewInstalled = true;
     } catch (e) { }
 
+    useEffect(() => setFocus('dash-card-tizenbrew'), []);
 
     useEffect(() => {
         if (
@@ -51,67 +65,48 @@ export default function Home() {
         }
     }, [context.state.client, context.state.client?.socket?.readyState]);
 
+    function cardState(id) {
+        return { id, disabled: busy, busy: activeCard === id, busyLabel: progress };
+    }
+
     return (
-        <div className="relative isolate lg:px-8">
-            {context.state.sharedData.qrCodeShow && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="p-8 rounded-2xl shadow-2xl max-w-full">
-                        <h3 className="text-3xl font-bold mb-4">{t('resigning.resigningRequired')}</h3>
-                        <p className="text-xl mb-4 whitespace-pre">{t('resigning.resigningRequiredDesc')}</p>
-                        <img 
-                            src={SignInQrCode} 
-                            alt="Sign In QR Code" 
-                            className="mt-2 w-80 h-80 max-w-full max-h-[60vw] object-contain mx-auto border-8 rounded-lg"
-                        />
-                        <p className="mt-4 text-lg">{t('resigning.resigningRequiredAccessInfo', { ip: webapis.network.getIp() })}</p>
-                        <p className="mt-4 text-lg">{t('resigning.resigningDeviceSameNetwork')}</p>
-                    </div>
+        <main className="dash-page is-tv">
+            <div className="dash-shell">
+                <header className="dash-heading">
+                    <h1>{t('dashboard.title')}</h1>
+                    <p className={`dash-hint ${busy ? 'is-busy' : ''}`} role="status">
+                        {busy ? t('dashboard.busyHint', { status: progress }) : t('dashboard.tvHint')}
+                    </p>
+                </header>
+                <div className="dash-grid dash-grid-tv">
+                    <Item
+                        {...cardState('tizenbrew')}
+                        tone="primary"
+                        icon={<img className="dash-brand-icon" src={TBLogo} alt="" />}
+                        title={t(isTizenBrewInstalled ? 'installer.updateTB' : 'installer.installTB')}
+                        description={t(isTizenBrewInstalled ? 'dashboard.tizenbrew.updateDescription' : 'dashboard.tizenbrew.description')}
+                        action={t(isTizenBrewInstalled ? 'dashboard.update' : 'dashboard.install')}
+                        onClick={() => start('tizenbrew', { type: Events.InstallPackage, payload: { url: 'reisxd/TizenBrew' } })}
+                    />
+                    <Item
+                        {...cardState('usb')}
+                        icon={<FolderOpenIcon />}
+                        title={t('installer.installFromUSB')}
+                        description={t('dashboard.usb.description')}
+                        action={t('dashboard.usb.action')}
+                        onClick={() => loc.route('/ui/dist/index.html/install-from-usb')}
+                    />
+                    <Item
+                        {...cardState('github')}
+                        icon={<GitHubMark />}
+                        title={t('installer.installFromGH')}
+                        description={t('dashboard.github.description')}
+                        action={t('dashboard.github.action')}
+                        onClick={() => loc.route('/ui/dist/index.html/install-from-gh')}
+                    />
                 </div>
-            )}
-            <div className="mx-auto flex flex-wrap justify-center gap-4 top-4 relative">
-                <Item onClick={() => {
-                    context.state.client.send({
-                        type: Events.InstallPackage,
-                        payload: {
-                            url: 'reisxd/TizenBrew'
-                        }
-                    })
-                }}>
-                    <h3 className='text-indigo-400 text-base/7 font-semibold'>
-                        {isTizenBrewInstalled ? (
-                            <span className='flex items-center gap-2'>
-                                <ArrowPathIcon className='h-8 w-8 text-indigo-400' />
-                                {t('installer.updateTB')}
-                            </span>
-                        ) : (
-                            <span className='flex items-center gap-2'>
-                                <ArrowDownIcon className='h-8 w-8 text-indigo-400' />
-                                {t('installer.installTB')}
-                            </span>
-                        )}
-                    </h3>
-                </Item>
-                <Item onClick={() => {
-                    loc.route('/ui/dist/index.html/install-from-usb');
-                }}>
-                    <h3 className='text-indigo-400 text-base/7 font-semibold'>
-                        <span className='flex items-center gap-2'>
-                            <ArrowDownIcon className='h-8 w-8 text-indigo-400' />
-                            {t('installer.installFromUSB')}
-                        </span>
-                    </h3>
-                </Item>
-                <Item onClick={() => {
-                    loc.route('/ui/dist/index.html/install-from-gh');
-                }}>
-                    <h3 className='text-indigo-400 text-base/7 font-semibold'>
-                        <span className='flex items-center gap-2'>
-                            <ArrowDownIcon className='h-8 w-8 text-indigo-400' />
-                            {t('installer.installFromGH')}
-                        </span>
-                    </h3>
-                </Item>
+                <MarketplaceTeaser />
             </div>
-        </div>
+        </main>
     );
 }

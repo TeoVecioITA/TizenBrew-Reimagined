@@ -22,7 +22,9 @@ const modifyGapProp = (decl) => {
     || hasGapZero(parentNodes)
     || hasFlexWrap(parentNodes)
   ) return;
-  decl.parent.after(`${decl.parent.selector} > * + * { margin-left: ${decl.value}; }`);
+  // Flex gap itself cannot be feature-tested. aspect-ratio arrived in Chrome shortly after it, so browsers with
+  // aspect-ratio already apply the gap and must not get the margin on top.
+  decl.parent.after(`@supports not (aspect-ratio: 1 / 1) { ${decl.parent.selector} > * + * { margin-left: ${decl.value}; } }`);
 };
 
 module.exports = () => {

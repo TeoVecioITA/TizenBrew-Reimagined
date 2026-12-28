@@ -1,0 +1,320 @@
+/* No flex `gap` in this file, for the same reason as in dashboard.css. Sizes are in em so the TV can enlarge the whole page. */
+
+.market-shell { max-width: 1480px; }
+.market-heading { margin-bottom: 20px; }
+.market-dot { display: inline-block; width: .6em; height: .6em; flex: 0 0 auto; border-radius: 50%; }
+
+.market-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Notice: always there, so it informs without looking like an error. */
+.market-notice {
+    border: 1px solid rgba(129, 140, 248, .45);
+    border-radius: 18px;
+    background: #18213f;
+    background: linear-gradient(120deg, rgba(49, 46, 129, .5), rgba(23, 37, 64, .92));
+    padding: 18px 22px 20px;
+}
+
+.market-notice h2 { margin: 0; color: #f1f5ff; font-size: 1.0625em; font-weight: 700; }
+.market-notice ul { display: flex; margin: 12px 0 0; padding: 0; list-style: none; }
+.market-notice li { display: flex; flex: 1 1 0%; align-items: flex-start; color: #dde5f5; font-size: .9375em; line-height: 1.5; }
+.market-notice li + li { margin-left: 28px; }
+.market-notice svg { width: 1.5em; height: 1.5em; flex: 0 0 auto; margin-right: .7em; color: #a5b4fc; }
+
+/* Buttons */
+.market-button {
+    display: flex;
+    min-height: 2.9em;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(100, 116, 139, .75);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, .45);
+    padding: .4em 1em;
+    color: #e2e8f0;
+    font-size: .9em;
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.market-button:hover { border-color: #94a3b8; background: #26344d; color: #fff; }
+.market-button:focus-visible,
+.market-credit a:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.market-button svg { width: 1.2em; height: 1.2em; flex: 0 0 auto; }
+.market-button svg:first-child { margin-right: .5em; }
+.market-button span + svg { width: 1.05em; height: 1.05em; margin-left: .45em; color: #a7b5ca; }
+.market-button-install { border-color: #3b74f0; background: #2563eb; color: #fff; }
+.market-button-install:hover { border-color: #93c5fd; background: #1d4ed8; }
+.market-button.is-disabled { border-color: #3a4a61; background: #263447; color: #a3b1c4; cursor: not-allowed; }
+.market-button.is-busy { border-color: #22d3ee; background: #164e63; color: #cffafe; cursor: progress; }
+
+/* Search, order and categories */
+.market-tools { display: flex; align-items: center; margin-top: 24px; }
+.market-search { position: relative; min-width: 0; flex: 1 1 auto; }
+.market-search .dash-input { padding: 0 3em; }
+.market-search-icon { position: absolute; top: 50%; left: 1em; width: 1.25em; height: 1.25em; margin-top: -.625em; color: #94a3b8; pointer-events: none; }
+.market-search-clear {
+    position: absolute;
+    top: 50%;
+    right: .5em;
+    display: flex;
+    width: 2.25em;
+    height: 2.25em;
+    align-items: center;
+    justify-content: center;
+    margin-top: -1.125em;
+    border-radius: 10px;
+    color: #cbd5e1;
+}
+
+.market-search-clear:hover { background: #1e293b; color: #fff; }
+.market-search-clear svg { width: 1.25em; height: 1.25em; }
+
+.market-order { display: flex; flex: 0 0 auto; margin-left: 14px; border: 1px solid #52637c; border-radius: 14px; background: #0a1322; padding: 4px; }
+.market-order-button { min-height: 2.75em; border-radius: 10px; padding: 0 1.1em; color: #cbd5e1; font-size: .9em; font-weight: 600; white-space: nowrap; }
+.market-order-button:hover { color: #fff; }
+.market-order-button.is-selected { background: #26385a; box-shadow: inset 0 0 0 1px rgba(103, 232, 249, .5); color: #fff; }
+
+.market-chips { display: flex; flex-wrap: wrap; margin: 12px -4px 0; }
+.market-chip {
+    display: flex;
+    min-height: 2.6em;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 4px;
+    border: 1px solid rgba(100, 116, 139, .6);
+    border-radius: 999px;
+    background: #1a263c;
+    padding: 0 1em;
+    color: #dbe5f3;
+    font-size: .875em;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.market-chip:hover { border-color: rgba(103, 232, 249, .6); background: #28374d; }
+.market-chip .market-dot { margin-right: .55em; }
+.market-chip-count { margin-left: .55em; color: #a7b5ca; font-size: .9em; font-variant-numeric: tabular-nums; }
+.market-chip.is-empty { opacity: .75; }
+.market-chip.is-selected { border-color: #22d3ee; background: #154057; color: #fff; opacity: 1; }
+.market-chip.is-selected .market-chip-count { color: #a5f3fc; }
+.market-count { margin: 18px 0 12px; color: #b4c2d5; font-size: .9375em; }
+
+/* Cards: flex first for old TVs without CSS grid, grid where it exists. */
+.market-grid { display: flex; flex-wrap: wrap; margin: -8px; padding: 0; list-style: none; }
+.market-card {
+    position: relative;
+    display: flex;
+    width: calc(33.33% - 16px);
+    min-width: 0;
+    flex-direction: column;
+    margin: 8px;
+    border: 1px solid rgba(100, 116, 139, .42);
+    border-radius: 18px;
+    background: #162136;
+    background: linear-gradient(155deg, rgba(26, 39, 63, .97), rgba(17, 27, 46, .97));
+    box-shadow: 0 8px 24px rgba(2, 8, 23, .22);
+    padding: 18px;
+    color: #f8fafc;
+    transition: border-color 160ms ease;
+}
+
+.market-card:hover { border-color: rgba(148, 163, 184, .7); }
+/* The list of packages has to cover the cards that follow. */
+.market-card.is-open { z-index: 5; }
+.market-card.is-installing { border-color: #22d3ee; }
+.market-card-head { display: flex; align-items: center; }
+.market-card-names { min-width: 0; flex: 1 1 auto; }
+
+.market-logo {
+    display: flex;
+    width: 3.5em;
+    height: 3.5em;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-right: 14px;
+    border-radius: 14px;
+    background: rgba(148, 163, 184, .16);
+}
+
+.market-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.market-logo-text { color: #fff; font-weight: 750; letter-spacing: .02em; text-shadow: 0 1px 2px rgba(2, 8, 23, .55); }
+
+/* The clamp adds the dots, max-height is the limit where the clamp does not work. */
+.market-card-title,
+.market-card-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; overflow-wrap: break-word; word-wrap: break-word; }
+.market-card-title { max-height: 2.6em; margin: 0; font-size: 1.0625em; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; -webkit-line-clamp: 2; }
+.market-card-author { margin: 2px 0 0; overflow: hidden; color: #a7b5ca; font-size: .84em; text-overflow: ellipsis; white-space: nowrap; }
+.market-card-category { display: flex; align-items: center; margin: 14px 0 0; color: #cbd5e1; font-size: .8125em; font-weight: 600; }
+.market-card-category .market-dot { margin-right: .55em; }
+.market-card-text { max-height: 4.65em; margin: 6px 0 0; color: #b4c2d5; font-size: .9em; line-height: 1.55; -webkit-line-clamp: 3; }
+
+.market-flags { display: flex; flex-wrap: wrap; margin: 9px -3px -3px; padding: 0; list-style: none; }
+.market-flag { margin: 3px; border: 1px solid rgba(148, 163, 184, .45); border-radius: 7px; padding: .15em .55em; color: #cbd5e1; font-size: .78em; font-weight: 600; line-height: 1.4; }
+.market-flag.is-root { border-color: rgba(251, 191, 36, .55); background: rgba(245, 158, 11, .13); color: #fcd34d; }
+
+.market-card-meta { margin: auto 0 0; padding-top: 12px; color: #a7b5ca; font-size: .8125em; font-variant-numeric: tabular-nums; }
+.market-card-meta.is-running { color: #a5f3fc; font-weight: 650; }
+.market-card-hint { margin: 8px 0 0; color: #b4c2d5; font-size: .8125em; line-height: 1.5; }
+.market-card-hint.is-blocked { color: #fcd34d; }
+.market-card-actions { display: flex; margin: 14px -4px 0; }
+.market-card-actions > * { min-width: 0; flex: 1 1 auto; margin: 0 4px; padding-right: .7em; padding-left: .7em; }
+
+/* Packages of one app. The label is never cut: it can say which parts belong together. */
+.market-picker { position: relative; margin-top: 10px; }
+.market-picker-label { margin: 0 0 5px; color: #cbd5e1; font-size: .8125em; font-weight: 600; }
+.market-picker-trigger {
+    display: flex;
+    width: 100%;
+    min-height: 2.75em;
+    align-items: center;
+    border: 1px solid #52637c;
+    border-radius: 11px;
+    background: #0a1322;
+    padding: .45em .75em;
+    color: #e2e8f0;
+    font-size: .875em;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.market-picker-trigger:hover { border-color: rgba(103, 232, 249, .6); }
+.market-picker-trigger.is-disabled { cursor: not-allowed; opacity: .6; }
+.market-picker-value { min-width: 0; flex: 1 1 auto; font-weight: 600; overflow-wrap: break-word; word-wrap: break-word; }
+.market-picker-chevron { width: 1.25em; height: 1.25em; flex: 0 0 auto; margin-left: .4em; transition: transform 160ms ease; }
+.market-picker-chevron.is-open { transform: rotate(180deg); }
+
+.market-picker-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 5;
+    max-height: 18em;
+    margin: 6px 0 0;
+    overflow-y: auto;
+    border: 1px solid rgba(100, 116, 139, .6);
+    border-radius: 14px;
+    outline: 0;
+    background: #131e33;
+    box-shadow: 0 20px 50px rgba(2, 8, 23, .7);
+    padding: 5px;
+    list-style: none;
+}
+
+.market-picker-list.is-up { top: auto; bottom: 100%; margin: 0 0 6px; }
+.market-picker-option { display: flex; align-items: center; border-radius: 10px; padding: .55em .7em; color: #dbe5f3; cursor: pointer; font-size: .9em; line-height: 1.35; }
+.market-picker-option.is-active { background: #26385a; box-shadow: inset 0 0 0 1px rgba(103, 232, 249, .55); color: #fff; }
+.market-picker-option.is-selected { color: #67e8f9; font-weight: 650; }
+.market-picker-copy { min-width: 0; flex: 1 1 auto; }
+.market-picker-copy > span { display: block; }
+.market-picker-note { margin-top: 1px; color: #a7b5ca; font-size: .88em; font-weight: 400; }
+.market-picker-check { width: 1.25em; height: 1.25em; flex: 0 0 auto; margin-left: .5em; }
+
+/* Messages */
+.market-message { margin-top: 24px; border: 1px dashed rgba(148, 163, 184, .42); border-radius: 18px; background: rgba(15, 23, 42, .6); padding: 36px 24px; text-align: center; }
+.market-message h2 { margin: 0; font-size: 1.1875em; font-weight: 700; }
+.market-message p { max-width: 56ch; margin: 8px auto 0; color: #b4c2d5; font-size: .9375em; line-height: 1.6; }
+.market-message .market-button { margin: 20px auto 0; padding: 0 1.4em; }
+.market-stale { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; border: 1px solid rgba(251, 191, 36, .35); border-radius: 14px; background: rgba(69, 48, 12, .35); padding: 10px 12px 10px 18px; }
+.market-stale p { margin: 0; color: #fde9b0; font-size: .9em; line-height: 1.5; }
+.market-stale .market-button { flex: 0 0 auto; margin-left: 16px; }
+.market-more { margin-top: 28px; text-align: center; }
+.market-more .market-button { margin: 0 auto; padding: 0 1.8em; }
+.market-more p { margin: 10px 0 0; color: #a7b5ca; font-size: .875em; }
+.market-credit { margin-top: 40px; border-top: 1px solid rgba(100, 116, 139, .35); padding-top: 18px; color: #b4c2d5; font-size: .875em; line-height: 1.6; }
+.market-credit p { margin: 0; }
+.market-credit a { border-radius: 4px; color: #a5d8ff; text-decoration: underline; }
+.market-credit a:hover { color: #fff; }
+.market-address { margin: 14px 0 0; border-radius: 12px; background: #0a1322; padding: 14px 16px; color: #a5f3fc; font-size: 1.2rem; font-weight: 650; line-height: 1.4; word-break: break-all; }
+.is-tv .market-address { font-size: 1.8rem; }
+
+/* Loading */
+.market-skeleton { min-height: 17em; animation: market-pulse 1.4s ease-in-out infinite alternate; }
+.market-skeleton:hover { border-color: rgba(100, 116, 139, .42); }
+.market-bone { display: block; height: .8em; margin-top: 14px; border-radius: 6px; background: rgba(148, 163, 184, .16); }
+.market-bone.is-title { width: 50%; height: 1.1em; margin: 0; }
+.market-bone.is-short { width: 60%; }
+.market-bone.is-button { height: 2.6em; margin-top: auto; border-radius: 12px; }
+@keyframes market-pulse { to { opacity: .55; } }
+.is-tv .market-skeleton { animation: none; }
+
+/* Card on the dashboard */
+.market-teaser {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    margin-top: 16px;
+    border: 1px solid rgba(129, 140, 248, .5);
+    border-radius: 20px;
+    background: #1b2450;
+    background: linear-gradient(110deg, rgba(49, 46, 129, .75), rgba(22, 37, 66, .97) 65%);
+    box-shadow: 0 10px 30px rgba(2, 8, 23, .25);
+    padding: 20px 22px;
+    color: #f8fafc;
+    font-size: 1em;
+    text-align: left;
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.market-teaser:hover { border-color: #a5b4fc; box-shadow: 0 16px 38px rgba(2, 8, 23, .42); transform: translateY(-2px); }
+.market-teaser .dash-card-icon { border-color: rgba(165, 180, 252, .4); background: rgba(129, 140, 248, .18); color: #c7d2fe; }
+.market-teaser-copy { min-width: 0; flex: 1 1 auto; margin-left: 18px; }
+.market-teaser-title { display: block; font-size: 1.1875em; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+.market-teaser-text { display: block; margin-top: 4px; color: #c3cee0; font-size: .9375em; line-height: 1.5; }
+.market-teaser-logos { display: flex; flex: 0 0 auto; margin-left: 20px; }
+.market-teaser-logos .market-logo { width: 2.75em; height: 2.75em; margin: 0 0 0 8px; border-radius: 12px; }
+.market-teaser-action { display: flex; flex: 0 0 auto; align-items: center; margin-left: 24px; color: #c7d2fe; font-size: .9375em; font-weight: 650; }
+.market-teaser:hover .dash-card-arrow { transform: translateX(3px); }
+
+.is-tv .market-shell { max-width: 1760px; }
+
+@supports (display: grid) {
+    .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin: 0; }
+    .is-tv .market-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .market-card { width: auto; margin: 0; }
+}
+
+@media (max-width: 900px) {
+    .market-teaser-logos { display: none; }
+    .market-notice ul { display: block; }
+    .market-notice li + li { margin: 8px 0 0; }
+}
+
+@media (max-width: 760px) {
+    .market-notice { padding: 16px 18px; }
+    .market-notice li { font-size: .9em; }
+    .market-tools { display: block; margin-top: 18px; }
+    .market-order { margin: 10px 0 0; }
+    .market-order-button { flex: 1 1 0%; }
+    /* One line that scrolls sideways and reaches the edges of the screen. */
+    .market-chips { flex-wrap: nowrap; margin: 10px -16px 0; overflow-x: auto; padding: 0 12px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .market-chips::-webkit-scrollbar { display: none; }
+    .market-card { padding: 16px; }
+    .market-stale { display: block; }
+    .market-stale .market-button { margin: 10px 0 0; }
+}
+
+@media (max-width: 520px) {
+    .market-teaser { flex-wrap: wrap; padding: 18px; }
+    .market-teaser-copy { width: calc(100% - 5em); flex: 1 1 0%; margin-left: 14px; }
+    .market-teaser-action { flex: 0 0 100%; margin: 14px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .market-skeleton { animation: none !important; }
+    .market-teaser:hover { transform: none; }
+}
