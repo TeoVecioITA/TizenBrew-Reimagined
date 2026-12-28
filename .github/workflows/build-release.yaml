@@ -1,100 +1,57 @@
-name: Build TizenBrew Installer and Release
+name: Build and release TizenBrew Reimagined
 
-
+# A tag such as v2.0.1 builds the Windows app and publishes it. The tag has to match the service's version,
+# because the app compares its own version with the latest release.
 on:
   push:
     tags:
       - 'v*.*.*'
 
+permissions:
+  contents: write
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
     steps:
-      - name: Clone repo with full history and tags
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # fetch full history for tags
-          fetch-tags: true
-      
-      - name: Fetch tags (safety)
-        run: |
-          git fetch --tags --force --prune
-      - name: Determine release tag
-        id: version
-        run: |
-          TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
-          if [ -z "$TAG" ]; then
-            echo "No tags found; deriving from config.xml or fallback"
-            if [ -f client/config.xml ]; then
-              # Extract version from config.xml's version attribute
-              CFG_VER=$(sed -n 's/.*version="\([^"]*\)".*/\1/p' client/config.xml | head -n1)
-              if [ -n "$CFG_VER" ]; then
-                TAG=v$CFG_VER
-              else
-                TAG=v0.0.0-${GITHUB_SHA:0:7}
-              fi
-            else
-              TAG=v0.0.0-${GITHUB_SHA:0:7}
-            fi
-          fi
-          echo "RELEASE_VERSION=$TAG" >> $GITHUB_ENV
-      
-      - name: Install ldid (required system tool)
-        uses: MOZGIII/install-ldid-action@v1
-        with:
-          tag: v2.1.5-procursus7
+      - uses: actions/checkout@v4
 
-      - name: Install modules, transpile service and build service
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check that the tag matches the version
+        run: |
+          $version = (Get-Content client/services/tizenbrew-installer-service/package.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "The tag is $env:GITHUB_REF_NAME, but the version is $version." }
+
+      - name: Install the service's packages
         working-directory: client/services/tizenbrew-installer-service
-        run: |
-          sudo apt update
-          sudo apt install -y expect zip coreutils
-          npm install
-          npm install -g @vercel/ncc wgt-to-usb https://github.com/reisxd/tizen.js/tarball/main @yao-pkg/pkg
-          npm run build
-          rm -rf node_modules
-          rm -rf transpiled
+        run: npm install
 
-      - name: Build UI
+      - name: Install the interface's packages
         working-directory: client/ui
-        run: |
-          npm install --force
-          npm run build
-          rm -rf node_modules
+        run: npm install --force
 
-      - name: Prepare Tizen Certificate
-        run: |
-          echo "${{ secrets.TIZEN_AUTHOR_KEY }}" | base64 -d > "${GITHUB_WORKSPACE}/tizenbrew-author.p12"
-
-      - name: Build TizenBrew
+      - name: Install the packager
         working-directory: client
-        run: |
-          mkdir release
-          tizenjs build . -t wgt -o release/TizenBrewInstaller.wgt --author "${GITHUB_WORKSPACE}/tizenbrew-author.p12" --authorPwd '${{ secrets.TIZEN_AUTHOR_KEY_PW }}' -p public --ignore node_modules,/.*\.wgt$/,/userwidget/,/release/
+        run: npm install --no-save @yao-pkg/pkg
 
-      - name: Upload TizenBrew package artifact for Old Tizen
-        uses: actions/upload-artifact@v4
-        with:
-            name: app-${{ github.sha }}-old.wgt
-            path: client/release/TizenBrewInstaller.wgt
-      
-      - name: Release TizenBrew Build Results
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: ${{ env.RELEASE_VERSION }}
-          target_commitish: ${{ github.sha }}
-          files: |
-            client/release/*
+      - name: Test the service
+        working-directory: client/services/tizenbrew-installer-service
+        run: npm test
 
-      - name: Build Installer Desktop
-        working-directory: client
+      - name: Build TizenBrew-Reimagined.exe
+        run: ./client/build-windows-app.ps1
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          pkg -C GZip . --no-bytecode --public
-        
-      - name: Release Installer Desktop
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: ${{ env.RELEASE_VERSION }}
-          target_commitish: ${{ github.sha }}
-          files: |
-            client/dist/*
+          $notes = "docs/releases/$env:GITHUB_REF_NAME.md"
+          $text = if (Test-Path $notes) { @('--notes-file', $notes) } else { @('--generate-notes') }
+          gh release create $env:GITHUB_REF_NAME client/dist/TizenBrew-Reimagined.exe --title "TizenBrew Reimagined $env:GITHUB_REF_NAME" @text
+          if ($LASTEXITCODE -ne 0) { throw 'The release could not be created.' }

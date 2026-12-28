@@ -38,7 +38,7 @@ namespace TizenBrewReimaginedLauncher
     {
         private const string InstallerUrl = "http://127.0.0.1:8091/ui/dist/index.html/desktop";
         private const string HealthUrl = "http://127.0.0.1:8091/__tizenbrew_reimagined/health";
-        private const string HealthMarker = "tizenbrew-reimagined-service-v1";
+        private const string HealthMarker = "tizenbrew-reimagined-service-v5";
         private readonly Label status;
         private readonly Label detail;
         private readonly Button openButton;
