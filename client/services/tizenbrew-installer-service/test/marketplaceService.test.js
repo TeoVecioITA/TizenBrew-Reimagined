@@ -66,6 +66,20 @@ test('installs a marketplace app by its file name', async t => {
     assert.strictEqual(installs(tv).length, 1);
 });
 
+test('an update goes over the installed app and never uninstalls it', async t => {
+    const { client, tv } = await setUpMarket(t, {}, [{ file: 'App.wgt', name: 'My App' }, { file: 'Brew.wgt', name: 'Brew', packageId: PACKAGE_ID }]);
+    await client.connect();
+    for (let count = 1; count <= 2; count++) {
+        client.send(Events.InstallPackage, { marketFile: 'App.wgt' });
+        assert.strictEqual((await client.result()).payload.response, 0);
+        assert.strictEqual(installs(tv).length, count);
+    }
+    // Also not when the TV refuses the certificate: the user has to ask for it.
+    client.send(Events.InstallPackage, { marketFile: 'Brew.wgt' });
+    assert.strictEqual((await client.result()).payload.code, 'AUTHOR_CERT_MISMATCH');
+    assert.ok(!tv.commands.some(command => command.includes('vd_appuninstall')));
+});
+
 test('a mismatch can be solved by reinstalling the marketplace app', async t => {
     const { client } = await setUpMarket(t, {}, [{ file: 'Brew.wgt', name: 'Brew', packageId: PACKAGE_ID }]);
     await client.connect();
