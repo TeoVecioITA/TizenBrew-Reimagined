@@ -42,6 +42,14 @@ const flags = {
     )
 };
 
+// A new language shows its code until its flag is drawn above.
+const letters = code => (
+    <>
+        <rect width="60" height="40" fill="#334155" />
+        <text x="30" y="28" fill="#fff" fontSize="23" fontWeight="700" textAnchor="middle">{code.split('-')[0].toUpperCase()}</text>
+    </>
+);
+
 export default function Flag({ code }) {
-    return <svg className="dash-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">{flags[code]}</svg>;
+    return <svg className="dash-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">{flags[code] || letters(code)}</svg>;
 }

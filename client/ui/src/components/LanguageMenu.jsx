@@ -2,18 +2,11 @@ import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import Flag from './Flag.jsx';
+import resources from './i18nResources.js';
 import { FocusButton } from './Item.jsx';
 import { isTv } from './useInstaller.js';
 
-const languages = [
-    { code: 'en', name: 'English' },
-    { code: 'fr', name: 'Français' },
-    { code: 'it', name: 'Italiano' },
-    { code: 'nl', name: 'Nederlands' },
-    { code: 'sr', name: 'Srpski' },
-    { code: 'tr', name: 'Türkçe' },
-    { code: 'vi', name: 'Tiếng Việt' },
-];
+const languages = Object.keys(resources).map(code => ({ code, name: (resources[code].translation.language || {}).name || code }));
 
 const keys = { enter: 13, escape: 27, space: 32, end: 35, home: 36, up: 38, down: 40, tab: 9, tvBack: 10009 };
 
@@ -28,7 +21,7 @@ export default function LanguageMenu() {
     const root = useRef(null);
     const list = useRef(null);
     const search = useRef({ text: '', time: 0 });
-    const current = (i18n.resolvedLanguage || 'en').split('-')[0];
+    const current = i18n.resolvedLanguage || 'en';
     const selected = Math.max(0, languages.findIndex(language => language.code === current));
 
     useEffect(() => {
@@ -127,7 +120,7 @@ export default function LanguageMenu() {
             >
                 <Flag code={languages[selected].code} />
                 <span className="dash-language-name">{languages[selected].name}</span>
-                <span className="dash-language-code">{current.toUpperCase()}</span>
+                <span className="dash-language-code">{current.split('-')[0].toUpperCase()}</span>
                 <ChevronDownIcon className={`dash-language-chevron ${open ? 'is-open' : ''}`} />
             </FocusButton>
             {open && (

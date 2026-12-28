@@ -1,0 +1,34 @@
+name: Check translations
+
+# Compares the languages with en.json. The result is on the page of the run and next to the changed lines.
+on:
+  pull_request:
+    paths:
+      - 'client/ui/src/lang/**'
+      - 'client/ui/scripts/check-translations.js'
+      - '.github/workflows/translations.yaml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'client/ui/src/lang/**'
+      - 'client/ui/scripts/check-translations.js'
+      - '.github/workflows/translations.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compare every language with English
+        run: node client/ui/scripts/check-translations.js

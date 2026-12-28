@@ -1,0 +1,38 @@
+name: 🌍 Send a translation
+description: Add a language or correct one, without a pull request.
+title: "[Translation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Read [how to translate](https://github.com/TeoVecioITA/TizenBrew-Reimagined/blob/main/docs/TRANSLATING.md) first: it has the English file to download and the few rules to follow.
+
+        If you can, propose the file yourself as that page explains: it is checked automatically, and GitHub lists you as a contributor.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Deutsch (de)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you sending?
+      options:
+        - A new language
+        - Corrections to a language that is already there
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Translation
+      description: Drag the translated file here. If GitHub refuses it, put it in a .zip first. For a small correction, write the wrong text and the right one.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name for the credits
+      description: Optional. It is added to the file of your language, which is public.

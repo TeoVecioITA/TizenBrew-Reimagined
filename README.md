@@ -10,7 +10,7 @@
   <br /><br />
   <strong>Put TizenBrew and community apps on your Samsung TV, with a guide made for people who have never done it before.</strong>
   <br /><br />
-  <a href="#-download">Download</a> · <a href="#-a-look-inside">A look inside</a> · <a href="#-the-guide">The guide</a> · <a href="#-something-not-working">Help</a> · <a href="https://discord.gg/m2P7v8Y2qR">Discord</a>
+  <a href="#-download">Download</a> · <a href="#-a-look-inside">A look inside</a> · <a href="#-the-guide">The guide</a> · <a href="#-something-not-working">Help</a> · <a href="#-translate-it">Translate</a> · <a href="https://discord.gg/m2P7v8Y2qR">Discord</a>
 </div>
 
 ## 🚀 Download
@@ -49,7 +49,7 @@ On Android? [Run it from source](#-run-it-from-source).
 | 📱 **My apps** | See, update and remove the apps you added to the TV. |
 | 💬 **Clear errors** | Says what happened and what to do, instead of `install failed[118, -11]`. |
 | 🔑 **Certificate backup** | Keep updating your apps when you change computers. |
-| 🌍 **Seven languages** | English, Français, Italiano, Nederlands, Српски, Türkçe, Tiếng Việt. |
+| 🌍 **Seven languages** | English, Français, Italiano, Nederlands, Српски, Türkçe, Tiếng Việt. [Add yours](#-translate-it). |
 
 ## 👀 A look inside
 
@@ -211,6 +211,12 @@ That is normal: the page is working. Leave it open until it says it has finished
 </details>
 
 Still stuck? [Open an issue](https://github.com/TeoVecioITA/TizenBrew-Reimagined/issues/new), or ask on the [TizenBrew Discord](https://discord.gg/m2P7v8Y2qR). The **diagnostics** report in **Tools** helps to find the cause: read it before you share it.
+
+## 🌍 Translate it
+
+Is your language missing, or is a text wrong? Every language is one file: download the English one, translate it and propose it here on GitHub. You do it in the browser, without installing anything.
+
+**[How to translate](docs/TRANSLATING.md)** · [English file](client/ui/src/lang/en.json) · [Send a file without a pull request](https://github.com/TeoVecioITA/TizenBrew-Reimagined/issues/new?template=translation.yml)
 
 ## 💻 Run it from source
 

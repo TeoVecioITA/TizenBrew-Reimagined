@@ -6,6 +6,7 @@
         "offline": "Service not running"
     },
     "language": {
+        "name": "English",
         "label": "Language"
     },
     "about": {

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check-translations": "node scripts/check-translations.js"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
