@@ -199,7 +199,7 @@ That is normal: the page is working. Leave it open until it says it has finished
 
 Still stuck? Open **Tools**, prepare the **diagnostics** report and ask on the [TizenBrew Discord](https://discord.gg/m2P7v8Y2qR).
 
-## 🧑‍💻 Run it from source
+## 💻 Run it from source
 
 On macOS, Linux, or Android with Termux, install Node.js and Git first (on Termux: `pkg install nodejs git`).
 
