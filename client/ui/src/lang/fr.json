@@ -213,7 +213,7 @@
         "actions": {
           "tvIp": {
             "title": "Sur la TV, ouvrez les paramètres réseau et notez son adresse IP.",
-            "text": "En général Paramètres → Réseau ou Wi-Fi, puis les paramètres avancés ou les paramètres IP."
+            "text": "Ouvrez Paramètres, la roue dentée en bas à gauche de l'écran d'accueil, puis Connections → Network → Network Status → IP Settings. Sur d'autres TV, cherchez Réseau ou Wi-Fi dans les paramètres."
           },
           "holdPower": {
             "title": "Maintenez le bouton Marche/Arrêt de la télécommande jusqu'à l'apparition du logo Samsung.",

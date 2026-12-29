@@ -145,12 +145,14 @@ There are **two addresses**, and swapping them is the most common mistake:
 
 ### 3. Note the TV's IP, then restart it
 
-1. In the TV's network settings, write down its **IP address**.
+1. Open the TV's settings, the gear at the bottom left of the Home screen, then **Connections → Network → Network Status → IP Settings**. Write down the **IP address**. On other TVs look for Network or Wi-Fi in the settings.
+
+   <img src="client/ui/src/assets/guide/menu-settings.webp" alt="Connections in the settings of the TV" width="32%" /> <img src="client/ui/src/assets/guide/menu-connections.webp" alt="Network in Connections" width="32%" /> <img src="client/ui/src/assets/guide/menu-network.webp" alt="Network Status in Network" width="32%" /> <img src="client/ui/src/assets/guide/menu-network-status.webp" alt="IP Settings in Network Status" width="32%" /> <img src="client/ui/src/assets/guide/menu-ip-settings.webp" alt="The IP address of the TV in IP Settings" width="32%" />
+
 2. **Hold Power** on the remote until the Samsung logo appears, or QLED on some TVs. Keep holding when the screen goes dark: a quick press only puts the TV on standby, and that is not enough.
 
 <p align="center">
-  <img src="docs/assets/guide/tv-network.webp" alt="The TV's address in its network settings" width="49%" />
-  <img src="client/ui/src/assets/guide/power.webp" alt="The Power button on the remote" width="42%" />
+  <img src="client/ui/src/assets/guide/power.webp" alt="The Power button on the remote" width="60%" />
   <img src="client/ui/src/assets/guide/logo.webp" alt="The QLED logo, then the Home icon, while the TV restarts" width="92%" />
 </p>
 

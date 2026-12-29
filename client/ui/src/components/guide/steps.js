@@ -33,7 +33,7 @@ export const STEPS = [
     {
         key: 'restart',
         actions: [
-            { id: 'tvIp', pictures: ['network', 'tv-ip'], visual: 'tvNetwork' },
+            { id: 'tvIp', pictures: ['menu-settings', 'menu-connections', 'menu-network', 'menu-network-status', 'menu-ip-settings'], visual: 'tvNetwork' },
             { id: 'holdPower', pictures: ['power', 'logo'], visual: 'power' },
             { id: 'wait' },
         ],

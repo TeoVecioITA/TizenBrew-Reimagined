@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "Trên TV, mở phần cài đặt mạng và ghi lại địa chỉ IP của TV.",
-                        "text": "Thường là Cài đặt → Mạng hoặc Wi-Fi, rồi đến phần cài đặt nâng cao hoặc cài đặt IP."
+                        "text": "Mở Cài đặt, biểu tượng bánh răng ở góc dưới bên trái màn hình chính, rồi chọn Connections → Network → Network Status → IP Settings. Trên TV khác, hãy tìm Mạng hoặc Wi-Fi trong phần cài đặt."
                     },
                     "holdPower": {
                         "title": "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra.",

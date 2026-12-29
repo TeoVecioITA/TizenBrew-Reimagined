@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "Open op de tv de netwerkinstellingen en schrijf het IP-adres op.",
-                        "text": "Meestal via Instellingen → Netwerk of Wifi, en dan de geavanceerde of IP-instellingen."
+                        "text": "Open Instellingen, het tandwiel linksonder op het startscherm, en daarna Connections → Network → Network Status → IP Settings. Zoek op andere tv's in de instellingen naar Netwerk of Wifi."
                     },
                     "holdPower": {
                         "title": "Houd de aan/uit-knop van de afstandsbediening ingedrukt tot het Samsung-logo verschijnt.",

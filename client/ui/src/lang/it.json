@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "Sulla TV apri le impostazioni di rete e annota il suo indirizzo IP.",
-                        "text": "Di solito è in Impostazioni → Rete o Wi-Fi, poi nelle impostazioni avanzate o IP."
+                        "text": "Apri Impostazioni, l'ingranaggio in basso a sinistra nella schermata Home, poi Connections → Network → Network Status → IP Settings. Su altre TV cerca Rete o Wi-Fi nelle impostazioni."
                     },
                     "holdPower": {
                         "title": "Tieni premuto il tasto di accensione finché compare il logo Samsung.",

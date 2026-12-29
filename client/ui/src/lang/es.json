@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "En la tele, abre los ajustes de red y apunta su dirección IP.",
-                        "text": "Normalmente en Configuración → Red o Wi-Fi, y luego en los ajustes avanzados o de IP."
+                        "text": "Abre Configuración, el engranaje de abajo a la izquierda en la pantalla de inicio, y luego Connections → Network → Network Status → IP Settings. En otras teles busca Red o Wi-Fi en los ajustes."
                     },
                     "holdPower": {
                         "title": "Mantén pulsado el botón de encendido del mando hasta que salga el logo de Samsung.",

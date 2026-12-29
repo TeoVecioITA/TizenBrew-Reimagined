@@ -70,4 +70,4 @@ On Windows the downloaded file replaces the old one and starts it again. On macO
 
 The steps are in `client/ui/src/components/guide/steps.js`. Each one names its pictures, which are `client/ui/src/assets/guide/<name>.webp`. A step without one shows a simple drawing instead.
 
-The pictures are drawn by code in `client/ui/scripts/guide-drawings`: `screens.js` holds the screens of the TV and the remote, `apps.js` the icons and `kit.js` the shapes. After a change run `npm run draw-guide` in `client/ui`, on Windows because of the font. Don't add photos: they can show private details of a home.
+The pictures are drawn by code in `client/ui/scripts/guide-drawings`: `screens.js` holds the screens of the TV and the remote, `menus.js` its settings menus, `apps.js` the icons and `kit.js` the shapes. After a change run `npm run draw-guide` in `client/ui`, on Windows because of the font. Don't add photos: they can show private details of a home.

@@ -215,7 +215,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "Na telewizorze otwórz ustawienia sieci i zapisz jego adres IP.",
-                        "text": "Zwykle Ustawienia → Sieć lub Wi-Fi, potem ustawienia zaawansowane albo Ustawienia IP."
+                        "text": "Otwórz Ustawienia, czyli koło zębate w lewym dolnym rogu ekranu głównego, a potem Connections → Network → Network Status → IP Settings. W innych telewizorach szukaj w ustawieniach pozycji Sieć lub Wi-Fi."
                     },
                     "holdPower": {
                         "title": "Przytrzymaj przycisk zasilania na pilocie, aż pojawi się logo Samsung.",

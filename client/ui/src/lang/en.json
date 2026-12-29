@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "On the TV, open the network settings and write down its IP address.",
-                        "text": "Usually Settings → Network or Wi-Fi, then the advanced or IP settings."
+                        "text": "Open Settings, the gear at the bottom left of the Home screen, then Connections → Network → Network Status → IP Settings. On other TVs look for Network or Wi-Fi in the settings."
                     },
                     "holdPower": {
                         "title": "Hold the remote's Power button until the Samsung logo appears.",

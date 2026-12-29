@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "Na TV, abra as configurações de rede e anote o endereço IP.",
-                        "text": "Normalmente em Configurações (Definições) → Rede ou Wi-Fi, depois nas opções avançadas ou de IP."
+                        "text": "Abra Configurações (Definições), a engrenagem no canto inferior esquerdo da tela inicial, e depois Connections → Network → Network Status → IP Settings. Noutras TVs, procure Rede ou Wi-Fi nas configurações."
                     },
                     "holdPower": {
                         "title": "Mantenha o botão Power do controlo remoto pressionado até aparecer o logotipo da Samsung.",

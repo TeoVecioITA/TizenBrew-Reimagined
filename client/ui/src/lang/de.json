@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "Öffne am Fernseher die Netzwerkeinstellungen und schreib dir seine IP-Adresse auf.",
-                        "text": "Meist unter Einstellungen → Netzwerk oder WLAN, dann bei den erweiterten Einstellungen oder IP-Einstellungen."
+                        "text": "Öffne die Einstellungen, das Zahnrad unten links auf dem Startbildschirm, dann Connections → Network → Network Status → IP Settings. Bei anderen Fernsehern such in den Einstellungen nach Netzwerk oder WLAN."
                     },
                     "holdPower": {
                         "title": "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint.",

@@ -213,7 +213,7 @@
                 "actions": {
                     "tvIp": {
                         "title": "TV'de ağ ayarlarını açın ve IP adresini yazın.",
-                        "text": "Genellikle Ayarlar → Ağ veya Wi-Fi, ardından gelişmiş ayarlar ya da IP ayarları."
+                        "text": "Ana ekranın sol altındaki dişli simgesiyle Ayarlar'ı, ardından Connections → Network → Network Status → IP Settings yolunu açın. Diğer TV'lerde ayarlarda Ağ veya Wi-Fi seçeneğini arayın."
                     },
                     "holdPower": {
                         "title": "Samsung logosu görünene kadar kumandanın güç düğmesini basılı tutun.",
