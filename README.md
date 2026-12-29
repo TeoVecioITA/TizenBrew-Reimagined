@@ -46,8 +46,8 @@ On Android? [Run it from source](#-run-it-from-source).
 | 📡 **Finds your TV** | Shows the address to enter on the TV, then looks for the TV by itself. |
 | 🧭 **Guides you** | Seven small steps with drawings, also for people who have never opened Developer Mode. |
 | 🛍️ **Marketplace** | Community apps with their logos, installed with one click or one after another in a queue. |
-| 🎁 **Teoz's bundle** | [Vibelight](https://github.com/OpenstreamCo/Vibelight-for-Tizen) for PC games and [Stremio Origin](https://github.com/stremio-origin/tizen) for films and series: the apps I use on my own TV, together or one at a time. From version 2.2.0. |
-| 📦 **Your own bundles** | Put your apps in a file for yourself or a friend, or save the apps of your TV and install them again after a reset. From version 2.2.0. |
+| 🎁 **Teoz's bundle** | [Vibelight](https://github.com/OpenstreamCo/Vibelight-for-Tizen) for PC games and [Stremio Origin](https://github.com/stremio-origin/tizen) for films and series: the apps I use on my own TV, together or one at a time. |
+| 📦 **Your own bundles** | Put your apps in a file for yourself or a friend, or save the apps of your TV and install them again after a reset. |
 | 📱 **My apps** | See, update and remove the apps you added to the TV. |
 | 💬 **Clear errors** | Says what happened and what to do, instead of `install failed[118, -11]`. |
 | 🔑 **Certificate backup** | Keep updating your apps when you change computers. |
@@ -55,7 +55,7 @@ On Android? [Run it from source](#-run-it-from-source).
 
 ## 👀 A look inside
 
-<sub>These are screenshots of version 2.1.0, connected to a simulated TV.</sub>
+<sub>These are screenshots of version 2.2.0, connected to a simulated TV.</sub>
 
 ### Connect
 
@@ -82,11 +82,11 @@ The program checks the signature of the catalog and the SHA-256 of every package
 
 ### Share your apps, or keep them for later
 
-From version 2.2.0. **Create a bundle** puts apps from your favorites, your TV or GitHub in a small `.tbapps` file, and **Open a file** installs the ones you choose. In **My apps** you can save the list of the TV the same way, for after a reset or for a new TV. The file holds names and addresses, not the apps, so keep the `.wgt` or `.tpk` files that you installed by hand.
+**Create a bundle** puts apps from your favorites, your TV or GitHub in a small `.tbapps` file, and **Open a file** installs the ones you choose. In **My apps** you can save the list of the TV the same way, for after a reset or for a new TV. The file holds names and addresses, not the apps, so keep the `.wgt` or `.tpk` files that you installed by hand.
 
 ### Play your PC games
 
-From version 2.2.0. **Connect the PC**, next to Vibelight, checks whether Sunshine, Apollo or Vibepollo is running on this computer and leads you to the PIN that connects it with the TV.
+**Connect the PC**, next to Vibelight, checks whether Sunshine, Apollo or Vibepollo is running on this computer and leads you to the PIN that connects it with the TV.
 
 ### Keep your apps up to date
 
@@ -107,7 +107,7 @@ Every known problem has its own explanation, with the steps to solve it and, whe
 - **Certificate:** a TV refuses updates signed with a different certificate than the first install. Save yours in a password-protected file before you change computers. Nobody can recover that password.
 - **Your TVs:** give each one a name and connect with one click.
 - **Diagnostics:** a report to copy when you ask for help. Your name, email address, passwords and certificates are left out; read it before you send it.
-- **Version:** tells you when a new release is out. From version 2.2.0 on, one click downloads it, checks it and restarts the program. Before that, download the new file from this page.
+- **Version:** tells you when a new release is out. One click downloads it, checks it and restarts the program. With version 2.1.0 or older, download the new file from this page once.
 
 ## 🧭 The guide
 
