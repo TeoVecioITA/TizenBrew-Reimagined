@@ -134,7 +134,7 @@
         "copyValue": "Copia {{value}}",
         "copied": "Copiato",
         "copyFallback": "Copia non riuscita. Seleziona il testo e copialo a mano.",
-        "visualNote": "Le immagini sono disegni semplificati. Nomi e posizione dei menu cambiano in base al modello di TV e alla versione del software.",
+        "visualNote": "I disegni riproducono una TV Samsung del 2023 con Tizen 9. Nomi e posizione dei menu cambiano in base al modello di TV e alla versione del software.",
         "ipMap": {
             "title": "Due indirizzi, da non scambiare",
             "goesTo": "va inserito",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "Sulla TV premi Home, apri Apps e poi le impostazioni delle app.",
-                        "text": "Cerca un ingranaggio, “Impostazioni” o la voce che mostra tutte le app installate."
+                        "text": "Cerca “App Settings” (impostazioni delle app). Sulle TV nuove è in fondo alla pagina Apps. Sulle altre cerca un ingranaggio, “Impostazioni” o la voce che mostra tutte le app installate."
                     },
                     "enterCode": {
                         "title": "Premi 1 2 3 4 5 sul telecomando.",
-                        "text": "Non aprire la ricerca, premi solo i numeri. Se il telecomando non ha i tasti numerici, usa il tastierino sullo schermo. Compare il pannello Modalità sviluppatore."
+                        "text": "Non aprire la ricerca. Se il telecomando non ha i tasti numerici, premi 123, scegli 1 2 3 4 5 sullo schermo e poi Done (Fatto). Compare il pannello Modalità sviluppatore."
                     },
                     "turnOn": {
                         "title": "Attiva la Modalità sviluppatore.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Tieni premuto il tasto di accensione finché compare il logo Samsung.",
-                        "text": "Non rilasciarlo quando lo schermo diventa nero. Un tocco veloce mette la TV solo in standby, e non basta."
+                        "text": "Non rilasciarlo quando lo schermo diventa nero. Su alcune TV il logo è la scritta QLED. Un tocco veloce mette la TV solo in standby, e non basta."
                     },
                     "wait": {
                         "title": "Attendi la schermata Home della TV.",

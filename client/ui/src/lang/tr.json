@@ -134,7 +134,7 @@
         "copyValue": "Kopyala: {{value}}",
         "copied": "Kopyalandı",
         "copyFallback": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
-        "visualNote": "Görseller basitleştirilmiş çizimlerdir. Menü adları ve yerleri TV modeline ve yazılım sürümüne göre değişir.",
+        "visualNote": "Çizimlerde Tizen 9 yüklü, 2023 model bir Samsung TV görülüyor. Menü adları ve yerleri TV modeline ve yazılım sürümüne göre değişir.",
         "ipMap": {
             "title": "İki adres var, karıştırmayın",
             "goesTo": "şuraya yazılır:",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "TV'de Ana Sayfa düğmesine basın, Uygulamalar'ı, ardından uygulama ayarlarını açın.",
-                        "text": "Dişli simgesini, “Ayarlar” veya “Kurulu tüm uygulamaları görüntüle” seçeneğini arayın."
+                        "text": "“App Settings” (uygulama ayarları) seçeneğini arayın. Yeni TV'lerde Uygulamalar sayfasının en altındadır. Diğerlerinde dişli simgesini, “Ayarlar” veya “Kurulu tüm uygulamaları görüntüle” seçeneğini arayın."
                     },
                     "enterCode": {
                         "title": "Kumandada 1 2 3 4 5 tuşlarına basın.",
-                        "text": "Aramayı açmayın, yalnızca rakamlara basın. Kumandanızda rakam tuşu yoksa ekran tuş takımını kullanın. Geliştirici modu (Developer mode) penceresi açılır."
+                        "text": "Aramayı açmayın. Kumandanızda rakam tuşu yoksa 123 tuşuna basın, ekranda 1 2 3 4 5 rakamlarını ve ardından Done (Bitti) düğmesini seçin. Geliştirici modu (Developer mode) penceresi açılır."
                     },
                     "turnOn": {
                         "title": "Geliştirici modunu Açık konuma getirin.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Samsung logosu görünene kadar kumandanın güç düğmesini basılı tutun.",
-                        "text": "Ekran karardığında da basmaya devam edin. Kısa bir basış TV'yi yalnızca bekleme moduna alır, bu yeterli değildir."
+                        "text": "Ekran karardığında da basmaya devam edin. Bazı TV'lerde logo yerine QLED yazar. Kısa bir basış TV'yi yalnızca bekleme moduna alır, bu yeterli değildir."
                     },
                     "wait": {
                         "title": "TV'nin Ana Ekranının gelmesini bekleyin.",

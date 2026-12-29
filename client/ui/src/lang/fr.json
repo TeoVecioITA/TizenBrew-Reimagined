@@ -134,7 +134,7 @@
     "copyValue": "Copier {{value}}",
     "copied": "Copié",
     "copyFallback": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
-    "visualNote": "Les images sont des dessins simplifiés. Le nom et la place des menus varient selon le modèle de TV et la version du logiciel.",
+    "visualNote": "Les dessins reproduisent une TV Samsung de 2023 avec Tizen 9. Le nom et la place des menus varient selon le modèle de TV et la version du logiciel.",
     "ipMap": {
       "title": "Deux adresses, à ne pas inverser",
       "goesTo": "va sur",
@@ -190,11 +190,11 @@
         "actions": {
           "openApps": {
             "title": "Sur la TV, appuyez sur Accueil, ouvrez Apps, puis les paramètres des applications.",
-            "text": "Cherchez une roue dentée, « Paramètres » ou « Voir toutes les applications installées »."
+            "text": "Cherchez « App Settings » (paramètres des applications). Sur les TV récentes, c'est tout en bas de la page Apps. Sur les autres, cherchez une roue dentée, « Paramètres » ou « Voir toutes les applications installées »."
           },
           "enterCode": {
             "title": "Appuyez sur 1 2 3 4 5 sur la télécommande.",
-            "text": "N'ouvrez pas la recherche, appuyez simplement sur les chiffres. Si votre télécommande n'a pas de touches numériques, utilisez son clavier à l'écran. La fenêtre du Mode développeur (Developer Mode) apparaît."
+            "text": "N'ouvrez pas la recherche. Si votre télécommande n'a pas de touches numériques, appuyez sur 123, choisissez 1 2 3 4 5 à l'écran, puis Done (Terminé). La fenêtre du Mode développeur (Developer Mode) apparaît."
           },
           "turnOn": {
             "title": "Réglez le Mode développeur sur Activé (On).",
@@ -217,7 +217,7 @@
           },
           "holdPower": {
             "title": "Maintenez le bouton Marche/Arrêt de la télécommande jusqu'à l'apparition du logo Samsung.",
-            "text": "Continuez d'appuyer quand l'écran devient noir. Une pression brève met seulement la TV en veille, ce qui ne suffit pas."
+            "text": "Continuez d'appuyer quand l'écran devient noir. Sur certaines TV, le logo indique QLED. Une pression brève met seulement la TV en veille, ce qui ne suffit pas."
           },
           "wait": {
             "title": "Attendez l'écran d'accueil de la TV.",

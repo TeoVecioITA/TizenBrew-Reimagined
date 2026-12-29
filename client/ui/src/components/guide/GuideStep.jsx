@@ -22,7 +22,7 @@ export default function GuideStep({ number, step, isDone, onToggle, onHelp, onOp
             <p className="guide-description">{t(`${text}.description`)}</p>
 
             <ul className="guide-actions">
-                {actions.map(({ id, photos, visual, copy, pcAddress, tvFinder, finalCheck, openInstaller }) => (
+                {actions.map(({ id, pictures, visual, copy, pcAddress, tvFinder, finalCheck, openInstaller }) => (
                     <li key={id}>
                         <ReadingStop>
                             <strong>{t(`${text}.actions.${id}.title`)}</strong>
@@ -37,7 +37,7 @@ export default function GuideStep({ number, step, isDone, onToggle, onHelp, onOp
                                 {t('setupGuide.openInstaller')} <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                             </GuideButton>
                         )}
-                        <GuidePictures photos={photos} visual={visual} />
+                        <GuidePictures pictures={pictures} visual={visual} />
                     </li>
                 ))}
             </ul>

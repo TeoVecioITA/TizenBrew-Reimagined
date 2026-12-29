@@ -9,7 +9,7 @@ export const EXAMPLE_IP = { pc: '192.168.1.20', tv: '192.168.1.25', local: '127.
 export const MOONLIGHT_REPO = 'OneLiberty/moonlight-chrome-tizen';
 export const TIZENTUBE_MODULE = '@foxreis/tizentube';
 
-// Texts live in setupGuide.steps.<key>.actions.<id>. `photos` are the names of the pictures in src/assets/guide,
+// Texts live in setupGuide.steps.<key>.actions.<id>. `pictures` are the names of the pictures in src/assets/guide,
 // and `visual` is the drawing that takes their place until they exist.
 export const STEPS = [
     {
@@ -23,18 +23,18 @@ export const STEPS = [
     {
         key: 'developerMode',
         actions: [
-            { id: 'openApps', photos: ['home', 'app-settings'], visual: 'apps' },
-            { id: 'enterCode', photos: ['remote', 'keypad'], visual: 'code' },
+            { id: 'openApps', pictures: ['home', 'app-settings', 'settings-page'], visual: 'apps' },
+            { id: 'enterCode', pictures: ['remote', 'keypad'], visual: 'code' },
             { id: 'turnOn' },
-            { id: 'hostIp', photos: ['host-pc'], visual: 'hostPc', pcAddress: true },
+            { id: 'hostIp', pictures: ['host-pc'], visual: 'hostPc', pcAddress: true },
         ],
         help: [],
     },
     {
         key: 'restart',
         actions: [
-            { id: 'tvIp', photos: ['network', 'tv-ip'], visual: 'tvNetwork' },
-            { id: 'holdPower', photos: ['power', 'logo'], visual: 'power' },
+            { id: 'tvIp', pictures: ['network', 'tv-ip'], visual: 'tvNetwork' },
+            { id: 'holdPower', pictures: ['power', 'logo'], visual: 'power' },
             { id: 'wait' },
         ],
         help: [],
@@ -54,7 +54,7 @@ export const STEPS = [
             { id: 'installer', openInstaller: true },
             { id: 'signIn', visual: 'signIn' },
             { id: 'again', visual: 'order' },
-            { id: 'tizenbrew', photos: ['tizenbrew'] },
+            { id: 'tizenbrew', pictures: ['tizenbrew'] },
         ],
         tips: [{ id: 'sameComputer', warn: true }],
         help: ['blackPage', 'certificate', 'disconnected'],
@@ -74,9 +74,9 @@ export const STEPS = [
         optional: true,
         actions: [
             { id: 'reopen' },
-            { id: 'localIp', photos: ['host-local'], visual: 'hostLocal', copy: EXAMPLE_IP.local },
+            { id: 'localIp', pictures: ['host-local'], visual: 'hostLocal', copy: EXAMPLE_IP.local },
             { id: 'restart', finalCheck: true },
-            { id: 'open', photos: ['tizentube'] },
+            { id: 'open', pictures: ['tizentube'] },
         ],
         tips: [{ id: 'rtl' }, { id: 'later', warn: true }],
         help: ['shortcut'],
@@ -88,7 +88,7 @@ export const TROUBLES = [
     { id: 'disconnected' },
     { id: 'systemUpdate' },
     { id: 'blackPage' },
-    { id: 'shortcut', photos: ['modules'], visual: 'modules', copy: TIZENTUBE_MODULE },
+    { id: 'shortcut', pictures: ['modules'], visual: 'modules', copy: TIZENTUBE_MODULE },
     { id: 'certificate', raw: 'install failed[118, -11], reason: Author certificate not match' },
 ];
 

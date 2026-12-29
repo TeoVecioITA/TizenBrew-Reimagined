@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "test": "node --test test/*.test.js",
     "test:page": "node --test test/page/page.js",
+    "draw-guide": "node scripts/guide-drawings/draw.js",
     "check-translations": "node scripts/check-translations.js"
   },
   "dependencies": {

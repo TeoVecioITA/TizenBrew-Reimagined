@@ -134,7 +134,7 @@
         "copyValue": "{{value}} kopiëren",
         "copied": "Gekopieerd",
         "copyFallback": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
-        "visualNote": "De plaatjes zijn vereenvoudigde tekeningen. De namen en plek van menu's verschillen per tv-model en softwareversie.",
+        "visualNote": "De tekeningen tonen een Samsung-tv uit 2023 met Tizen 9. De namen en plek van menu's verschillen per tv-model en softwareversie.",
         "ipMap": {
             "title": "Twee adressen, niet verwisselen",
             "goesTo": "gaat naar",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "Druk op de tv op Home, open Apps en daarna de app-instellingen.",
-                        "text": "Zoek een tandwiel, “Instellingen” of “Alle geïnstalleerde apps weergeven”."
+                        "text": "Zoek “App Settings” (app-instellingen). Op nieuwere tv's staat dat onderaan de pagina Apps. Zoek op andere tv's een tandwiel, “Instellingen” of “Alle geïnstalleerde apps weergeven”."
                     },
                     "enterCode": {
                         "title": "Druk op 1 2 3 4 5 op de afstandsbediening.",
-                        "text": "Open niet de zoekfunctie, druk alleen op de cijfers. Heeft je afstandsbediening geen cijfertoetsen? Gebruik dan het toetsenbord op het scherm. Het venster van de ontwikkelaarsmodus verschijnt."
+                        "text": "Open niet de zoekfunctie. Heeft je afstandsbediening geen cijfertoetsen? Druk dan op 123, kies 1 2 3 4 5 op het scherm en daarna Done (Klaar). Het venster van de ontwikkelaarsmodus verschijnt."
                     },
                     "turnOn": {
                         "title": "Zet de ontwikkelaarsmodus op Aan.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Houd de aan/uit-knop van de afstandsbediening ingedrukt tot het Samsung-logo verschijnt.",
-                        "text": "Blijf drukken als het scherm zwart wordt. Kort drukken zet de tv alleen op stand-by, en dat is niet genoeg."
+                        "text": "Blijf drukken als het scherm zwart wordt. Op sommige tv's staat er QLED. Kort drukken zet de tv alleen op stand-by, en dat is niet genoeg."
                     },
                     "wait": {
                         "title": "Wacht op het Home-scherm van de tv.",

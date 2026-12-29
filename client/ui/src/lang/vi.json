@@ -134,7 +134,7 @@
         "copyValue": "Sao chép {{value}}",
         "copied": "Đã sao chép",
         "copyFallback": "Không sao chép được. Hãy bôi đen đoạn chữ và tự sao chép.",
-        "visualNote": "Hình chỉ là bản vẽ đơn giản hóa. Tên và vị trí các mục có thể khác nhau tùy kiểu TV và phiên bản phần mềm.",
+        "visualNote": "Hình vẽ theo TV Samsung đời 2023 chạy Tizen 9. Tên và vị trí các mục có thể khác nhau tùy kiểu TV và phiên bản phần mềm.",
         "ipMap": {
             "title": "Hai địa chỉ, đừng nhầm lẫn",
             "goesTo": "nhập vào",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "Trên TV, bấm Trang chủ, mở Ứng dụng, rồi mở phần cài đặt ứng dụng.",
-                        "text": "Tìm biểu tượng bánh răng, “Cài đặt” hoặc “Xem tất cả ứng dụng đã cài đặt”."
+                        "text": "Tìm “App Settings” (cài đặt ứng dụng). Trên TV mới, mục này nằm ở cuối trang Ứng dụng. Trên TV khác, tìm biểu tượng bánh răng, “Cài đặt” hoặc “Xem tất cả ứng dụng đã cài đặt”."
                     },
                     "enterCode": {
                         "title": "Bấm 1 2 3 4 5 trên điều khiển từ xa.",
-                        "text": "Đừng mở ô tìm kiếm, chỉ cần bấm các số. Nếu điều khiển không có nút số, hãy dùng bàn phím số trên màn hình. Bảng Chế độ nhà phát triển sẽ hiện ra."
+                        "text": "Đừng mở ô tìm kiếm. Nếu điều khiển không có nút số, hãy bấm 123, chọn 1 2 3 4 5 trên màn hình rồi chọn Done (Xong). Bảng Chế độ nhà phát triển sẽ hiện ra."
                     },
                     "turnOn": {
                         "title": "Chuyển Chế độ nhà phát triển sang Bật.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra.",
-                        "text": "Vẫn giữ khi màn hình tối đi. Bấm nhanh chỉ đưa TV vào chế độ chờ, như vậy chưa đủ."
+                        "text": "Vẫn giữ khi màn hình tối đi. Trên một số TV, logo là chữ QLED. Bấm nhanh chỉ đưa TV vào chế độ chờ, như vậy chưa đủ."
                     },
                     "wait": {
                         "title": "Chờ màn hình Trang chủ của TV.",

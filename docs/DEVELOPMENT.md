@@ -66,6 +66,8 @@ Programs that are already installed notice the new release by themselves, and fr
 
 On Windows the downloaded file replaces the old one and starts it again. On macOS and Linux the running program replaces its own file, and `packaging/test-self-update.js` tries that in every build.
 
-## Photos in the guide
+## Pictures of the guide
 
-The steps are in `client/ui/src/components/guide/steps.js`. Each one names its photos, which are `client/ui/src/assets/guide/<name>.webp`. Until a photo is there, the guide shows a drawing. Remove the location and other details of the camera from a photo first, and cover names of networks and accounts.
+The steps are in `client/ui/src/components/guide/steps.js`. Each one names its pictures, which are `client/ui/src/assets/guide/<name>.webp`. A step without one shows a simple drawing instead.
+
+The pictures are drawn by code in `client/ui/scripts/guide-drawings`: `screens.js` holds the screens of the TV and the remote, `apps.js` the icons and `kit.js` the shapes. After a change run `npm run draw-guide` in `client/ui`, on Windows because of the font. Don't add photos: they can show private details of a home.

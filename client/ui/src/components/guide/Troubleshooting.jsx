@@ -10,7 +10,7 @@ export default function Troubleshooting({ open, onToggle }) {
     return (
         <section className="guide-help" aria-labelledby="guide-help-title">
             <ReadingStop as="h2" id="guide-help-title" focusKey="guide-help" domFocus={true}>{t('setupGuide.troubleshooting.title')}</ReadingStop>
-            {TROUBLES.map(({ id, raw, copy, photos, visual }) => {
+            {TROUBLES.map(({ id, raw, copy, pictures, visual }) => {
                 const isOpen = open === id;
                 const base = `setupGuide.troubleshooting.${id}`;
                 return (
@@ -34,7 +34,7 @@ export default function Troubleshooting({ open, onToggle }) {
                                         {raw && <code className="guide-raw">{raw}</code>}
                                         <p>{t(`${base}.cause`)}</p>
                                         <ol>{[].concat(t(`${base}.fixes`, { returnObjects: true })).map((fix, index) => <li key={index}>{fix}</li>)}</ol>
-                                        <GuidePictures photos={photos} visual={visual} />
+                                        <GuidePictures pictures={pictures} visual={visual} />
                                     </ReadingStop>
                                     {copy && <CopyValue value={copy} />}
                                 </>

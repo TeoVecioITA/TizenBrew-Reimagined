@@ -130,25 +130,28 @@ There are **two addresses**, and swapping them is the most common mistake:
 
 ### 2. Turn on Developer Mode on the TV
 
-1. On the TV press **Home**, open **Apps**, then the app settings. Look for a gear, "Settings" or "View all apps installed".
-2. Press **1 2 3 4 5** on the remote. If it has no number buttons, use its on-screen keypad.
+1. On the TV press **Home**, open **Apps**, then **App Settings**. On newer TVs it is at the bottom of the Apps page. On others look for a gear, "Settings" or "View all apps installed".
+
+   <img src="client/ui/src/assets/guide/home.webp" alt="The Home screen of the TV with Apps selected" width="49%" /> <img src="client/ui/src/assets/guide/app-settings.webp" alt="App Settings at the bottom of the Apps page" width="49%" />
+
+2. Press **1 2 3 4 5** on the remote. If it has no number buttons, press **123**, choose the numbers on the screen, then **Done**.
+
+   <img src="client/ui/src/assets/guide/remote.webp" alt="The 123 button on the remote" width="42%" /> <img src="client/ui/src/assets/guide/keypad.webp" alt="1 2 3 4 5 and Done on the screen of the TV" width="56%" />
+
 3. Switch **Developer Mode** to **On**.
 4. Enter your **computer's IP** in **Host PC IP**, then choose **OK**.
 
-<p align="center">
-  <img src="docs/assets/guide/apps.webp" alt="Apps, then Settings" width="32%" />
-  <img src="docs/assets/guide/code.webp" alt="1 2 3 4 5 on the remote opens Developer Mode" width="32%" />
-  <img src="docs/assets/guide/host-pc.webp" alt="Developer Mode on, with the computer's address in Host PC IP" width="32%" />
-</p>
+   <img src="client/ui/src/assets/guide/host-pc.webp" alt="Developer Mode on, with the computer's address in Host PC IP" width="90%" />
 
 ### 3. Note the TV's IP, then restart it
 
 1. In the TV's network settings, write down its **IP address**.
-2. **Hold Power** on the remote until the Samsung logo appears. Keep holding when the screen goes dark: a quick press only puts the TV on standby, and that is not enough.
+2. **Hold Power** on the remote until the Samsung logo appears, or QLED on some TVs. Keep holding when the screen goes dark: a quick press only puts the TV on standby, and that is not enough.
 
 <p align="center">
-  <img src="docs/assets/guide/tv-network.webp" alt="The TV's address in its network settings" width="40%" />
-  <img src="docs/assets/guide/power.webp" alt="Hold Power until the Samsung logo appears" width="40%" />
+  <img src="docs/assets/guide/tv-network.webp" alt="The TV's address in its network settings" width="49%" />
+  <img src="client/ui/src/assets/guide/power.webp" alt="The Power button on the remote" width="42%" />
+  <img src="client/ui/src/assets/guide/logo.webp" alt="The QLED logo, then the Home icon, while the TV restarts" width="92%" />
 </p>
 
 ### 4. Connect
@@ -174,14 +177,14 @@ Do it now, while the TV is connected: from the **Marketplace**, from GitHub, or 
 TizenTube only works with this setting. Open the Developer Mode panel again as in step 2, change **Host PC IP** to `127.0.0.1`, and restart the TV by holding Power. The program's **final check** follows these last steps with you.
 
 <p align="center">
-  <img src="docs/assets/guide/host-local.webp" alt="Host PC IP set to 127.0.0.1" width="36%" />
+  <img src="client/ui/src/assets/guide/host-local.webp" alt="Host PC IP set to 127.0.0.1" width="36%" />
   <img src="docs/assets/screenshot-final-check.webp" alt="The final check on the home page of the program" width="54%" />
 </p>
 
 - Is your TV set to a right-to-left language? Enter `1.0.0.127` instead.
 - To install apps later, put your computer's IP back in Host PC IP and restart the TV. When you have finished, go back to `127.0.0.1` and restart again.
 
-<sub>The drawings are simplified. Menu names and positions vary by TV model and software version.</sub>
+<sub>The drawings follow a 2023 Samsung TV with Tizen 9. Menu names and positions vary by TV model and software version.</sub>
 
 ## 🛟 Something not working?
 

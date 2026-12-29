@@ -134,7 +134,7 @@
         "copyValue": "Copy {{value}}",
         "copied": "Copied",
         "copyFallback": "Couldn't copy. Select the text and copy it yourself.",
-        "visualNote": "The pictures are simplified drawings. Menu names and positions vary by TV model and software version.",
+        "visualNote": "The drawings follow a 2023 Samsung TV with Tizen 9. Menu names and positions vary by TV model and software version.",
         "ipMap": {
             "title": "Two addresses, don't swap them",
             "goesTo": "goes to",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "On the TV, press Home, open Apps, then the app settings.",
-                        "text": "Look for a gear, “Settings” or “View all apps installed”."
+                        "text": "Look for “App Settings”. On newer TVs it is at the bottom of the Apps page. On others look for a gear, “Settings” or “View all apps installed”."
                     },
                     "enterCode": {
                         "title": "Press 1 2 3 4 5 on the remote.",
-                        "text": "Don't open the search, just press the numbers. If your remote has no number buttons, use its on-screen keypad. The Developer Mode panel appears."
+                        "text": "Don't open the search. If your remote has no number buttons, press 123, choose 1 2 3 4 5 on the screen, then Done. The Developer Mode panel appears."
                     },
                     "turnOn": {
                         "title": "Switch Developer Mode to On.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Hold the remote's Power button until the Samsung logo appears.",
-                        "text": "Keep holding when the screen goes dark. A quick press only puts the TV on standby, which isn't enough."
+                        "text": "Keep holding when the screen goes dark. On some TVs the logo says QLED. A quick press only puts the TV on standby, which isn't enough."
                     },
                     "wait": {
                         "title": "Wait for the TV's Home screen.",

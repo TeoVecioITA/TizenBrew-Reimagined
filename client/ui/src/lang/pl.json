@@ -136,7 +136,7 @@
         "copyValue": "Kopiuj {{value}}",
         "copied": "Skopiowano",
         "copyFallback": "Nie udało się skopiować. Zaznacz tekst i skopiuj go ręcznie.",
-        "visualNote": "Obrazki to uproszczone rysunki. Nazwy i miejsca w menu zależą od modelu i wersji oprogramowania telewizora.",
+        "visualNote": "Rysunki pokazują telewizor Samsung z 2023 roku z systemem Tizen 9. Nazwy i miejsca w menu zależą od modelu i wersji oprogramowania telewizora.",
         "ipMap": {
             "title": "Dwa adresy, nie pomyl ich",
             "goesTo": "trafia do",
@@ -192,11 +192,11 @@
                 "actions": {
                     "openApps": {
                         "title": "Na telewizorze naciśnij Home, otwórz Aplikacje, a potem ustawienia aplikacji.",
-                        "text": "Szukaj koła zębatego, „Ustawienia” lub „Zobacz wszystkie zainstalowane aplikacje”."
+                        "text": "Szukaj „App Settings” (ustawienia aplikacji). W nowszych telewizorach jest na samym dole strony Aplikacje. W innych szukaj koła zębatego, „Ustawienia” lub „Zobacz wszystkie zainstalowane aplikacje”."
                     },
                     "enterCode": {
                         "title": "Naciśnij na pilocie 1 2 3 4 5.",
-                        "text": "Nie otwieraj wyszukiwania, po prostu naciskaj cyfry. Jeśli pilot nie ma cyfr, użyj klawiatury numerycznej na ekranie. Pojawi się okno Developer Mode."
+                        "text": "Nie otwieraj wyszukiwania. Jeśli pilot nie ma cyfr, naciśnij 123, wybierz na ekranie 1 2 3 4 5, a potem Done (Gotowe). Pojawi się okno Developer Mode."
                     },
                     "turnOn": {
                         "title": "Przełącz Developer Mode na Wł.",
@@ -219,7 +219,7 @@
                     },
                     "holdPower": {
                         "title": "Przytrzymaj przycisk zasilania na pilocie, aż pojawi się logo Samsung.",
-                        "text": "Trzymaj dalej, gdy ekran zgaśnie. Krótkie naciśnięcie tylko usypia telewizor, a to za mało."
+                        "text": "Trzymaj dalej, gdy ekran zgaśnie. Na niektórych telewizorach zamiast logo jest napis QLED. Krótkie naciśnięcie tylko usypia telewizor, a to za mało."
                     },
                     "wait": {
                         "title": "Poczekaj na ekran główny telewizora.",

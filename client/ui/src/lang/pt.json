@@ -134,7 +134,7 @@
         "copyValue": "Copiar {{value}}",
         "copied": "Copiado",
         "copyFallback": "Não foi possível copiar. Selecione o texto e copie-o.",
-        "visualNote": "As imagens são desenhos simplificados. Os nomes e a posição dos menus mudam conforme o modelo e a versão da TV.",
+        "visualNote": "Os desenhos mostram uma TV Samsung de 2023 com Tizen 9. Os nomes e a posição dos menus mudam conforme o modelo e a versão da TV.",
         "ipMap": {
             "title": "Dois endereços, não os troque",
             "goesTo": "vai para",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "Na TV, pressione Home (Início), abra Apps e depois as configurações das aplicações.",
-                        "text": "Procure uma engrenagem, “Configurações” (“Definições”) ou “Ver todas as apps instaladas”."
+                        "text": "Procure “App Settings” (configurações das aplicações). Nas TVs mais novas fica no fim da página Apps. Nas outras, procure uma engrenagem, “Configurações” (“Definições”) ou “Ver todas as apps instaladas”."
                     },
                     "enterCode": {
                         "title": "Pressione 1 2 3 4 5 no controlo remoto.",
-                        "text": "Não abra a busca, pressione só os números. Se o controlo remoto não tem números, use o teclado que aparece na tela. Vai aparecer o painel do Developer Mode."
+                        "text": "Não abra a busca. Se o controlo remoto não tem números, pressione 123, escolha 1 2 3 4 5 na tela e depois Done (Concluído). Vai aparecer o painel do Developer Mode."
                     },
                     "turnOn": {
                         "title": "Mude o Developer Mode para On.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Mantenha o botão Power do controlo remoto pressionado até aparecer o logotipo da Samsung.",
-                        "text": "Continue a pressionar quando a tela apagar. Um toque rápido só deixa a TV em standby, e isso não chega."
+                        "text": "Continue a pressionar quando a tela apagar. Em algumas TVs aparece QLED em vez do logotipo. Um toque rápido só deixa a TV em standby, e isso não chega."
                     },
                     "wait": {
                         "title": "Espere pela tela inicial da TV.",

@@ -134,7 +134,7 @@
         "copyValue": "{{value}} kopieren",
         "copied": "Kopiert",
         "copyFallback": "Kopieren ging nicht. Markiere den Text und kopiere ihn selbst.",
-        "visualNote": "Die Bilder sind vereinfachte Zeichnungen. Namen und Positionen der Menüs sind je nach Modell und Softwareversion anders.",
+        "visualNote": "Die Zeichnungen zeigen einen Samsung-Fernseher von 2023 mit Tizen 9. Namen und Positionen der Menüs sind je nach Modell und Softwareversion anders.",
         "ipMap": {
             "title": "Zwei Adressen, nicht vertauschen",
             "goesTo": "gehört zu",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "Drücke am Fernseher Home, öffne Apps und dann die App-Einstellungen.",
-                        "text": "Such nach einem Zahnrad, „Einstellungen“ oder „Alle installierten Apps anzeigen“."
+                        "text": "Such nach „App Settings“ (App-Einstellungen). Bei neueren Fernsehern steht es ganz unten auf der Seite Apps. Bei anderen such nach einem Zahnrad, „Einstellungen“ oder „Alle installierten Apps anzeigen“."
                     },
                     "enterCode": {
                         "title": "Drücke 1 2 3 4 5 auf der Fernbedienung.",
-                        "text": "Öffne nicht die Suche, drücke einfach die Zahlen. Hat deine Fernbedienung keine Zahlentasten, nimm die Tastatur auf dem Bildschirm. Dann erscheint das Fenster für den Entwicklermodus (Developer Mode)."
+                        "text": "Öffne nicht die Suche. Hat deine Fernbedienung keine Zahlentasten, drücke 123, wähle auf dem Bildschirm 1 2 3 4 5 und dann Done (Fertig). Dann erscheint das Fenster für den Entwicklermodus (Developer Mode)."
                     },
                     "turnOn": {
                         "title": "Stell den Entwicklermodus auf „Ein“.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint.",
-                        "text": "Halte weiter, auch wenn der Bildschirm dunkel wird. Kurzes Drücken schickt den Fernseher nur in den Standby, das reicht nicht."
+                        "text": "Halte weiter, auch wenn der Bildschirm dunkel wird. Bei manchen Fernsehern steht dort QLED. Kurzes Drücken schickt den Fernseher nur in den Standby, das reicht nicht."
                     },
                     "wait": {
                         "title": "Warte auf den Startbildschirm des Fernsehers.",

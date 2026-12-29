@@ -134,7 +134,7 @@
         "copyValue": "Copiar {{value}}",
         "copied": "Copiado",
         "copyFallback": "No se pudo copiar. Selecciona el texto y cópialo tú.",
-        "visualNote": "Las imágenes son dibujos simplificados. Los nombres y la posición de los menús cambian según el modelo de tele y la versión del software.",
+        "visualNote": "Los dibujos reproducen una tele Samsung de 2023 con Tizen 9. Los nombres y la posición de los menús cambian según el modelo de tele y la versión del software.",
         "ipMap": {
             "title": "Son dos direcciones, no las confundas",
             "goesTo": "va en",
@@ -190,11 +190,11 @@
                 "actions": {
                     "openApps": {
                         "title": "En la tele, pulsa Inicio, abre Apps y luego los ajustes de las apps.",
-                        "text": "Busca un engranaje, «Configuración» o «Ver todas las apps instaladas»."
+                        "text": "Busca «App Settings» (ajustes de las apps). En las teles nuevas está al final de la página Apps. En las demás, busca un engranaje, «Configuración» o «Ver todas las apps instaladas»."
                     },
                     "enterCode": {
                         "title": "Pulsa 1 2 3 4 5 en el mando.",
-                        "text": "No abras el buscador, solo pulsa los números. Si tu mando no tiene números, usa el teclado que sale en pantalla. Aparecerá el panel del Modo de desarrollador."
+                        "text": "No abras el buscador. Si tu mando no tiene números, pulsa 123, elige 1 2 3 4 5 en la pantalla y luego Done (Listo). Aparecerá el panel del Modo de desarrollador."
                     },
                     "turnOn": {
                         "title": "Pon el Modo de desarrollador en On.",
@@ -217,7 +217,7 @@
                     },
                     "holdPower": {
                         "title": "Mantén pulsado el botón de encendido del mando hasta que salga el logo de Samsung.",
-                        "text": "Sigue pulsando cuando se apague la pantalla. Una pulsación corta solo deja la tele en reposo, y eso no basta."
+                        "text": "Sigue pulsando cuando se apague la pantalla. En algunas teles el logo dice QLED. Una pulsación corta solo deja la tele en reposo, y eso no basta."
                     },
                     "wait": {
                         "title": "Espera a ver la pantalla de inicio de la tele.",
