@@ -1,3 +1,4 @@
+import bundle from '../../../../services/tizenbrew-installer-service/utils/bundle.json';
 export const isTV = typeof tizen !== 'undefined';
 
 const PACKAGE_NAMES = {
@@ -9,6 +10,7 @@ const REPO_NAMES = {
     'reisxd/tizenbrew': 'TizenBrew',
     'reisxd/tizenbrewinstaller': 'TizenBrew Installer'
 };
+bundle.apps.forEach(app => { REPO_NAMES[app.repo.toLowerCase()] = app.name; });
 
 // icon: picked in AlertIcon.jsx. actions: button order in ProblemDialog, the first one is the main one.
 // tvText: other wording for the installer that runs on the TV, where there is no computer to connect from.

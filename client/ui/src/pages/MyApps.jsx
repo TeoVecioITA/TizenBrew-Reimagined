@@ -9,14 +9,17 @@ import AppLogo from '../components/market/AppLogo.jsx';
 import { formatDate, safeUrl } from '../components/market/catalog.js';
 import { marketPath } from '../components/market/useMarket.js';
 import ToolDialog, { DialogButton } from '../components/tools/ToolDialog.jsx';
-import { homePath, keepNativeKeys, marketCard, removeCard, useInstaller } from '../components/useInstaller.js';
+import { bundleCard, homePath, keepNativeKeys, marketCard, removeCard, useInstaller } from '../components/useInstaller.js';
+import bundle from '../../../services/tizenbrew-installer-service/utils/bundle.json';
 import '../styles/dashboard.css';
 import '../styles/market.css';
 import '../styles/tools.css';
 
 const TIZENBREW_ID = 'xvvl3S1bvH';
 const repoCards = { 'reisxd/tizenbrew': 'tizenbrew', 'reisxd/tizenbrewinstaller': 'installer' };
-const cardOf = update => update.marketFile ? marketCard(update.marketFile) : repoCards[update.repo.toLowerCase()] || 'github';
+const cardOf = update => update.marketFile ? marketCard(update.marketFile)
+    : repoCards[update.repo.toLowerCase()] || (bundle.apps.some(app => app.repo.toLowerCase() === update.repo.toLowerCase()) ? bundleCard(update.repo) : 'github');
+const fileOf = update => update.marketFile || update.repo;
 
 export default function MyApps() {
     const { state } = useContext(GlobalStateContext);
@@ -59,12 +62,12 @@ export default function MyApps() {
 
     const queued = state.sharedData.queue.items.filter(item => item.state === 'waiting').map(item => item.file);
     const updates = list ? list.apps.filter(app => app.update) : [];
-    const marketUpdates = updates.filter(app => app.update.marketFile && queued.indexOf(app.update.marketFile) === -1);
-    const toFile = app => ({ file: app.update.marketFile, label: app.name });
+    const openUpdates = updates.filter(app => queued.indexOf(fileOf(app.update)) === -1);
+    const toFile = app => ({ file: fileOf(app.update), label: app.name });
 
     function update(app) {
         const { marketFile, repo } = app.update;
-        if (marketFile && busy) client.queueInstall([toFile(app)]);
+        if (busy) client.queueInstall([toFile(app)]);
         else start(cardOf(app.update), { type: Events.InstallPackage, payload: marketFile ? { marketFile } : { url: repo } });
     }
 
@@ -96,9 +99,9 @@ export default function MyApps() {
                                 : t(status === 'error' ? 'myApps.error' : busy ? 'myApps.busy' : 'myApps.loading')}
                         </p>
                         <div className="tool-actions">
-                            {marketUpdates.length > 1 && (
-                                <FocusButton className="market-button market-button-install" focusKey="my-apps-update-all" onClick={() => client.queueInstall(marketUpdates.map(toFile))}>
-                                    <ArrowDownTrayIcon /><span>{t('myApps.updateAll', { count: marketUpdates.length })}</span>
+                            {openUpdates.length > 1 && (
+                                <FocusButton className="market-button market-button-install" focusKey="my-apps-update-all" onClick={() => client.queueInstall(openUpdates.map(toFile))}>
+                                    <ArrowDownTrayIcon /><span>{t('myApps.updateAll', { count: openUpdates.length })}</span>
                                 </FocusButton>
                             )}
                             <FocusButton className="market-button" focusKey="my-apps-refresh" disabled={busy || status === 'loading'} onClick={load}>
@@ -127,7 +130,7 @@ export default function MyApps() {
                                 busy={busy}
                                 isUpdating={!!app.update && activeCard === cardOf(app.update)}
                                 isRemoving={activeCard === removeCard(app.packageId)}
-                                isQueued={!!app.update && queued.indexOf(app.update.marketFile) !== -1}
+                                isQueued={!!app.update && queued.indexOf(fileOf(app.update)) !== -1}
                                 operation={operation}
                                 onUpdate={() => update(app)}
                                 onRemove={() => setChosen(app)}
@@ -163,7 +166,6 @@ export default function MyApps() {
 function AppRow({ app, busy, isUpdating, isRemoving, isQueued, operation, onUpdate, onRemove }) {
     const { t, i18n } = useTranslation();
     const { update } = app;
-    const canQueue = !!update && !!update.marketFile;
     const facts = [
         app.version && t('market.version', { version: app.version }),
         app.installedAt && t('myApps.installedOn', { date: formatDate(app.installedAt, i18n.language) })
@@ -182,7 +184,7 @@ function AppRow({ app, busy, isUpdating, isRemoving, isQueued, operation, onUpda
                     <FocusButton
                         className={`market-button market-button-install ${isUpdating ? 'is-busy' : ''}`}
                         focusKey={`update-${app.packageId}`}
-                        disabled={isUpdating || isQueued || (busy && !canQueue)}
+                        disabled={isUpdating || isQueued}
                         aria-label={t('myApps.updateApp', { app: app.name })}
                         onClick={onUpdate}
                     >

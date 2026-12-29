@@ -64,3 +64,25 @@ test('starting the app twice shows the page of the first one again', async t => 
     assert.strictEqual(await third.ended, 1);
     assert.ok(third.output.includes('Another program is using port 18193'), third.output);
 });
+
+test('another version that is still running is not shown instead of this one', async t => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), 'tbi-old-'));
+    t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5 }));
+    // Up to version 2.1.0 there is no page with the version.
+    let info = null;
+    const old = http.createServer((request, response) => {
+        if (request.url.endsWith('/health')) return response.end('tizenbrew-reimagined-service-v5');
+        response.statusCode = info ? 200 : 404;
+        response.end(info || 'Cannot GET');
+    });
+    await new Promise(resolve => old.listen(18195, '127.0.0.1', resolve));
+    t.after(() => old.close());
+    const env = { HOME: home, USERPROFILE: home, TBI_PORT: '18195', TBI_AUTH_PORT: '18196' };
+    for (const text of ['An older version of TizenBrew Reimagined is still running', 'Version 1.2.3 of TizenBrew Reimagined is still running']) {
+        const app = startPackaged(t, env);
+        assert.strictEqual(await app.ended, 1, app.output);
+        assert.ok(app.output.includes(text), app.output);
+        assert.ok(!app.output.includes('OPENED'), app.output);
+        info = '1.2.3\n\nidle';
+    }
+});

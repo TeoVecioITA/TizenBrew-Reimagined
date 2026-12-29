@@ -12,6 +12,7 @@ import TvFinder from '../components/discovery/TvFinder.jsx';
 import { readLastIp, useDiscovery } from '../components/discovery/useDiscovery.js';
 import { LINKS } from '../components/guide/steps.js';
 import FinalCheck from '../components/tools/FinalCheck.jsx';
+import BundleCard from '../components/market/BundleCard.jsx';
 import MarketplaceTeaser from '../components/market/MarketplaceTeaser.jsx';
 import { Events } from '../components/WebSocketClient.js';
 import { keepNativeKeys, useInstaller } from '../components/useInstaller.js';
@@ -173,6 +174,7 @@ function Dashboard() {
                 <p className="dash-tip"><LightBulbIcon aria-hidden="true" /><span>{t('dashboard.githubTip')}</span></p>
             </div>
             <MarketplaceTeaser />
+            <BundleCard />
             <input
                 ref={fileInput}
                 type="file"

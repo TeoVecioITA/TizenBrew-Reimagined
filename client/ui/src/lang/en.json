@@ -1094,6 +1094,15 @@
             "action": "Start the check"
         }
     },
+    "bundle": {
+        "title": "Teoz's bundle",
+        "text": "The apps I use on my own TV. Install them together or one at a time.",
+        "installAll": "Install all",
+        "apps": {
+            "vibelight": "Plays the games of your PC on the TV. The PC needs Sunshine, Apollo or Vibepollo.",
+            "stremioOrigin": "Plays films and series with your own Stremio account and addons. It is an unofficial app."
+        }
+    },
     "queue": {
         "title": "Install queue",
         "progress": "{{done}} of {{total}}",

@@ -46,6 +46,7 @@ On Android? [Run it from source](#-run-it-from-source).
 | 📡 **Finds your TV** | Shows the address to enter on the TV, then looks for the TV by itself. |
 | 🧭 **Guides you** | Seven small steps with drawings, also for people who have never opened Developer Mode. |
 | 🛍️ **Marketplace** | Community apps with their logos, installed with one click or one after another in a queue. |
+| 🎁 **Teoz's bundle** | [Vibelight](https://github.com/OpenstreamCo/Vibelight-for-Tizen) for PC games and [Stremio Origin](https://github.com/stremio-origin/tizen) for films and series: the apps I use on my own TV, together or one at a time. From version 2.2.0. |
 | 📱 **My apps** | See, update and remove the apps you added to the TV. |
 | 💬 **Clear errors** | Says what happened and what to do, instead of `install failed[118, -11]`. |
 | 🔑 **Certificate backup** | Keep updating your apps when you change computers. |
@@ -233,49 +234,9 @@ npm run build
 node .
 ```
 
-Then open `http://localhost:8091` in a browser. `npm test` in the service's folder runs the tests with a simulated TV.
+Then open `http://localhost:8091` in a browser.
 
-<details>
-<summary><strong>Build the Windows app</strong></summary>
-
-In PowerShell. The result is `client/dist/TizenBrew-Reimagined_Windows_x64.exe`.
-
-```powershell
-git clone https://github.com/TeoVecioITA/TizenBrew-Reimagined.git
-cd TizenBrew-Reimagined/client/services/tizenbrew-installer-service
-npm install
-cd ../../ui
-npm install --force
-cd ..
-npm install --no-save @yao-pkg/pkg
-powershell -ExecutionPolicy Bypass -File .\build-windows-app.ps1
-```
-
-</details>
-
-<details>
-<summary><strong>Build the macOS or Linux app</strong></summary>
-
-On the system the app is for, after the same three `npm install` commands. Targets are `node22-macos-arm64 MacOS_arm64`, `node22-macos-x64 MacOS_x64`, `node22-linux-x64 Linux_x64` and `node22-linux-arm64 Linux_arm64`. The result is in `client/dist`.
-
-```sh
-bash client/build-unix-app.sh node22-linux-x64 Linux_x64
-```
-
-</details>
-
-<details>
-<summary><strong>Publish a new version</strong></summary>
-
-1. Raise `version` in `client/services/tizenbrew-installer-service/package.json` and `package-lock.json`.
-2. If you like, write the release notes in `docs/releases/vX.Y.Z.md`.
-3. Push a tag with the same number, such as `v2.1.0`. GitHub Actions tests and builds the app for Windows, macOS and Linux. It publishes the release only if every build starts correctly.
-
-To try the builds without publishing, start the workflow by hand in **Actions**.
-
-Programs that are already installed notice the new release by themselves.
-
-</details>
+To build the app for Windows, macOS or Linux, or to change something, see [Development](docs/DEVELOPMENT.md).
 
 ## 💙 Support
 
@@ -286,5 +247,6 @@ I'm not asking for anything. I just like modernizing some procedures and making 
 - Original installer: [reisxd/TizenBrewInstaller](https://github.com/reisxd/TizenBrewInstaller)
 - TizenBrew: [reisxd/TizenBrew](https://github.com/reisxd/TizenBrew)
 - App catalog: [Apps2Samsung/tizen-community-packages](https://github.com/Apps2Samsung/tizen-community-packages)
+- Apps in the bundle: [Vibelight](https://github.com/OpenstreamCo/Vibelight-for-Tizen) and [Stremio Origin](https://github.com/stremio-origin/tizen), downloaded from their own releases
 
 TizenBrew Reimagined is an independent community fork. It is not affiliated with Samsung. See the [license](LICENSE).

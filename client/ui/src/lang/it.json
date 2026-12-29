@@ -1091,6 +1091,15 @@
             "action": "Avvia il controllo"
         }
     },
+    "bundle": {
+        "title": "Il bundle di Teoz",
+        "text": "Le app che uso io sulla mia TV. Installale insieme o una alla volta.",
+        "installAll": "Installa tutte",
+        "apps": {
+            "vibelight": "Porta sulla TV i giochi del tuo PC. Sul PC serve Sunshine, Apollo o Vibepollo.",
+            "stremioOrigin": "Riproduce film e serie con il tuo account Stremio e i tuoi addon. È un'app non ufficiale."
+        }
+    },
     "queue": {
         "title": "Coda di installazione",
         "progress": "{{done}} di {{total}}",

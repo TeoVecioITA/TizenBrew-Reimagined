@@ -1,5 +1,6 @@
 import { useContext } from 'preact/hooks';
 import { GlobalStateContext } from './ClientContext.jsx';
+import bundle from '../../../services/tizenbrew-installer-service/utils/bundle.json';
 
 export const isTv = typeof tizen !== 'undefined';
 export const homePath = isTv ? '/ui/dist/index.html/' : '/ui/dist/index.html/desktop';
@@ -21,6 +22,7 @@ export function isRunning(operation) {
 let clickedCard = null;
 
 export const marketCard = file => `market:${file}`;
+export const bundleCard = repo => `bundle:${repo.toLowerCase()}`;
 export const removeCard = packageId => `remove:${packageId}`;
 
 function cardOf(job) {
@@ -29,6 +31,7 @@ function cardOf(job) {
     const repo = (job.repo || '').toLowerCase();
     if (repo === 'reisxd/tizenbrew' || job.packageId === 'xvvl3S1bvH') return 'tizenbrew';
     if (repo === 'reisxd/tizenbrewinstaller' || job.packageId === 'xvvl3S1bTI') return 'installer';
+    if (bundle.apps.some(app => app.repo.toLowerCase() === repo)) return bundleCard(repo);
     if (repo) return 'github';
     return isTv ? 'usb' : 'file';
 }

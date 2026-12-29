@@ -12,7 +12,7 @@ const PAUSE_REASONS = {
 };
 
 /**
- * Installs marketplace apps and files of this computer one after another. A refused app does not stop the others.
+ * Installs marketplace apps, files of this computer and apps from GitHub one after another. A refused app does not stop the others.
  * @param {Function} options.start Called with the file to install. Its result comes back through jobFinished.
  * @param {Function} options.isBusy Whether another job is running. The queue goes on when that one is finished.
  * @param {Function} options.isConnected
@@ -24,8 +24,8 @@ function createInstallQueue(options) {
     let paused = null;
     let nextId = 1;
 
-    // What the queue calls a file: its name in the marketplace, or the ID of a file from this computer.
-    const fileOf = job => job.marketFile || job.uploadId;
+    // What the queue calls a file: its name in the marketplace, the ID of a file from this computer, or a repository.
+    const fileOf = job => job.marketFile || job.uploadId || job.repo;
     const isOpen = item => item.state === 'waiting' || item.state === 'running';
     const getState = () => ({ paused, items: items.map(item => Object.assign({}, item)) });
     const publish = () => options.onUpdate(getState());
@@ -99,7 +99,10 @@ function createInstallQueue(options) {
         publish();
     }
 
-    return { add, resume, remove, jobFinished, getState };
+    /** Whether it is installing or about to go on by itself. */
+    const isActive = () => items.some(item => item.state === 'running') || !paused && items.some(item => item.state === 'waiting');
+
+    return { add, resume, remove, jobFinished, getState, isActive };
 }
 
 module.exports = { createInstallQueue };

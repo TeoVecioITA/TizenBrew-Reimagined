@@ -1094,6 +1094,15 @@
             "action": "Kontrolü başlat"
         }
     },
+    "bundle": {
+        "title": "Teoz'un paketi",
+        "text": "Kendi TV'mde kullandığım uygulamalar. Hepsini birlikte veya tek tek yükleyin.",
+        "installAll": "Tümünü yükle",
+        "apps": {
+            "vibelight": "Bilgisayarınızdaki oyunları TV'de oynatır. Bilgisayarda Sunshine, Apollo veya Vibepollo gerekir.",
+            "stremioOrigin": "Kendi Stremio hesabınız ve eklentilerinizle film ve dizi oynatır. Resmi olmayan bir uygulamadır."
+        }
+    },
     "queue": {
         "title": "Kurulum kuyruğu",
         "progress": "{{done}} / {{total}}",

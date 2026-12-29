@@ -280,6 +280,21 @@
 .market-teaser-action { display: flex; flex: 0 0 auto; align-items: center; margin-left: 24px; color: #c7d2fe; font-size: .9375em; font-weight: 650; }
 .market-teaser:hover .dash-card-arrow { transform: translateX(3px); }
 
+/* The apps chosen by the author */
+.market-bundle { margin-top: 16px; border: 1px solid rgba(244, 114, 182, .4); border-radius: 20px; background: #1b1c38; background: linear-gradient(120deg, rgba(76, 29, 89, .5), rgba(23, 37, 64, .94)); padding: 20px 22px; color: #f8fafc; }
+.market-bundle-head { display: flex; align-items: center; }
+.market-bundle-copy { min-width: 0; flex: 1 1 auto; margin: 0 16px; }
+.market-bundle h2 { margin: 0; color: #fff; font-size: 1.125em; font-weight: 700; }
+.market-bundle h3 { margin: 0; color: #fff; font-size: 1em; font-weight: 650; }
+.market-bundle p { margin: 3px 0 0; color: #cbd5e1; font-size: .875em; line-height: 1.5; }
+.market-bundle .market-bundle-meta { color: #a7b5ca; font-size: .8125em; }
+.market-bundle .market-button { flex: 0 0 auto; }
+.market-bundle-apps { margin: 16px 0 0; padding: 0; list-style: none; }
+.market-bundle-apps li { display: flex; align-items: center; margin-top: 10px; border: 1px solid rgba(100, 116, 139, .42); border-radius: 16px; background: rgba(15, 23, 42, .55); padding: 14px 16px; }
+.market-bundle-apps li.is-installing { border-color: #22d3ee; }
+.market-bundle-actions { display: flex; flex: 0 0 auto; }
+.market-bundle-actions .market-button + .market-button { margin-left: 8px; }
+
 .is-tv .market-shell { max-width: 1760px; }
 
 @supports (display: grid) {
@@ -295,6 +310,11 @@
 }
 
 @media (max-width: 760px) {
+    .market-bundle { padding: 18px 16px; }
+    .market-bundle-head, .market-bundle-apps li { flex-wrap: wrap; }
+    .market-bundle-copy { width: calc(100% - 5.5em); flex: 1 1 0%; margin-right: 0; }
+    .market-bundle-head > .market-button, .market-bundle-actions { width: 100%; margin-top: 14px; }
+    .market-bundle-actions .market-button { flex: 1 1 0%; }
     .market-notice { padding: 16px 18px; }
     .market-notice li { font-size: .9em; }
     .market-tools { display: block; margin-top: 18px; }

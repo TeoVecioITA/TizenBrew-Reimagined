@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
-$client = $PSScriptRoot
+$client = Split-Path (Split-Path $PSScriptRoot)
 $service = Join-Path $client 'services\tizenbrew-installer-service'
 $ui = Join-Path $client 'ui'
-$launcher = Join-Path $client 'windows-launcher'
+$launcher = $PSScriptRoot
 $serviceExe = Join-Path $client 'dist\TizenBrewInstaller.exe'
 $appExe = Join-Path $client 'dist\TizenBrew-Reimagined_Windows_x64.exe'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'

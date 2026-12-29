@@ -416,3 +416,18 @@ test('a certificate request without an answer ends and a late one changes nothin
     assert.deepStrictEqual(listBackups(home), []);
     assert.notStrictEqual((await requestCertificate(authPort)).status, 409);
 });
+
+test('tells its version, its build and whether it is busy', async t => {
+    const build = 'a'.repeat(64);
+    const { client, port, tv } = await setUp(t, { tizen: '6.5', delay: 300 }, { TBI_BUILD: build });
+    const read = () => fetch(`http://127.0.0.1:${port}/__tizenbrew_reimagined/info`).then(response => response.text());
+    const { version } = require('../package.json');
+    assert.strictEqual(await read(), `${version}\n${build}\nidle`);
+    await client.connect();
+    client.send(Events.InstallFile, { data: await createWgt(), label: 'Test.wgt' });
+    await client.next(Events.JobState);
+    assert.strictEqual(await read(), `${version}\n${build}\nbusy`);
+    await client.result();
+    await until(async () => (await read()).endsWith('idle'), 'the end of the job');
+    assert.ok(tv);
+});

@@ -1094,6 +1094,15 @@
       "action": "Lancer la vérification"
     }
   },
+  "bundle": {
+    "title": "Le bundle de Teoz",
+    "text": "Les applications que j'utilise sur ma propre TV. Installez-les ensemble ou une par une.",
+    "installAll": "Tout installer",
+    "apps": {
+      "vibelight": "Affiche les jeux de votre PC sur la TV. Le PC a besoin de Sunshine, Apollo ou Vibepollo.",
+      "stremioOrigin": "Lit films et séries avec votre compte Stremio et vos addons. C'est une application non officielle."
+    }
+  },
   "queue": {
     "title": "File d'attente",
     "progress": "{{done}} sur {{total}}",

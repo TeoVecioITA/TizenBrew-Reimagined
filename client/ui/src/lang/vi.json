@@ -1094,6 +1094,15 @@
             "action": "Bắt đầu kiểm tra"
         }
     },
+    "bundle": {
+        "title": "Gói ứng dụng của Teoz",
+        "text": "Những ứng dụng tôi dùng trên TV của mình. Cài tất cả cùng lúc hoặc từng ứng dụng.",
+        "installAll": "Cài tất cả",
+        "apps": {
+            "vibelight": "Chơi game của PC trên TV. PC cần có Sunshine, Apollo hoặc Vibepollo.",
+            "stremioOrigin": "Phát phim và chương trình bằng tài khoản Stremio và addon của bạn. Đây là ứng dụng không chính thức."
+        }
+    },
     "queue": {
         "title": "Hàng đợi cài đặt",
         "progress": "{{done}}/{{total}}",

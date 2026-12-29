@@ -38,7 +38,10 @@ module.exports.onStart = function () {
     const { createUpdateCheck } = require('./utils/UpdateCheck.js');
     const { buildDiagnostics } = require('./utils/Diagnostics.js');
     const { getNetwork } = require('./utils/NetworkInfo.js');
+    const bundle = require('./utils/bundle.json');
     const appVersion = require('./package.json').version;
+    // The Windows launcher passes the hash of the service, which also tells two builds of one version apart.
+    const buildId = /^[0-9a-f]{64}$/.test(process.env.TBI_BUILD || '') ? process.env.TBI_BUILD : '';
     const {
         createInstallerError, toInstallerError, toPayload, toLogLine, redact, isValidPackageId,
         classifyConnectionError, classifyDownloadError
@@ -124,11 +127,13 @@ module.exports.onStart = function () {
         isBusy: () => installInProgress,
         isConnected: () => Boolean(adbClient && isConnected),
         current: () => {
-            const file = jobState.marketFile || jobState.uploadId;
+            const file = jobState.marketFile || jobState.uploadId || jobState.repo;
             return jobState.running && file ? { file, label: jobState.label || file } : null;
         },
         start: file => {
             if (uploads.isUpload(file)) startUpload(file, true);
+            // The name of a marketplace file never has a slash.
+            else if (repoPattern.test(file)) startRepository(file, true);
             else runJob({ kind: 'install', marketFile: file, queued: true }, () => installFromMarket(file));
         },
         onUpdate: state => {
@@ -152,6 +157,11 @@ module.exports.onStart = function () {
 
     const app = express();
     app.get('/__tizenbrew_reimagined/health', (_, res) => res.type('text/plain').send('tizenbrew-reimagined-service-v5'));
+    // Tells an app that is started later whether this one is the same version, and whether it can be stopped now.
+    app.get('/__tizenbrew_reimagined/info', (_, res) => {
+        const isBusy = installInProgress || Boolean(certificateAttempt) || queue.isActive();
+        res.type('text/plain').send([appVersion, buildId, isBusy ? 'busy' : 'idle'].join('\n'));
+    });
     if (!isTV) {
         // Enable static file serving for frontend
                 log('INFO', 'Local installer UI is listening on port ' + uiPort + '.');
@@ -190,7 +200,8 @@ module.exports.onStart = function () {
         });
     }
 
-    // The app was started a second time: its page is shown again, and the first one keeps running.
+    // The app was started a second time: its page is shown again, and the first one keeps running. Another version
+    // that is still running would show its own page instead, so the user has to close it first.
     function showRunningApp(error) {
         if (isOpenedTwice) return;
         isOpenedTwice = true;
@@ -199,9 +210,19 @@ module.exports.onStart = function () {
             console.error(`\n  Another program is using port ${uiPort}. Close it, then start TizenBrew Reimagined again.\n`);
             process.exit(1);
         };
-        request(`http://127.0.0.1:${uiPort}/__tizenbrew_reimagined/health`, 5000)
-            .then(response => response.buffer())
-            .then(body => body.toString('utf8').startsWith('tizenbrew-reimagined-service') ? showPage().then(() => process.exit(0)) : fail(), fail);
+        const read = address => request(`http://127.0.0.1:${uiPort}/__tizenbrew_reimagined/${address}`, 5000)
+            .then(response => response.ok ? response.buffer() : null)
+            .then(body => body ? body.toString('utf8') : '');
+        read('health').then(health => {
+            if (!health.startsWith('tizenbrew-reimagined-service')) return fail();
+            return read('info').then(info => {
+                const version = info.split('\n')[0];
+                if (version === appVersion) return showPage().then(() => process.exit(0));
+                log('WARNING', `Version ${version || 'unknown'} is still running, so ${appVersion} was not started.`);
+                console.error(`\n  ${version ? `Version ${version}` : 'An older version'} of TizenBrew Reimagined is still running.\n  Close its window, or press Ctrl+C in it. Then start version ${appVersion} again.\n`);
+                process.exit(1);
+            });
+        }).catch(fail);
     }
 
     // On a computer only its own browser needs the service. "localhost" may resolve to either loopback address.
@@ -738,7 +759,13 @@ module.exports.onStart = function () {
         try {
             const response = await request(asset.browser_download_url, 60000);
             if (!response.ok) throw createInstallerError('DOWNLOAD_FAILED', `Package download failed with HTTP ${response.status}.`, { httpStatus: response.status });
-            return { buffer: await response.buffer(), repo: source, tag: typeof release.tag_name === 'string' ? release.tag_name.slice(0, 60) : undefined };
+            const buffer = await response.buffer();
+            // GitHub tells the hash of the file since 2025, but not for older releases.
+            const digest = /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '');
+            if (digest && createHash('sha256').update(buffer).digest('hex') !== digest[1]) {
+                throw createInstallerError('DOWNLOAD_FAILED', `${asset.name} is not the file that GitHub describes.`);
+            }
+            return { buffer, repo: source, tag: typeof release.tag_name === 'string' ? release.tag_name.slice(0, 60) : undefined };
         } catch (error) {
             throw classifyDownloadError(error, { repo: source });
         }
@@ -756,6 +783,17 @@ module.exports.onStart = function () {
         return installFrom(async () => {
             sendStatus('fetching');
             return { buffer: await market.download(target.file), label: target.label, marketFile: target.file, sha256: target.sha256 };
+        });
+    }
+
+    function startRepository(repo, queued) {
+        runJob({ kind: 'install', repo, queued }, async () => {
+            const known = bundle.apps.filter(app => app.repo.toLowerCase() === repo.toLowerCase())[0];
+            const tvVersion = known && await getPlatformVersion();
+            if (known && market.isTooNew(known.requiredVersion, tvVersion)) {
+                throw createInstallerError('TV_VERSION_UNSUPPORTED', `The app needs Tizen ${known.requiredVersion}, the TV has ${tvVersion}.`, { repo });
+            }
+            return installFrom(() => loadPackage(repo));
         });
     }
 
@@ -1023,9 +1061,11 @@ module.exports.onStart = function () {
                         break;
                     }
                     const source = payload && payload.url;
-                    const isRepo = typeof source === 'string' && repoPattern.test(source);
-                    const label = typeof source === 'string' && !isRepo ? basename(source) : undefined;
-                    runJob({ kind: 'install', repo: isRepo ? source : undefined, label }, () => installFrom(() => loadPackage(source)));
+                    if (typeof source === 'string' && repoPattern.test(source)) {
+                        startRepository(source, false);
+                        break;
+                    }
+                    runJob({ kind: 'install', label: typeof source === 'string' ? basename(source) : undefined }, () => installFrom(() => loadPackage(source)));
                     break;
                 }
 

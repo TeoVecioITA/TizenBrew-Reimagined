@@ -50,10 +50,10 @@ jobs:
         run: npm test
 
       - name: Build TizenBrew-Reimagined_Windows_x64.exe
-        run: ./client/build-windows-app.ps1
+        run: ./client/packaging/windows/build-windows-app.ps1
 
       - name: Test the packaged service
-        run: node client/test-packaged-app.js client/dist/TizenBrewInstaller.exe
+        run: node client/packaging/test-packaged-app.js client/dist/TizenBrewInstaller.exe
 
       - uses: actions/upload-artifact@v4
         with:
@@ -96,7 +96,7 @@ jobs:
         run: npm test
 
       - name: Build and test the app
-        run: bash client/build-unix-app.sh ${{ matrix.target }} ${{ matrix.name }}
+        run: bash client/packaging/unix/build-unix-app.sh ${{ matrix.target }} ${{ matrix.name }}
 
       - uses: actions/upload-artifact@v4
         with:

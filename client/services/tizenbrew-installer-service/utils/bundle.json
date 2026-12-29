@@ -1,0 +1,18 @@
+{
+    "apps": [
+        {
+            "id": "vibelight",
+            "name": "Vibelight",
+            "repo": "OpenstreamCo/Vibelight-for-Tizen",
+            "requiredVersion": "7.0",
+            "icon": "https://raw.githubusercontent.com/OpenstreamCo/Vibelight-for-Tizen/main/art/vibelight-icon.svg"
+        },
+        {
+            "id": "stremioOrigin",
+            "name": "Stremio Origin",
+            "repo": "stremio-origin/tizen",
+            "requiredVersion": "4.0",
+            "icon": "https://raw.githubusercontent.com/stremio-origin/tizen/main/assets/icon.png"
+        }
+    ]
+}

@@ -5,7 +5,8 @@ set -euo pipefail
 
 target="$1"
 name="$2"
-client="$(cd "$(dirname "$0")" && pwd)"
+packaging="$(cd "$(dirname "$0")/.." && pwd)"
+client="$(dirname "$packaging")"
 app="TizenBrew-Reimagined_$name"
 folder="$client/dist/$name"
 
@@ -17,15 +18,15 @@ rm -f "$client/dist/$app".*
 mkdir -p "$folder"
 (cd "$client" && ./node_modules/.bin/pkg -C GZip . --targets "$target" --no-bytecode --public --output "$folder/$app")
 chmod +x "$folder/$app"
-node "$client/test-packaged-app.js" "$folder/$app"
+node "$packaging/test-packaged-app.js" "$folder/$app"
 
 case "$name" in
     MacOS_*)
-        cp "$client/packaging/README-macos.txt" "$folder/README.txt"
+        cp "$packaging/unix/README-macos.txt" "$folder/README.txt"
         (cd "$folder" && zip -q -X "$client/dist/$app.zip" "$app" README.txt)
         ;;
     *)
-        cp "$client/packaging/README-linux.txt" "$folder/README.txt"
+        cp "$packaging/unix/README-linux.txt" "$folder/README.txt"
         tar -czf "$client/dist/$app.tar.gz" -C "$folder" "$app" README.txt
         ;;
 esac

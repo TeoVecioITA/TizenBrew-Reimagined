@@ -367,7 +367,7 @@ class Client {
 
         const app = appName(job);
         // While other apps are waiting, the list of the queue shows what became of each one.
-        const goesOn = !!(job.marketFile || job.uploadId) && !!this.queue && !this.queue.paused && this.queue.items.some(item => item.state === 'waiting');
+        const goesOn = !!(job.marketFile || job.uploadId || job.repo) && !!this.queue && !this.queue.paused && this.queue.items.some(item => item.state === 'waiting');
         if (!result.ok) {
             const isListed = goesOn && !isRemoved && QUEUE_STOPPERS.indexOf(result.error?.code) === -1;
             const problem = this.showProblem(result.error, { app, repo: job.repo, jobId: id, silent: wasShown || isListed });
@@ -551,6 +551,12 @@ class Client {
     }
 
     onAppInfo(appInfo) {
+        // The service was replaced by another version while this page was open, so the page is the old one.
+        if (this.version && this.version !== appInfo.version) {
+            location.reload();
+            return;
+        }
+        this.version = appInfo.version;
         this.dispatch('SET_TOOLS', { appInfo });
         if (!appInfo.update) return;
         const { version } = appInfo.update;

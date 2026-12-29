@@ -1094,6 +1094,15 @@
             "action": "Controle starten"
         }
     },
+    "bundle": {
+        "title": "De bundel van Teoz",
+        "text": "De apps die ik op mijn eigen tv gebruik. Installeer ze samen of een voor een.",
+        "installAll": "Alles installeren",
+        "apps": {
+            "vibelight": "Speelt de games van je pc op de tv. Op de pc is Sunshine, Apollo of Vibepollo nodig.",
+            "stremioOrigin": "Speelt films en series af met je eigen Stremio-account en add-ons. Het is een niet-officiële app."
+        }
+    },
     "queue": {
         "title": "Installatiewachtrij",
         "progress": "{{done}} van {{total}}",

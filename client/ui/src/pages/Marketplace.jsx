@@ -7,6 +7,7 @@ import { GlobalStateContext } from '../components/ClientContext.jsx';
 import { FocusButton } from '../components/Item.jsx';
 import { homePath, isTv, keepNativeKeys, marketCard, useInstaller } from '../components/useInstaller.js';
 import { Events, connectFirstNotice } from '../components/WebSocketClient.js';
+import BundleCard from '../components/market/BundleCard.jsx';
 import AppCard from '../components/market/AppCard.jsx';
 import { DetailsDialog, RootDialog } from '../components/market/MarketDialogs.jsx';
 import CategoryIcon from '../components/market/CategoryIcon.jsx';
@@ -78,6 +79,8 @@ export default function Marketplace() {
                         ))}
                     </ul>
                 </section>
+
+                <BundleCard />
 
                 {catalog && <CatalogState market={market} />}
                 {catalog && <Catalog catalog={catalog} tvVersion={market.tvVersion} />}

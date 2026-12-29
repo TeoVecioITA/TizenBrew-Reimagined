@@ -210,3 +210,37 @@ test('a marketplace app that was installed from a file gets its updates', async 
     const same = fs.readFileSync(path.join(marketFolder, 'App.wgt')).toString('base64');
     assert.strictEqual((await installAndList(same)).update, null);
 });
+
+// Every repository gets the same "latest" release from the stub, with one package.
+async function addRelease(folder, packageId, change) {
+    const content = Buffer.from(await createWgt(packageId), 'base64');
+    fs.writeFileSync(path.join(folder, 'Release.tpk'), content);
+    const digest = `sha256:${crypto.createHash('sha256').update(content).digest('hex')}`;
+    const asset = Object.assign({ name: 'Release.tpk', digest, browser_download_url: 'https://github.com/x/y/releases/download/v1/Release.tpk' }, change);
+    fs.writeFileSync(path.join(folder, 'latest'), JSON.stringify({ tag_name: 'v1.0.0', assets: [{ name: 'SHA256SUMS.txt' }, asset] }));
+}
+
+test('the bundle is installed from GitHub through the queue', async t => {
+    const { client, tv } = await setUpMarket(t, { tizen: '6.5' }, [{ file: 'App.wgt', name: 'App', packageId: 'MarketApp1' }]);
+    await addRelease(marketFolder, 'BundleApp1');
+    await client.connect();
+    client.send(Events.InstallQueue, { action: 'add', files: [
+        { file: 'OpenstreamCo/Vibelight-for-Tizen', label: 'Vibelight' }, { file: 'stremio-origin/tizen', label: 'Stremio Origin' }, { file: 'App.wgt', label: 'App' }
+    ] });
+    let state;
+    do state = await client.next(Events.InstallQueue); while (state.items.some(item => item.state === 'waiting' || item.state === 'running'));
+    // Vibelight needs Tizen 7. The others still go on.
+    assert.deepStrictEqual(state.items.map(item => [item.label, item.state, item.error && item.error.code]),
+        [['Vibelight', 'failed', 'TV_VERSION_UNSUPPORTED'], ['Stremio Origin', 'done', null], ['App', 'done', null]]);
+    assert.deepStrictEqual(installs(tv).map(command => /vd_appinstall (\S+)/.exec(command)[1]), ['BundleApp1', 'MarketApp1']);
+});
+
+test('a file from GitHub that does not match its hash is not installed', async t => {
+    const { client, tv } = await setUpMarket(t, { tizen: '6.5' }, [{ file: 'App.wgt', name: 'App' }]);
+    await addRelease(marketFolder, 'BundleApp1', { digest: `sha256:${'0'.repeat(64)}` });
+    await client.connect();
+    client.send(Events.InstallPackage, { url: 'owner/app' });
+    const { payload } = await client.result();
+    assert.strictEqual(payload.code, 'DOWNLOAD_FAILED');
+    assert.strictEqual(installs(tv).length, 0);
+});
