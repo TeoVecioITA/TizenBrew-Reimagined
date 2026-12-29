@@ -250,3 +250,11 @@ test('the diagnostics do not contain private data', () => {
     assert.ok(!/mario|rossi|desk-42|example\.com|93\.40|aa:bb|123456789abc|fe80|token=abc/i.test(text), text);
     ['~\\x.js', '~/y.js', '192.168.1.25', '127.0.0.1', '2026-12-28T10:20:30.123Z [INFO] ok'].forEach(part => assert.ok(text.includes(part), part));
 });
+
+test('does not wait longer than allowed for a slow answer', async () => {
+    const { within } = require('../utils/TvApps.js');
+    const later = (value, milliseconds) => new Promise(resolve => setTimeout(resolve, milliseconds, value));
+    assert.strictEqual(await within(later('fast', 1), 2000, 'Too slow.'), 'fast');
+    await assert.rejects(within(later('slow', 500), 20, 'Too slow.'), /Too slow/);
+    await assert.rejects(within(Promise.reject(new Error('broken')), 2000, 'Too slow.'), /broken/);
+});

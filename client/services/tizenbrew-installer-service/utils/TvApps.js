@@ -148,4 +148,12 @@ function describeApps(listed, records, catalog, releases) {
     return apps.sort((a, b) => Number(Boolean(b.update)) - Number(Boolean(a.update)) || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
 }
 
-module.exports = { parseAppList, readAppList, describeApps, compareVersions, OWN_APPS };
+/** Rejects when the answer takes too long. The work goes on, so its result can be ready the next time. */
+function within(promise, milliseconds, description) {
+    return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(description)), milliseconds);
+        promise.then(value => { clearTimeout(timer); resolve(value); }, error => { clearTimeout(timer); reject(error); });
+    });
+}
+
+module.exports = { within, parseAppList, readAppList, describeApps, compareVersions, OWN_APPS };

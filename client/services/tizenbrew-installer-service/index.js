@@ -49,6 +49,7 @@ module.exports.onStart = function () {
     const { trustSystemCertificates } = require('./utils/SecureConnections.js');
     const { checkConnection } = require('./utils/ConnectionCheck.js');
     const { createVersions } = require('./utils/Versions.js');
+    const { within } = require('./utils/TvApps.js');
     const { saveAppList } = require('./utils/AppList.js');
     const { createPhoneAccess } = require('./utils/PhoneAccess.js');
     const bundle = require('./utils/bundle.json');
@@ -901,12 +902,13 @@ module.exports.onStart = function () {
         });
         const [listed, catalog] = await Promise.all([
             attempt(readAppList(client), 'The apps on the TV could not be listed'),
-            attempt(market.listPackages(), 'The catalog is not available for the list of apps')
+            attempt(within(market.listPackages(), 6000, 'The catalog takes too long.'), 'The catalog is not available for the list of apps')
         ]);
         const known = {};
         const describe = () => describeApps(listed, records, catalog || [], known);
         const repos = describe().map(item => item.repo).filter((repo, index, all) => repo && all.indexOf(repo) === index).slice(0, 15);
-        await Promise.all(repos.map(repo => getLatestTag(repo).then(release => { if (release) known[repo.toLowerCase()] = release; })));
+        await Promise.all(repos.map(repo => attempt(within(getLatestTag(repo), 6000, 'GitHub takes too long.'), `The newest version of ${repo} is not known yet`)
+            .then(release => { if (release) known[repo.toLowerCase()] = release; })));
         const apps = describe();
         if (client !== adbClient) throw createInstallerError('TV_NOT_CONNECTED', 'The TV was disconnected in the meantime.');
         managedApps = { tvId: tv.id, ids: apps.filter(item => item.isRemovable).map(item => item.packageId) };
