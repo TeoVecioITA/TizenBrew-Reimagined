@@ -50,7 +50,7 @@ export const home = () => ({
         + blur(16, at(205, 552, 1, squircle(54, '#7f9cff', 'opacity=".45"')))
         + onHome('netflix', 205, 552) + onHome('prime', 314, 551) + onHome('disney', 421, 551) + onHome('now', 528, 550) + onHome('appleTv', 634, 549) + onHome('youtube', 739, 549) + onHome('bixby', 844, 548) + onHome('qvc', 949, 548)
         + box(1046, 502, 1.6, 90, 0, '#4d6288') + onHome('smartThings', 1146, 547) + onHome('browser', 1252, 546) + onHome('promotion', 1359, 546) + onHome('gallery', 1466, 546)
-        + label(156, 675, 'Find more Apps') + card(156, 230, 'video', 'Video') + card(408, 226, 'sport', 'Sport') + card(654, 224, 'games', 'Giochi') + card(898, 224, 'lifestyle', 'Lifestyle') + card(1142, 226, 'info', 'Informazioni') + card(1388, 230, 'education', 'Istruzione')
+        + label(156, 675, 'Find more Apps') + card(156, 230, 'video', 'Video') + card(408, 226, 'sport', 'Sports') + card(654, 224, 'games', 'Games') + card(898, 224, 'lifestyle', 'Lifestyle') + card(1142, 226, 'info', 'Information') + card(1388, 230, 'education', 'Education')
         + label(156, 863, 'My Apps')
         + ['#dfe6fb', '#5fb6ea', '#363c5e', '#2a0c7a', '#2c1e8c', '#5fb0e6', '#dfe6fb', '#04060f', '#0a6cf5', '#1a2446', '#14086a', '#dfe6fb', '#18c98a', '#c64bd8'].map((colour, index) => at(203 + index * 106.6, 920, 1, squircle(47, colour))).join('')
         + circle(420, 912, 24, '#7f93bc') + line('M420 900V888M410 904L402 892M430 904L438 892', '#363c5e', 2.4) + circle(523, 920, 34, 'none', 'stroke="#38b6ff" stroke-width="4"') + circle(629, 918, 34, '#5a3cf8') + line('M288 897Q292 884 306 886Q316 884 320 896L334 882V900', '#1e4274', 4) + line('M745 900V878Q734 882 736 900', '#4a2440', 3)
