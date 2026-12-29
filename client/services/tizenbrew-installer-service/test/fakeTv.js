@@ -91,7 +91,7 @@ function createFakeTv(options) {
             { app_id: '3201907018807', app_title: 'Netflix', app_version: '70.23.15090', install_date: '2023-12-15 16:20:06', app_tizen_id: 'org.tizen.netflix-app', app_size: '38658376', is_removable: '1' },
             { app_id: '111299001912', app_title: 'YouTube', app_version: '2.1.513', install_date: '2025-05-04 14:03:32', app_tizen_id: '9Ur5IzDKqV.TizenYouTube', app_size: '73728', is_removable: '0' }
         ].concat(Object.keys(installed).map(id => ({
-            app_id: '', app_title: settings.titles && settings.titles[id] || '', app_version: settings.versions && settings.versions[id] || '1.0.0',
+            app_id: id, app_title: settings.titles && settings.titles[id] || '', app_version: settings.versions && settings.versions[id] || '1.0.0',
             install_date: '2026-10-26 10:55:40', app_tizen_id: `${id}.App`, app_size: '1642498', is_removable: '1'
         })));
         await write(`get app list...\napps count: ${apps.length}\n`);

@@ -29,7 +29,8 @@ function parseAppList(text) {
                 version: toText(current.app_version, 40),
                 installedAt: /^\d{4}-\d{2}-\d{2}/.test(current.install_date || '') ? current.install_date.slice(0, 10) : null,
                 isRemovable: current.is_removable !== '0',
-                isFromStore: Boolean(toText(current.app_id))
+                // The store numbers its apps. An app that was added by hand has its package ID here, or nothing.
+                isFromStore: /^\d+$/.test(toText(current.app_id))
             });
         }
         current = {};
