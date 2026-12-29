@@ -41,9 +41,9 @@
 .guide-actions .guide-reading p { color: #c3cfde; }
 /* As wide as the column: the pictures start where the numbers of the steps are. */
 .guide-picture { display: block; max-width: 100%; max-height: 720px; margin: 14px auto 0; border-radius: 6px; }
-/* The menus of the TV are narrow: two side by side, one on a phone. */
-.guide-picture-menu { display: inline-block; width: 47%; max-width: 360px; margin: 14px 3% 0 0; vertical-align: top; border-radius: 0; }
-@media (max-width: 639px) { .guide-picture-menu { display: block; width: 100%; margin: 14px auto 0; } }
+/* The menus of the TV and the small pages of the browser: two side by side, one on a phone. */
+.guide-picture-half { display: inline-block; width: 47%; max-width: 360px; margin: 14px 3% 0 0; vertical-align: top; border-radius: 0; }
+@media (max-width: 639px) { .guide-picture-half { display: block; width: 100%; margin: 14px auto 0; } }
 .guide-visual { display: block; width: 100%; max-width: 480px; height: auto; margin: 14px 0 0; }
 .guide-open-installer { margin-top: 12px; }
 

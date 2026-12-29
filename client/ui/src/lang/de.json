@@ -255,7 +255,7 @@
                     },
                     "signIn": {
                         "title": "Melde dich auf der Seite, die sich öffnet, bei deinem Samsung-Konto an.",
-                        "text": "Danach wirst du ab Tizen 7 gefragt. Warte, bis die Seite meldet, dass sie fertig ist, und schließe sie dann."
+                        "text": "Danach wirst du ab Tizen 7 gefragt. Dann wird die Seite schwarz: Das ist normal und dauert ein paar Sekunden bis ein paar Minuten. Wenn sie weiß wird und dort „You can now close this window“ steht, schließe sie."
                     },
                     "again": {
                         "title": "Wähle noch einmal „$t(installer.installTBI)“ und warte.",

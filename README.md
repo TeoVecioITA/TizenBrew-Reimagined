@@ -163,7 +163,12 @@ If the TV appears in the program, choose **Connect**. Otherwise enter the **TV's
 ### 5. Install TizenBrew
 
 1. Choose **Install TizenBrew Installer**. If you are asked to allow a certificate to be created, answer Yes.
-2. On Tizen 7 or newer, sign in to your Samsung account on the page that opens. A black page is normal: it can take a few minutes. Wait until it says it has finished, then close it.
+2. On Tizen 7 or newer, sign in to your Samsung account on the page that opens. Then the page turns black: that's normal, it can take from a few seconds to a few minutes. When it turns white and says "You can now close this window", close it.
+
+   <img src="client/ui/src/assets/guide/sign-in.webp" alt="The sign-in page of the Samsung account" width="60%" />
+
+   <img src="client/ui/src/assets/guide/page-black.webp" alt="The black page while the certificate is made" width="40%" /> <img src="client/ui/src/assets/guide/page-finished.webp" alt="Certificate creation was successful. You can now close this window." width="40%" />
+
 3. If you had to sign in, choose **Install TizenBrew Installer** again: the first time only created the certificate.
 4. Choose **Install TizenBrew** and wait for it to finish.
 

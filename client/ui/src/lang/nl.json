@@ -255,7 +255,7 @@
                     },
                     "signIn": {
                         "title": "Log in op je Samsung-account op de pagina die opent.",
-                        "text": "Dit wordt gevraagd bij Tizen 7 of nieuwer. Wacht tot de pagina meldt dat het klaar is en sluit hem dan."
+                        "text": "Dit wordt gevraagd bij Tizen 7 of nieuwer. Daarna wordt de pagina zwart: dat is normaal en kan een paar seconden tot een paar minuten duren. Wordt de pagina wit en staat er “You can now close this window”, sluit hem dan."
                     },
                     "again": {
                         "title": "Kies weer “$t(installer.installTBI)” en wacht.",

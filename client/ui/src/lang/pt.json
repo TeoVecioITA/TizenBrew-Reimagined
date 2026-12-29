@@ -255,7 +255,7 @@
                     },
                     "signIn": {
                         "title": "Entre na sua conta Samsung na página que se abre.",
-                        "text": "Isto é pedido no Tizen 7 ou mais recente. Espere até a página dizer que terminou e depois feche-a."
+                        "text": "Isto é pedido no Tizen 7 ou mais recente. Depois a página fica preta: é normal e pode levar de alguns segundos a alguns minutos. Quando ficar branca e disser “You can now close this window”, feche-a."
                     },
                     "again": {
                         "title": "Escolha “$t(installer.installTBI)” outra vez e espere.",

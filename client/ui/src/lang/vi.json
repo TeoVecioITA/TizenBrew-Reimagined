@@ -255,7 +255,7 @@
                     },
                     "signIn": {
                         "title": "Đăng nhập tài khoản Samsung trên trang vừa mở ra.",
-                        "text": "Bước này chỉ cần với Tizen 7 trở lên. Chờ đến khi trang báo đã xong rồi đóng trang."
+                        "text": "Bước này chỉ cần với Tizen 7 trở lên. Sau đó trang chuyển sang màu đen: đó là bình thường, có thể mất từ vài giây đến vài phút. Khi trang chuyển sang màu trắng và ghi “You can now close this window”, hãy đóng trang."
                     },
                     "again": {
                         "title": "Chọn “$t(installer.installTBI)” lần nữa và chờ.",

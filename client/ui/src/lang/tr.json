@@ -255,7 +255,7 @@
                     },
                     "signIn": {
                         "title": "Açılan sayfada Samsung hesabınızda oturum açın.",
-                        "text": "Bu, Tizen 7 ve sonrasında istenir. Sayfada işlemin bittiği yazana kadar bekleyin, sonra sayfayı kapatın."
+                        "text": "Bu, Tizen 7 ve sonrasında istenir. Ardından sayfa siyah olur: bu normaldir, birkaç saniyeden birkaç dakikaya kadar sürebilir. Sayfa beyaz olup “You can now close this window” yazınca kapatın."
                     },
                     "again": {
                         "title": "“$t(installer.installTBI)” düğmesini yeniden seçin ve bekleyin.",

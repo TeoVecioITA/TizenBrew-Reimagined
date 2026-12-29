@@ -257,7 +257,7 @@
                     },
                     "signIn": {
                         "title": "Zaloguj się na konto Samsung na stronie, która się otworzy.",
-                        "text": "Jest to potrzebne od Tizen 7. Poczekaj, aż strona napisze, że skończyła, i zamknij ją."
+                        "text": "Jest to potrzebne od Tizen 7. Potem strona robi się czarna: to normalne i może potrwać od kilku sekund do kilku minut. Gdy zrobi się biała i pojawi się napis „You can now close this window”, zamknij ją."
                     },
                     "again": {
                         "title": "Wybierz jeszcze raz „$t(installer.installTBI)” i poczekaj.",

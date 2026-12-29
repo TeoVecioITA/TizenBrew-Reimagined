@@ -52,7 +52,7 @@ export const STEPS = [
         key: 'install',
         actions: [
             { id: 'installer', openInstaller: true },
-            { id: 'signIn', visual: 'signIn' },
+            { id: 'signIn', pictures: ['sign-in', 'page-black', 'page-finished'], visual: 'signIn' },
             { id: 'again', visual: 'order' },
             { id: 'tizenbrew', pictures: ['tizenbrew'] },
         ],

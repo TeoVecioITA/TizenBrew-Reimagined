@@ -255,7 +255,7 @@
           },
           "signIn": {
             "title": "Connectez-vous à votre compte Samsung sur la page qui s'ouvre.",
-            "text": "Cela vous est demandé avec Tizen 7 ou plus récent. Attendez que la page indique qu'elle a terminé, puis fermez-la."
+            "text": "Cela vous est demandé avec Tizen 7 ou plus récent. Ensuite, la page devient noire : c'est normal, cela peut durer de quelques secondes à quelques minutes. Quand elle devient blanche et affiche « You can now close this window », fermez-la."
           },
           "again": {
             "title": "Choisissez de nouveau « $t(installer.installTBI) » et patientez.",

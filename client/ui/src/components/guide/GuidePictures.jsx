@@ -5,5 +5,5 @@ import { findPictures } from './pictures.js';
 export default function GuidePictures({ pictures, visual }) {
     const found = findPictures(pictures);
     if (!found.length) return visual ? <GuideVisual name={visual} /> : null;
-    return found.map(({ name, url }) => <img key={name} className={`guide-picture ${name.startsWith('menu-') ? 'guide-picture-menu' : ''}`} src={url} alt="" loading="lazy" />);
+    return found.map(({ name, url }) => <img key={name} className={`guide-picture ${/^(menu|page)-/.test(name) ? 'guide-picture-half' : ''}`} src={url} alt="" loading="lazy" />);
 }

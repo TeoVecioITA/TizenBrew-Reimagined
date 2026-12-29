@@ -255,7 +255,7 @@
                     },
                     "signIn": {
                         "title": "Sign in to your Samsung account on the page that opens.",
-                        "text": "You're asked for this on Tizen 7 or newer. Wait until the page says it has finished, then close it."
+                        "text": "You're asked for this on Tizen 7 or newer. Then the page turns black: that's normal, it can take from a few seconds to a few minutes. When it turns white and says “You can now close this window”, close it."
                     },
                     "again": {
                         "title": "Choose “$t(installer.installTBI)” again and wait.",
