@@ -101,7 +101,7 @@ module.exports.onStart = function () {
     // The Windows program puts the list that was opened with a double click here.
     const openedListFile = process.env.TBI_OPEN_DIR ? join(process.env.TBI_OPEN_DIR, 'open.tbapps') : null;
     const permissions = new Map();
-    const market = createMarketplace({ request, log, cacheDir: join(homedir(), '.tizenbrew-installer', 'market') });
+    const market = createMarketplace({ request, secureRequest: request.secure, log, cacheDir: join(homedir(), '.tizenbrew-installer', 'market') });
 
     let WebSocket;
     let adbClient;

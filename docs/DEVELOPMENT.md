@@ -9,6 +9,7 @@ How the project is organized, how to try a change, and how a version is publishe
 | [client/ui](../client/ui) | The pages, made with Preact, Vite and Tailwind. Texts are in `src/lang`, see [Translate](TRANSLATING.md). |
 | [client/services/tizenbrew-installer-service](../client/services/tizenbrew-installer-service) | The program that talks to the TV: Node.js, with its tests in `test`. |
 | [client/packaging](../client/packaging) | What turns the two into an app: the Windows window (`windows`), macOS and Linux (`unix`), and the test of the finished app. |
+| [marketplace](../marketplace) | The sources of the Marketplace and the backup of its list, see [its README](../marketplace/README.md). |
 | [docs](.) | Guides, pictures (`assets`) and release notes (`releases`). |
 | [.github](../.github) | Automatic builds and checks, and the forms for issues. |
 

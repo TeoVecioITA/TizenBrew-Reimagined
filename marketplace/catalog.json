@@ -1,0 +1,99 @@
+{
+    "schemaVersion": 1,
+    "apps": [
+        {
+            "source": "apl-launcher",
+            "file": "apl-launcher-full.wgt",
+            "name": "APL Launcher",
+            "description": "Apple TV style home screen. Without root it opens like any other app. On a rooted TV with Vetro it can also replace the Home screen and add a Control Center.",
+            "category": "home",
+            "group": "APL Launcher",
+            "variant": "Tizen 7 and newer (full package)",
+            "repo": "Knikt/APL-Launcher",
+            "host": "github",
+            "version": "2.0.0",
+            "package_id": "APLauncher",
+            "required_version": "2.4",
+            "added": "2026-11-05",
+            "updated": "2026-12-29",
+            "icon": "https://raw.githubusercontent.com/Knikt/APL-Launcher/main/launcher/icon.png",
+            "flags": [
+                "self-updating"
+            ],
+            "download_url": "https://github.com/Knikt/APL-Launcher/releases/download/v2.0.0/apl-launcher-full-v2.0.0.wgt",
+            "size": 9750769,
+            "sha256": "39056ab23aad10698d1d2b3f39e16189a7c9b27c63eb927fc3cc7aacf2192f14"
+        },
+        {
+            "source": "apl-launcher",
+            "file": "apl-launcher.wgt",
+            "name": "APL Launcher",
+            "description": "Apple TV style home screen. Without root it opens like any other app. On a rooted TV with Vetro it can also replace the Home screen and add a Control Center.",
+            "category": "home",
+            "group": "APL Launcher",
+            "variant": "Tizen 6 (launcher alone)",
+            "repo": "Knikt/APL-Launcher",
+            "host": "github",
+            "version": "2.0.0",
+            "package_id": "APLauncher",
+            "required_version": "2.4",
+            "added": "2026-11-05",
+            "updated": "2026-12-29",
+            "icon": "https://raw.githubusercontent.com/Knikt/APL-Launcher/main/launcher/icon.png",
+            "flags": [
+                "self-updating"
+            ],
+            "download_url": "https://github.com/Knikt/APL-Launcher/releases/download/v2.0.0/apl-launcher-v2.0.0.wgt",
+            "size": 9384517,
+            "sha256": "d830bfbe1bd2fc107d1180b95258d9decc50bc0798238f2cabcea52e1d175191"
+        },
+        {
+            "source": "apl-tv",
+            "file": "apl-tv.wgt",
+            "name": "APL TV",
+            "description": "Apple TV style player for the sources you add: M3U playlists, Xtream accounts, Stalker portals, Plex, Jellyfin, Emby and Stremio addons. It comes with no channels. Free, with an optional Supporter plan.",
+            "category": "iptv",
+            "group": "APL TV",
+            "variant": "Tizen 6 and newer",
+            "repo": "Knikt/APL-TV",
+            "host": "github",
+            "version": "3.8.10",
+            "package_id": "APLTVMedia",
+            "required_version": "6.0",
+            "added": "2026-12-10",
+            "updated": "2026-12-29",
+            "icon": "https://raw.githubusercontent.com/Knikt/APL-TV/main/app/icon-square.png",
+            "flags": [
+                "self-updating",
+                "freemium"
+            ],
+            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.8.10/apl-tv.wgt",
+            "size": 5630117,
+            "sha256": "e731491c8d74d281cd73dc69f62bd4a54cd9d9674be03782a77e4a8efcf9c5c9"
+        },
+        {
+            "source": "apl-tv",
+            "file": "apl-tv-tizen4.wgt",
+            "name": "APL TV",
+            "description": "Apple TV style player for the sources you add: M3U playlists, Xtream accounts, Stalker portals, Plex, Jellyfin, Emby and Stremio addons. It comes with no channels. Free, with an optional Supporter plan.",
+            "category": "iptv",
+            "group": "APL TV",
+            "variant": "Tizen 4 to 5.5 (TVs of 2018 to 2020)",
+            "repo": "Knikt/APL-TV",
+            "host": "github",
+            "version": "3.8.10",
+            "package_id": "APLTVMedia",
+            "required_version": "4.0",
+            "added": "2026-12-10",
+            "updated": "2026-12-29",
+            "icon": "https://raw.githubusercontent.com/Knikt/APL-TV/main/app/icon-square.png",
+            "flags": [
+                "self-updating",
+                "freemium"
+            ],
+            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.8.10/apl-tv-tizen4.wgt",
+            "size": 5630128,
+            "sha256": "ef926f4efb7286374fa48dc52c4259e5c4cb6a06bf99baf4fb0b3cef708018cd"
+        }
+    ]
+}

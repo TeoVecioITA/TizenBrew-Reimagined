@@ -13,6 +13,13 @@ const SNAPSHOT_URL = 'https://apps2samsung.com/catalog/resolved.json.signed';
 const PROVIDER_ID = 'tizen-community';
 const CACHE_NAME = 'resolved.json.signed';
 
+// The folder "marketplace" of this project: a copy of the snapshot above for when its server is down, and the apps of
+// the other sources. The copy has the signature of Apps2Samsung. The list of the other apps has none, so both are only
+// read over a connection with a checked certificate.
+const PROJECT_URL = 'https://raw.githubusercontent.com/TeoVecioITA/TizenBrew-Reimagined/main/marketplace/';
+const BACKUP_URL = `${PROJECT_URL}backup/tizen-community.json.signed`;
+const SOURCES_URL = `${PROJECT_URL}catalog.json`;
+
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 const REFETCH_INTERVAL = 30 * MINUTE;
@@ -21,12 +28,14 @@ const MAX_FUTURE = 60 * MINUTE;
 const MAX_AGE = 7 * DAY;
 const STALE_AGE = DAY;
 const SNAPSHOT_TIMEOUT = 20000;
+const SOURCES_TIMEOUT = 8000;
 const PACKAGE_TIMEOUT = 60000;
 const MAX_SNAPSHOT_SIZE = 16 * 1024 * 1024;
 const MAX_PACKAGE_SIZE = 512 * 1024 * 1024;
 
 const FILE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,150}\.(?:wgt|tpk)$/;
 const DOWNLOAD_PATTERN = /^https:\/\/github\.com\/Apps2Samsung\/tizen-community-packages\/releases\/download\/[A-Za-z0-9][A-Za-z0-9._-]*\/([A-Za-z0-9._+%-]+)$/;
+const RELEASE_PATTERN = /^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+\/releases\/download\/[A-Za-z0-9._+%-]+\/[A-Za-z0-9._+%-]+\.(?:wgt|tpk)$/;
 const ICON_PATTERN = /^https:\/\/apps2samsung\.com\/[A-Za-z0-9._~\/-]+$/;
 const PREVIEW_PATTERN = /^https:\/\/(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/[^\s"'<>\\^`{|}]*$/;
 const VERSION_PATTERN = /^\d{1,5}(?:\.\d{1,5}){0,3}$/;
@@ -90,6 +99,12 @@ function readDownloadUrl(value, file) {
     return parts && (parts[1] === file || parts[1] === encodeURIComponent(file)) ? value : null;
 }
 
+// The developers of the apps in other sources have their own repositories.
+function readReleaseUrl(value) {
+    if (!matches(value, RELEASE_PATTERN)) return null;
+    return value.split('/').some(part => /^(?:\.|%2e)+$/i.test(part)) ? null : value;
+}
+
 function needsSettings(settings) {
     if (settings === undefined || settings === null) return false;
     return !isObject(settings) || !Array.isArray(settings.fields)
@@ -116,9 +131,10 @@ function readCategories(catalog) {
 }
 
 // Returns null for a file that cannot be offered safely.
-function readEntry(app, asset, categoryIds) {
+function readEntry(app, asset, categoryIds, isOtherSource) {
     const repoUrl = readRepoUrl(app);
-    const url = readDownloadUrl(asset.browser_download_url, app.file);
+    const url = isOtherSource ? readReleaseUrl(asset.browser_download_url) : readDownloadUrl(asset.browser_download_url, app.file);
+    const iconPattern = isOtherSource ? PREVIEW_PATTERN : ICON_PATTERN;
     const digest = typeof asset.digest === 'string' && /^sha256:([0-9a-f]{64})$/.exec(asset.digest);
     const name = toText(app.name, 120);
     const size = asset.size;
@@ -136,7 +152,7 @@ function readEntry(app, asset, categoryIds) {
         variant: toText(app.variant, 120),
         repoUrl,
         added: matches(app.added, DATE_PATTERN) ? app.added : null,
-        icon: matches(asset.icon, ICON_PATTERN) && asset.icon.indexOf('..') === -1 ? asset.icon : null,
+        icon: matches(asset.icon, iconPattern) && asset.icon.indexOf('..') === -1 ? asset.icon : null,
         previewImage: matches(app.preview_image, PREVIEW_PATTERN) ? app.preview_image : null,
         version: toText(asset.package_version || app.version, 64) || null,
         requiredVersion: matches(requiredVersion, VERSION_PATTERN) ? requiredVersion : null,
@@ -214,6 +230,53 @@ function readSnapshot(snapshot) {
     return { time, categories, entries, skipped };
 }
 
+/**
+ * Reads a list in the format of catalog.json, which docs/catalog.md of the community packages describes. Here every app
+ * needs download_url, size and sha256.
+ */
+function readSources(list) {
+    if (!isObject(list) || list.schemaVersion !== 1 || !Array.isArray(list.apps)) throw invalid('The list of the other sources has an unknown format.');
+    const entries = new Map();
+    let skipped = 0;
+    list.apps.forEach(app => {
+        if (isObject(app) && app.adult === true) return;
+        const asset = isObject(app) && { browser_download_url: app.download_url, size: app.size, digest: `sha256:${app.sha256}`, icon: app.icon };
+        // Which categories there are is only known together with the community packages.
+        const entry = asset && matches(app.file, FILE_PATTERN) && !entries.has(app.file) ? readEntry(app, asset, [app.category], true) : null;
+        if (!entry) { skipped++; return; }
+        entry.updated = matches(app.updated, DATE_PATTERN) ? app.updated : null;
+        entries.set(entry.file, entry);
+    });
+    return { entries, skipped };
+}
+
+const keyOf = entry => entry.joins ? entry.joins.key : entry.group ? `group:${entry.group}` : `file:${entry.file}`;
+
+/**
+ * Adds the apps of the other sources to the community packages. An app that is in both is shown once: the community
+ * package stays, and packages for other versions of Tizen become variants of it.
+ */
+function mergeSources(snapshot, others) {
+    const entries = new Map(snapshot.entries);
+    const categoryIds = snapshot.categories.map(category => category.id);
+    const community = Array.from(snapshot.entries.values());
+    others.entries.forEach(other => {
+        const same = other.packageId ? community.filter(entry => entry.packageId === other.packageId) : [];
+        const twin = same.filter(entry => entry.requiredVersion === other.requiredVersion || entry.sha256 === other.sha256)[0];
+        if (twin) {
+            // Alone it needs no label, next to another package it does.
+            if (!twin.group && other.variant) entries.set(twin.file, Object.assign({}, twin, { variant: other.variant }));
+            return;
+        }
+        if (entries.has(other.file)) return;
+        const entry = Object.assign({}, other);
+        if (categoryIds.indexOf(entry.category) === -1) entry.category = OTHER_CATEGORY.id;
+        if (same[0]) entry.joins = { key: keyOf(same[0]), id: same[0].group || same[0].file, name: same[0].group || same[0].name };
+        entries.set(entry.file, entry);
+    });
+    return { time: snapshot.time, categories: snapshot.categories, entries };
+}
+
 // Envelope: base64 signature, a line break, and the signed bytes.
 function openSnapshot(raw, publicKey) {
     if (!Buffer.isBuffer(raw) || raw.length > MAX_SNAPSHOT_SIZE) throw invalid('The catalog is too large.');
@@ -285,7 +348,7 @@ function sortVariants(variants, tvVersion) {
 function groupEntries(entries) {
     const groups = new Map();
     entries.forEach(entry => {
-        const key = entry.group ? `group:${entry.group}` : `file:${entry.file}`;
+        const key = keyOf(entry);
         if (groups.has(key)) groups.get(key).push(entry);
         else groups.set(key, [entry]);
     });
@@ -295,10 +358,11 @@ function groupEntries(entries) {
 function toApp(group, tvVersion) {
     const variants = sortVariants(group, tvVersion);
     const main = variants[0];
+    const joins = variants.map(entry => entry.joins).filter(Boolean)[0] || null;
     const firstValue = key => variants.map(entry => entry[key]).filter(Boolean)[0] || null;
     return {
-        id: main.group || main.file,
-        name: main.group || main.name,
+        id: joins ? joins.id : main.group || main.file,
+        name: joins ? joins.name : main.group || main.name,
         description: main.description,
         category: main.category,
         repoUrl: main.repoUrl,
@@ -344,6 +408,7 @@ function makeDirectory(directory) {
 /**
  * @param {Object} options
  * @param {Function} options.request utils/HttpClient.js
+ * @param {Function} [options.secureRequest] The same with a checked certificate. Without it there are no other sources and no backup.
  * @param {string} [options.cacheDir] Folder for the last verified snapshot. Nothing is stored without it.
  * @param {Function} [options.now] Returns the current time in milliseconds.
  * @param {Function} [options.log] Called with (level, message).
@@ -351,6 +416,7 @@ function makeDirectory(directory) {
  */
 function createMarketplace(options) {
     const request = options.request;
+    const secureRequest = options.secureRequest;
     const now = options.now || Date.now;
     const log = options.log || (() => {});
     const publicKey = options.publicKey || MARKETPLACE_PUBLIC_KEY;
@@ -438,7 +504,54 @@ function createMarketplace(options) {
     const isRecent = (time, interval) => now() >= time && now() - time < interval;
     const isServable = () => Boolean(accepted) && !describeAgeProblem(accepted.time, now());
 
+    /** Keeps what `load` returns. A failure never rejects, the last value stays. */
+    function hold(name, load) {
+        let value = null;
+        let triedAt = -Infinity;
+        let worked = false;
+        let running = null;
+        return () => {
+            if (!secureRequest) return Promise.resolve(null);
+            if (running) return running;
+            if (isRecent(triedAt, worked ? REFETCH_INTERVAL : RETRY_INTERVAL)) return Promise.resolve(value);
+            running = load().then(result => { value = result; worked = true; }, error => {
+                worked = false;
+                log('WARNING', `${name} could not be read: ${error.message}`);
+            }).then(() => {
+                triedAt = now();
+                running = null;
+                return value;
+            });
+            return running;
+        };
+    }
+
+    async function fetchFromProject(url, timeout) {
+        const response = await secureRequest(url, timeout, MAX_SNAPSHOT_SIZE);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.buffer();
+    }
+
+    const getOtherSources = hold('The other sources of the marketplace', async () => {
+        const sources = readSources(JSON.parse((await fetchFromProject(SOURCES_URL, SOURCES_TIMEOUT)).toString('utf8')));
+        if (sources.skipped) log('WARNING', `${sources.skipped} apps of other sources were left out because their data is not valid.`);
+        return sources;
+    });
+
+    // While its server is down the snapshot can get older than 7 days. The signature and the hashes still protect it.
+    const getBackup = hold('The backup of the marketplace catalog', async () => {
+        const backup = openSnapshot(await fetchFromProject(BACKUP_URL, SNAPSHOT_TIMEOUT), publicKey);
+        if (backup.time - now() > MAX_FUTURE) throw invalid(describeAgeProblem(backup.time, now()));
+        return backup;
+    });
+
     async function getSnapshot(refresh) {
+        const others = getOtherSources();
+        const snapshot = await getCommunityPackages(refresh);
+        return mergeSources(snapshot, await others || { entries: new Map() });
+    }
+
+    async function getCommunityPackages(refresh) {
         loadCache();
         const canWait = isServable() && !refresh;
         const isHeld = isRecent(fetchedAt, REFETCH_INTERVAL)
@@ -447,6 +560,8 @@ function createMarketplace(options) {
             || canWait && isRecent(unreachableAt, RETRY_INTERVAL);
         if (pending || !isHeld) await update();
         if (isServable()) return accepted;
+        const backup = await getBackup();
+        if (backup) return accepted && accepted.time > backup.time && accepted.time - now() <= MAX_FUTURE ? accepted : backup;
         throw lastFailure || invalid(accepted ? describeAgeProblem(accepted.time, now()) : 'There is no catalog.');
     }
 
@@ -491,7 +606,7 @@ function createMarketplace(options) {
         }
         const name = entry.group || entry.name;
         let siblings = 0;
-        snapshot.entries.forEach(other => { if (entry.group && other.group === entry.group) siblings++; });
+        snapshot.entries.forEach(other => { if (keyOf(other) === keyOf(entry)) siblings++; });
         return {
             file: entry.file,
             name,
@@ -535,5 +650,8 @@ function createMarketplace(options) {
 
 module.exports = {
     createMarketplace,
+    openSnapshot,
+    readSources,
+    SNAPSHOT_URL,
     isTooNew
 };

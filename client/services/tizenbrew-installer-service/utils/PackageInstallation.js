@@ -106,6 +106,7 @@ function parsePackage(buffer) {
                             isWgt,
                             name: [].concat(names).map(readName).filter(Boolean)[0] || null,
                             version: toText(root.$ && root.$.version, 40) || null,
+                            requiredVersion: toText(isWgt ? root['tizen:application'][0].$.required_version : root.$['api-version'], 20) || null,
                             privileges: readPrivileges(root, isWgt)
                         };
                     });

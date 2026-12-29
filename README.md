@@ -82,6 +82,8 @@ TizenBrew, any Tizen app published on GitHub, or the `.wgt` and `.tpk` files you
 
 The program checks the signature of the catalog and the SHA-256 of every package before it installs anything. App catalog by [Apps2Samsung community packages](https://github.com/Apps2Samsung/tizen-community-packages), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
+The [marketplace](marketplace) folder keeps a daily copy of that catalog in case its server goes down, and the list of our other sources. To suggest an app, add a [small JSON file](marketplace/README.md#add-an-app-from-github).
+
 ### Share your apps, or keep them for later
 
 **Create a bundle** puts apps from your favorites, your TV or GitHub in a small `.tbapps` file, and **Open a file** installs the ones you choose. **Copy the link** does the same without a file: the link opens on a computer where the program is running. In **My apps** you can save the list of the TV the same way, for after a reset or for a new TV. The file holds names and addresses, not the apps, so keep the `.wgt` or `.tpk` files that you installed by hand.

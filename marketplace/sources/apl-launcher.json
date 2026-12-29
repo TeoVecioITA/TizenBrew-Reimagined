@@ -1,0 +1,14 @@
+{
+    "type": "github",
+    "repo": "Knikt/APL-Launcher",
+    "name": "APL Launcher",
+    "description": "Apple TV style home screen. Without root it opens like any other app. On a rooted TV with Vetro it can also replace the Home screen and add a Control Center.",
+    "category": "home",
+    "added": "2026-11-05",
+    "icon": "https://raw.githubusercontent.com/Knikt/APL-Launcher/main/launcher/icon.png",
+    "flags": ["self-updating"],
+    "files": [
+        { "asset": "apl-launcher-full-v*.wgt", "variant": "Tizen 7 and newer (full package)" },
+        { "asset": "apl-launcher-v*.wgt", "variant": "Tizen 6 (launcher alone)" }
+    ]
+}

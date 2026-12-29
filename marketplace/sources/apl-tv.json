@@ -1,0 +1,14 @@
+{
+    "type": "github",
+    "repo": "Knikt/APL-TV",
+    "name": "APL TV",
+    "description": "Apple TV style player for the sources you add: M3U playlists, Xtream accounts, Stalker portals, Plex, Jellyfin, Emby and Stremio addons. It comes with no channels. Free, with an optional Supporter plan.",
+    "category": "iptv",
+    "added": "2026-12-10",
+    "icon": "https://raw.githubusercontent.com/Knikt/APL-TV/main/app/icon-square.png",
+    "flags": ["self-updating", "freemium"],
+    "files": [
+        { "asset": "apl-tv.wgt", "variant": "Tizen 6 and newer" },
+        { "asset": "apl-tv-tizen4.wgt", "variant": "Tizen 4 to 5.5 (TVs of 2018 to 2020)" }
+    ]
+}

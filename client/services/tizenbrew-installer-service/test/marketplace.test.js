@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { createMarketplace, isTooNew } = require('../utils/Marketplace.js');
+const { createMarketplace, isTooNew, openSnapshot, readSources } = require('../utils/Marketplace.js');
 const { MARKETPLACE_PUBLIC_KEY, MARKETPLACE_KEY_FINGERPRINT } = require('../utils/marketplaceKey.js');
 
 const MINUTE = 60 * 1000;
@@ -87,6 +87,7 @@ function setup(options) {
     };
     world.create = () => createMarketplace({
         request: world.request,
+        secureRequest: world.secureRequest,
         cacheDir: world.cacheDir,
         now: () => world.time,
         log: (level, message) => world.logs.push(`${level} ${message}`),
@@ -434,4 +435,123 @@ test('compares Tizen versions as numbers', () => {
     assert.strictEqual(isTooNew('9.0', null), false);
     assert.strictEqual(isTooNew(null, '6.0'), false);
     assert.strictEqual(isTooNew('9.0', 'unknown'), false);
+});
+
+const PROJECT = 'https://raw.githubusercontent.com/TeoVecioITA/TizenBrew-Reimagined/main/marketplace/';
+const PLAYER = { file: 'Player.wgt', name: 'Player', variant: 'Player', asset: { package_id: 'PlayerTV01', required_version: '6.0' } };
+const other = values => Object.assign({
+    file: 'player.wgt', name: 'Player', description: 'From its own project.', category: 'media', group: 'Player', variant: 'Tizen 6 and newer', repo: 'maker/player', host: 'github',
+    version: '2.0.0', package_id: 'PlayerTV01', required_version: '6.0', added: '2026-12-01', updated: '2026-12-20', icon: 'https://example.com/a.png',
+    download_url: 'https://github.com/maker/player/releases/download/v2.0.0/player.wgt', size: 10, sha256: 'a'.repeat(64)
+}, values);
+
+// The answers of the project folder on GitHub. What is missing answers with 404.
+function withProject(options, project) {
+    const calls = [];
+    const world = setup(Object.assign({
+        secureRequest: async url => {
+            calls.push(url.replace(PROJECT, ''));
+            const answer = project[url.replace(PROJECT, '')];
+            if (answer instanceof Error) throw answer;
+            return answer === undefined ? { ok: false, status: 404 } : { ok: true, status: 200, buffer: async () => answer };
+        }
+    }, options));
+    return Object.assign(world, { project, projectCalls: calls });
+}
+const sourcesOf = apps => Buffer.from(JSON.stringify({ schemaVersion: 1, apps }));
+
+test('adds the apps of other sources and shows an app that is in both once', async () => {
+    const old = other({ file: 'player-old.wgt', variant: 'Tizen 4 to 5.5', required_version: '4.0', download_url: 'https://github.com/maker/player/releases/download/v2.0.0/player-old.wgt', sha256: 'b'.repeat(64) });
+    const alone = other({ file: 'alone.wgt', name: 'Alone', group: null, package_id: 'AloneTV001', category: 'unknown' });
+    const world = withProject({ body: sign(snapshot([PLAYER])) }, { 'catalog.json': sourcesOf([other(), old, alone]) });
+    const { apps } = await world.market.getCatalog({ tvVersion: '9.0' });
+    assert.deepStrictEqual(apps.map(app => [app.id, app.category, app.variants.map(variant => [variant.file, variant.label])]), [
+        ['alone.wgt', 'other', [['alone.wgt', 'Tizen 6 and newer']]],
+        ['Player.wgt', 'games', [['Player.wgt', 'Tizen 6 and newer'], ['player-old.wgt', 'Tizen 4 to 5.5']]]
+    ]);
+    const older = (await world.market.getCatalog({ tvVersion: '5.0' })).apps[1];
+    assert.strictEqual(older.id, 'Player.wgt');
+    assert.strictEqual(older.variants[0].file, 'player-old.wgt');
+    const target = await world.market.resolveFile('player-old.wgt');
+    assert.strictEqual(target.label, 'Player - Tizen 4 to 5.5');
+    assert.strictEqual(target.url, old.download_url);
+    await assert.rejects(world.market.resolveFile('player.wgt'), code('MARKET_FILE_UNKNOWN'));
+    assert.strictEqual((await world.market.listPackages()).filter(item => item.packageId === 'PlayerTV01').length, 2);
+    assert.deepStrictEqual(world.projectCalls, ['catalog.json']);
+});
+
+test('shows the packages of another source together when the community has none', async () => {
+    const old = other({ file: 'player-old.wgt', variant: 'Tizen 4 to 5.5', required_version: '4.0', sha256: 'b'.repeat(64) });
+    const { apps } = await withProject({}, { 'catalog.json': sourcesOf([other(), old]) }).market.getCatalog();
+    assert.deepStrictEqual(apps.map(app => [app.id, app.variants.length]), [['Game.wgt', 1], ['Player', 2]]);
+});
+
+test('leaves out files of other sources with unsafe addresses or hashes', () => {
+    const urls = [
+        'https://example.com/player.wgt', 'http://github.com/maker/player/releases/download/v2/player.wgt', 'https://github.com/maker/player/raw/main/player.wgt',
+        'https://github.com/maker/player/releases/download/../player.wgt', 'https://github.com/maker/player/releases/download/%2e%2e/player.wgt',
+        'https://github.com@example.com/maker/player/releases/download/v2/player.wgt', 'https://github.com/maker/player/releases/download/v2/player.exe', undefined
+    ];
+    const bad = urls.map((download_url, index) => other({ file: `u${index}.wgt`, download_url }))
+        .concat(other({ file: 'h.wgt', sha256: 'abc' }), other({ file: 's.wgt', size: 0 }), other({ file: '../x.wgt' }), null, 'text');
+    const { entries, skipped } = readSources({ schemaVersion: 1, apps: bad.concat(other(), other({ file: 'adult.wgt', adult: true })) });
+    assert.deepStrictEqual(Array.from(entries.keys()), ['player.wgt']);
+    assert.strictEqual(skipped, bad.length);
+    [null, [], {}, { schemaVersion: 2, apps: [] }].forEach(list => assert.throws(() => readSources(list), code('MARKET_INVALID')));
+});
+
+test('works without the other sources', async () => {
+    for (const answer of [undefined, offline(), Buffer.from('<html>'), Buffer.from('{}')]) {
+        const result = await withProject({}, { 'catalog.json': answer }).market.getCatalog();
+        assert.deepStrictEqual(result.apps.map(app => app.id), ['Game.wgt']);
+        assert.strictEqual(result.stale, false);
+    }
+});
+
+test('uses the backup of the project when the source is down, however old it is', async () => {
+    const backup = sign(snapshot([{ file: 'Saved.wgt', name: 'Saved' }], { time: START - 60 * DAY }));
+    for (const body of [offline(), 503, Buffer.from('<html>'), sign(snapshot(SIMPLE, { time: START - 90 * DAY }))]) {
+        const world = withProject({ body }, { 'backup/tizen-community.json.signed': backup, 'catalog.json': sourcesOf([other()]) });
+        const result = await world.market.getCatalog();
+        assert.deepStrictEqual(result.apps.map(app => app.name), ['Player', 'Saved']);
+        assert.strictEqual(result.stale, true);
+        assert.strictEqual(result.generatedAt, new Date(START - 60 * DAY).toISOString());
+        assert.strictEqual((await world.market.resolveFile('Saved.wgt')).name, 'Saved');
+    }
+});
+
+test('goes back to the source when it answers again', async () => {
+    const world = withProject({ body: offline() }, { 'backup/tizen-community.json.signed': sign(snapshot([{ file: 'Saved.wgt' }], { time: START - 10 * DAY })) });
+    assert.strictEqual((await world.market.getCatalog()).stale, true);
+    world.body = sign(snapshot(SIMPLE));
+    world.time += 2 * MINUTE;
+    const result = await world.market.getCatalog();
+    assert.deepStrictEqual([result.stale, result.apps[0].id], [false, 'Game.wgt']);
+});
+
+test('refuses a changed backup and does not ask for one it does not need', async () => {
+    const changed = sign(snapshot(SIMPLE), createKey().privateKey);
+    const future = sign(snapshot(SIMPLE, { time: START + DAY }));
+    for (const backup of [changed, future, undefined, offline()]) {
+        await assert.rejects(withProject({ body: offline() }, { 'backup/tizen-community.json.signed': backup }).market.getCatalog(), code('MARKET_UNAVAILABLE'));
+    }
+    const world = withProject({}, {});
+    await world.market.getCatalog();
+    assert.deepStrictEqual(world.projectCalls, ['catalog.json']);
+});
+
+test('the marketplace folder of the project is valid', () => {
+    const folder = path.join(__dirname, '..', '..', '..', '..', 'marketplace');
+    const backup = openSnapshot(fs.readFileSync(path.join(folder, 'backup', 'tizen-community.json.signed')), MARKETPLACE_PUBLIC_KEY);
+    assert.ok(backup.entries.size > 100);
+    const list = JSON.parse(fs.readFileSync(path.join(folder, 'catalog.json'), 'utf8'));
+    assert.strictEqual(readSources(list).skipped, 0);
+    fs.readdirSync(path.join(folder, 'sources')).forEach(file => JSON.parse(fs.readFileSync(path.join(folder, 'sources', file), 'utf8')));
+    const { findAsset, nameFile } = require(path.join(folder, 'build.js'));
+    assert.strictEqual(nameFile('app', 'app-full-v*.wgt'), 'app-full.wgt');
+    assert.strictEqual(nameFile('app', 'Player_*.wgt'), 'app-Player.wgt');
+    const release = { tag_name: 'v2', assets: ['app-v2.wgt', 'app-full-v2.wgt', 'app-v2-android.apk'].map(name => ({ name })) };
+    assert.strictEqual(findAsset(release, 'app-v*.wgt').name, 'app-v2.wgt');
+    assert.throws(() => findAsset(release, 'app-*.wgt'), /2 files/);
+    assert.throws(() => findAsset(release, 'other.wgt'), /no files/);
 });

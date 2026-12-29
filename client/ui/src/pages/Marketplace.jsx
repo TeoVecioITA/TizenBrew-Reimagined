@@ -33,6 +33,7 @@ const hidden = [
     { id: 'closed', flags: ['closed-source'], Icon: LockClosedIcon }
 ];
 const sourceUrl = 'https://github.com/Apps2Samsung/tizen-community-packages';
+const otherSourcesUrl = 'https://github.com/TeoVecioITA/TizenBrew-Reimagined/tree/main/marketplace';
 const licenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0/';
 
 const notices = [
@@ -118,7 +119,7 @@ function Credit({ generatedAt }) {
     return (
         <footer className="market-credit">
             <p lang="en">
-                App catalog by <ExternalLink href={sourceUrl}>Apps2Samsung community packages</ExternalLink>, <ExternalLink href={licenseUrl}>CC BY-SA 4.0</ExternalLink>
+                App catalog by <ExternalLink href={sourceUrl}>Apps2Samsung community packages</ExternalLink>, <ExternalLink href={licenseUrl}>CC BY-SA 4.0</ExternalLink>, and <ExternalLink href={otherSourcesUrl}>other sources</ExternalLink>
             </p>
             {date && <p>{t('market.updated', { date })}</p>}
         </footer>
