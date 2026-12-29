@@ -100,7 +100,14 @@
         "openInstaller": "Mở trang cài đặt",
         "title": "Hướng dẫn TizenBrew",
         "intro": "Cách đơn giản để đưa TizenBrew lên TV Samsung của bạn, từng bước nhỏ một, dành cho người mới.",
-        "credit": "Hướng dẫn của Teoz",
+        "page": {
+            "hello": "Xin chào, tôi là Teoz",
+            "why": "Nếu bạn chưa quen với kiểu cài đặt này, nó có thể gây rối. Các bước rõ ràng giúp ít sai sót hơn.",
+            "installation": "Cài đặt, từng bước một",
+            "done": "Tôi đã làm xong bước này",
+            "final": "Bước cuối, không bắt buộc nhưng nên làm",
+            "end": "Vậy là xong. Hy vọng hướng dẫn này giúp ích cho bạn."
+        },
         "original": "Hướng dẫn gốc trên Notion",
         "discord": "Discord chính thức",
         "facts": {
@@ -119,15 +126,10 @@
         },
         "navigation": "Các bước hướng dẫn",
         "progress": "Đã xong {{done}}/{{total}} bước",
-        "stepLabel": "Bước {{current}}/{{total}}",
         "stepOpenLabel": "Bước {{number}}: {{title}}",
         "stepDoneLabel": "Bước {{number}}: {{title}}, đã xong",
         "optional": "Không bắt buộc",
         "restartGuide": "Làm lại hướng dẫn từ đầu",
-        "previous": "Quay lại",
-        "next": "Xong, bước tiếp",
-        "finish": "Xong, về trình cài đặt",
-        "skipOptional": "Bỏ qua bước này",
         "copy": "Sao chép",
         "copyValue": "Sao chép {{value}}",
         "copied": "Đã sao chép",
@@ -136,7 +138,6 @@
         "ipMap": {
             "title": "Hai địa chỉ, đừng nhầm lẫn",
             "goesTo": "nhập vào",
-            "now": "Bạn cần địa chỉ này bây giờ",
             "note": "Đây chỉ là ví dụ: địa chỉ của bạn sẽ khác.",
             "pc": {
                 "from": "IP của máy tính",

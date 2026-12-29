@@ -100,7 +100,14 @@
         "openInstaller": "Kurulum sayfasını aç",
         "title": "TizenBrew Rehberi",
         "intro": "TizenBrew'u Samsung TV'nize kurmanın kolay yolu: her seferinde küçük bir adım.",
-        "credit": "Rehberi hazırlayan: Teoz",
+        "page": {
+            "hello": "Merhaba, ben Teoz",
+            "why": "Bu tür kurulumlara alışık değilseniz kafa karıştırıcı olabilir. Adımlar net olunca daha az hata yapılır.",
+            "installation": "Adım adım kurulum",
+            "done": "Bu adımı tamamladım",
+            "final": "Son adım, isteğe bağlı ama önerilir",
+            "end": "Hepsi bu kadar. Umarım işinize yarar."
+        },
         "original": "Notion'daki özgün rehber",
         "discord": "Resmi Discord",
         "facts": {
@@ -119,15 +126,10 @@
         },
         "navigation": "Rehber adımları",
         "progress": "{{total}} adımdan {{done}} tanesi tamamlandı",
-        "stepLabel": "Adım {{current}} / {{total}}",
         "stepOpenLabel": "Adım {{number}}: {{title}}",
         "stepDoneLabel": "Adım {{number}}: {{title}}, tamamlandı",
         "optional": "İsteğe bağlı",
         "restartGuide": "Rehbere baştan başla",
-        "previous": "Geri",
-        "next": "Tamam, sonraki adım",
-        "finish": "Tamam, kurulum programına dön",
-        "skipOptional": "Bu adımı atla",
         "copy": "Kopyala",
         "copyValue": "Kopyala: {{value}}",
         "copied": "Kopyalandı",
@@ -136,7 +138,6 @@
         "ipMap": {
             "title": "İki adres var, karıştırmayın",
             "goesTo": "şuraya yazılır:",
-            "now": "Şimdi bu gerekli",
             "note": "Bunlar örnektir: sizinkiler farklı olacak.",
             "pc": {
                 "from": "Bilgisayarın IP'si",

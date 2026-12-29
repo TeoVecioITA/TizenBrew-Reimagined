@@ -5,11 +5,9 @@ import { STEPS } from './steps.js';
 
 export default function StepList({ step, done, onSelect, onHelp, onReset }) {
     const { t } = useTranslation();
-    const percent = Math.round((done.length / STEPS.length) * 100);
     return (
         <nav className="guide-sidebar" aria-label={t('setupGuide.navigation')}>
             <p className="guide-progress-copy">{t('setupGuide.progress', { done: done.length, total: STEPS.length })}</p>
-            <div className="guide-progress-track" aria-hidden="true"><span style={{ width: `${percent}%` }} /></div>
             <ol className="guide-steps">
                 {STEPS.map(({ key, optional }, index) => {
                     const isDone = done.indexOf(key) !== -1;

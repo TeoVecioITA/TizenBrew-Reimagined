@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { GuideButton, GuideLink, ReadingStop } from './focus.jsx';
 import CopyValue from './CopyValue.jsx';
-import GuideVisual from './GuideVisual.jsx';
+import GuidePictures from './GuidePictures.jsx';
 import { LINKS, TROUBLES } from './steps.js';
 
 export default function Troubleshooting({ open, onToggle }) {
@@ -10,7 +10,7 @@ export default function Troubleshooting({ open, onToggle }) {
     return (
         <section className="guide-help" aria-labelledby="guide-help-title">
             <ReadingStop as="h2" id="guide-help-title" focusKey="guide-help" domFocus={true}>{t('setupGuide.troubleshooting.title')}</ReadingStop>
-            {TROUBLES.map(({ id, raw, copy, visual }) => {
+            {TROUBLES.map(({ id, raw, copy, photos, visual }) => {
                 const isOpen = open === id;
                 const base = `setupGuide.troubleshooting.${id}`;
                 return (
@@ -34,7 +34,7 @@ export default function Troubleshooting({ open, onToggle }) {
                                         {raw && <code className="guide-raw">{raw}</code>}
                                         <p>{t(`${base}.cause`)}</p>
                                         <ol>{[].concat(t(`${base}.fixes`, { returnObjects: true })).map((fix, index) => <li key={index}>{fix}</li>)}</ol>
-                                        {visual && <GuideVisual name={visual} />}
+                                        <GuidePictures photos={photos} visual={visual} />
                                     </ReadingStop>
                                     {copy && <CopyValue value={copy} />}
                                 </>

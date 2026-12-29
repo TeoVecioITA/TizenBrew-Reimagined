@@ -1,13 +1,3 @@
-import {
-    ArrowDownTrayIcon,
-    ArrowUturnLeftIcon,
-    ComputerDesktopIcon,
-    LinkIcon,
-    PowerIcon,
-    PuzzlePieceIcon,
-    TvIcon,
-} from '@heroicons/react/24/outline';
-
 export const LINKS = {
     notion: 'https://app.notion.com/p/TizenBrew-Guide-30437864d8618033bb03e818e894fd5c',
     discord: 'https://discord.gg/m2P7v8Y2qR',
@@ -19,12 +9,11 @@ export const EXAMPLE_IP = { pc: '192.168.1.20', tv: '192.168.1.25', local: '127.
 export const MOONLIGHT_REPO = 'OneLiberty/moonlight-chrome-tizen';
 export const TIZENTUBE_MODULE = '@foxreis/tizentube';
 
-// Texts live in setupGuide.steps.<key>.actions.<id>. `ipMap` highlights the address the step needs.
+// Texts live in setupGuide.steps.<key>.actions.<id>. `photos` are the names of the pictures in src/assets/guide,
+// and `visual` is the drawing that takes their place until they exist.
 export const STEPS = [
     {
         key: 'prepare',
-        icon: ComputerDesktopIcon,
-        ipMap: 'both',
         actions: [
             { id: 'sameNetwork' },
             { id: 'ipv4', pcAddress: true },
@@ -33,30 +22,25 @@ export const STEPS = [
     },
     {
         key: 'developerMode',
-        icon: TvIcon,
-        ipMap: 'pc',
         actions: [
-            { id: 'openApps', visual: 'apps' },
-            { id: 'enterCode', visual: 'code' },
+            { id: 'openApps', photos: ['home', 'app-settings'], visual: 'apps' },
+            { id: 'enterCode', photos: ['remote', 'keypad'], visual: 'code' },
             { id: 'turnOn' },
-            { id: 'hostIp', visual: 'hostPc', pcAddress: true },
+            { id: 'hostIp', photos: ['host-pc'], visual: 'hostPc', pcAddress: true },
         ],
         help: [],
     },
     {
         key: 'restart',
-        icon: PowerIcon,
         actions: [
-            { id: 'tvIp', visual: 'tvNetwork' },
-            { id: 'holdPower', visual: 'power' },
-            { id: 'wait', tvFinder: true },
+            { id: 'tvIp', photos: ['network', 'tv-ip'], visual: 'tvNetwork' },
+            { id: 'holdPower', photos: ['power', 'logo'], visual: 'power' },
+            { id: 'wait' },
         ],
         help: [],
     },
     {
         key: 'connect',
-        icon: LinkIcon,
-        ipMap: 'tv',
         actions: [
             { id: 'openPage', openInstaller: true },
             { id: 'enterIp', visual: 'connect', tvFinder: true },
@@ -66,19 +50,17 @@ export const STEPS = [
     },
     {
         key: 'install',
-        icon: ArrowDownTrayIcon,
         actions: [
             { id: 'installer', openInstaller: true },
             { id: 'signIn', visual: 'signIn' },
             { id: 'again', visual: 'order' },
-            { id: 'tizenbrew' },
+            { id: 'tizenbrew', photos: ['tizenbrew'] },
         ],
         tips: [{ id: 'sameComputer', warn: true }],
         help: ['blackPage', 'certificate', 'disconnected'],
     },
     {
         key: 'extras',
-        icon: PuzzlePieceIcon,
         optional: true,
         actions: [
             { id: 'repository', visual: 'github', copy: MOONLIGHT_REPO, openInstaller: true },
@@ -89,13 +71,12 @@ export const STEPS = [
     },
     {
         key: 'restore',
-        icon: ArrowUturnLeftIcon,
         optional: true,
         actions: [
             { id: 'reopen' },
-            { id: 'localIp', visual: 'hostLocal', copy: EXAMPLE_IP.local },
+            { id: 'localIp', photos: ['host-local'], visual: 'hostLocal', copy: EXAMPLE_IP.local },
             { id: 'restart', finalCheck: true },
-            { id: 'open' },
+            { id: 'open', photos: ['tizentube'] },
         ],
         tips: [{ id: 'rtl' }, { id: 'later', warn: true }],
         help: ['shortcut'],
@@ -107,7 +88,7 @@ export const TROUBLES = [
     { id: 'disconnected' },
     { id: 'systemUpdate' },
     { id: 'blackPage' },
-    { id: 'shortcut', visual: 'modules', copy: TIZENTUBE_MODULE },
+    { id: 'shortcut', photos: ['modules'], visual: 'modules', copy: TIZENTUBE_MODULE },
     { id: 'certificate', raw: 'install failed[118, -11], reason: Author certificate not match' },
 ];
 

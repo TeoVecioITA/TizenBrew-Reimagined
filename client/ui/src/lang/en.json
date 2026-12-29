@@ -100,7 +100,14 @@
         "openInstaller": "Open the installer page",
         "title": "TizenBrew Guide",
         "intro": "A beginner-friendly way to put TizenBrew on your Samsung TV, one small step at a time.",
-        "credit": "Guide by Teoz",
+        "page": {
+            "hello": "Hello, I'm Teoz",
+            "why": "If you are not used to this kind of setup, it can be confusing. Clear steps usually mean fewer mistakes.",
+            "installation": "Installation, step by step",
+            "done": "I've done this step",
+            "final": "Final step, optional but recommended",
+            "end": "That's it. I hope this helps."
+        },
         "original": "Original guide on Notion",
         "discord": "Official Discord",
         "facts": {
@@ -119,15 +126,10 @@
         },
         "navigation": "Guide steps",
         "progress": "{{done}} of {{total}} steps done",
-        "stepLabel": "Step {{current}} of {{total}}",
         "stepOpenLabel": "Step {{number}}: {{title}}",
         "stepDoneLabel": "Step {{number}}: {{title}}, done",
         "optional": "Optional",
         "restartGuide": "Start the guide again",
-        "previous": "Previous",
-        "next": "Done, next step",
-        "finish": "Done, back to installer",
-        "skipOptional": "Skip this step",
         "copy": "Copy",
         "copyValue": "Copy {{value}}",
         "copied": "Copied",
@@ -136,7 +138,6 @@
         "ipMap": {
             "title": "Two addresses, don't swap them",
             "goesTo": "goes to",
-            "now": "You need this one now",
             "note": "These are examples: yours will be different.",
             "pc": {
                 "from": "Computer's IP",

@@ -59,7 +59,7 @@
 .find-status > svg { width: 18px; height: 18px; flex: 0 0 auto; margin-right: 10px; color: #7dd3fc; }
 .find-status p { min-width: 0; flex: 1 1 auto; margin: 0; }
 .find-spinner { animation: orbit 1.6s linear infinite; }
-.guide-card .find-pc, .guide-card .find-tvs { margin-top: 14px; }
+.guide-step .find-pc, .guide-step .find-tvs { margin-top: 14px; }
 
 @media (max-width: 480px) {
     .find-tv { flex-wrap: wrap; }

@@ -100,7 +100,14 @@
         "openInstaller": "Abrir a página do instalador",
         "title": "Guia TizenBrew",
         "intro": "Uma forma simples de colocar o TizenBrew na sua TV Samsung, um pequeno passo de cada vez.",
-        "credit": "Guia de Teoz",
+        "page": {
+            "hello": "Olá, sou o Teoz",
+            "why": "Se não tem o hábito de fazer este tipo de instalação, ela pode confundir. Com passos claros há menos erros.",
+            "installation": "Instalação, passo a passo",
+            "done": "Já fiz este passo",
+            "final": "Último passo, opcional, mas recomendado",
+            "end": "É tudo. Espero que ajude."
+        },
         "original": "Guia original no Notion",
         "discord": "Discord oficial",
         "facts": {
@@ -119,15 +126,10 @@
         },
         "navigation": "Passos do guia",
         "progress": "{{done}} de {{total}} passos feitos",
-        "stepLabel": "Passo {{current}} de {{total}}",
         "stepOpenLabel": "Passo {{number}}: {{title}}",
         "stepDoneLabel": "Passo {{number}}: {{title}}, feito",
         "optional": "Opcional",
         "restartGuide": "Começar o guia de novo",
-        "previous": "Anterior",
-        "next": "Feito, avançar",
-        "finish": "Feito, voltar ao instalador",
-        "skipOptional": "Pular este passo",
         "copy": "Copiar",
         "copyValue": "Copiar {{value}}",
         "copied": "Copiado",
@@ -136,7 +138,6 @@
         "ipMap": {
             "title": "Dois endereços, não os troque",
             "goesTo": "vai para",
-            "now": "Agora precisa deste",
             "note": "São exemplos: os seus serão diferentes.",
             "pc": {
                 "from": "IP do computador",

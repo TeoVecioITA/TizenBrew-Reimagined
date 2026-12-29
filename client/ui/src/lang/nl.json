@@ -100,7 +100,14 @@
         "openInstaller": "De installatiepagina openen",
         "title": "TizenBrew-gids",
         "intro": "Zet TizenBrew op je Samsung-tv, stap voor stap. Ook als je dit nog nooit hebt gedaan.",
-        "credit": "Gids door Teoz",
+        "page": {
+            "hello": "Hallo, ik ben Teoz",
+            "why": "Als je zoiets nog nooit hebt gedaan, kan het verwarrend zijn. Met duidelijke stappen gaat er minder mis.",
+            "installation": "Installatie, stap voor stap",
+            "done": "Deze stap is klaar",
+            "final": "Laatste stap, optioneel maar aanbevolen",
+            "end": "Dat is alles. Ik hoop dat je er iets aan hebt."
+        },
         "original": "Originele gids op Notion",
         "discord": "Officiële Discord",
         "facts": {
@@ -119,15 +126,10 @@
         },
         "navigation": "Stappen van de gids",
         "progress": "{{done}} van {{total}} stappen klaar",
-        "stepLabel": "Stap {{current}} van {{total}}",
         "stepOpenLabel": "Stap {{number}}: {{title}}",
         "stepDoneLabel": "Stap {{number}}: {{title}}, klaar",
         "optional": "Optioneel",
         "restartGuide": "De gids opnieuw beginnen",
-        "previous": "Vorige",
-        "next": "Klaar, volgende stap",
-        "finish": "Klaar, terug naar het installatieprogramma",
-        "skipOptional": "Deze stap overslaan",
         "copy": "Kopiëren",
         "copyValue": "{{value}} kopiëren",
         "copied": "Gekopieerd",
@@ -136,7 +138,6 @@
         "ipMap": {
             "title": "Twee adressen, niet verwisselen",
             "goesTo": "gaat naar",
-            "now": "Deze heb je nu nodig",
             "note": "Dit zijn voorbeelden: die van jou zijn anders.",
             "pc": {
                 "from": "IP van de computer",

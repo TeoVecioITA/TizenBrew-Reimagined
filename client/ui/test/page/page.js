@@ -152,6 +152,19 @@ test('the page works in a browser', async t => {
         assert.deepEqual((await browser.run(inspect)).names, []);
     });
 
+    await step('the guide remembers the step and what is done', async () => {
+        await browser.open(address('guide'));
+        await browser.run(() => document.querySelectorAll('.guide-step-link')[2].click());
+        await browser.until(() => /^3/.test(document.querySelector('.guide-step-link.is-current').innerText));
+        await browser.run(() => document.querySelector('#guide-step-restart .guide-check').click());
+        await browser.until(() => document.querySelectorAll('.guide-step-link.is-done').length === 1);
+        await browser.open(address('guide'));
+        await browser.until(() => {
+            const top = document.getElementById('guide-step-restart').getBoundingClientRect().top;
+            return top > 0 && top < 200 && !!document.querySelector('#guide-step-restart .guide-check.is-checked');
+        });
+    });
+
     await step('fills in the issue on GitHub', async () => {
         await browser.open(address('desktop'));
         await browser.until(() => {

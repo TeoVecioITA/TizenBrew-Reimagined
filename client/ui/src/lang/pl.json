@@ -102,7 +102,14 @@
         "openInstaller": "Otwórz stronę instalatora",
         "title": "Poradnik TizenBrew",
         "intro": "Prosty sposób na TizenBrew na telewizorze Samsung, krok po kroku.",
-        "credit": "Poradnik: Teoz",
+        "page": {
+            "hello": "Cześć, jestem Teoz",
+            "why": "Jeśli to dla Ciebie nowość, łatwo się pogubić. Jasne kroki to mniej pomyłek.",
+            "installation": "Instalacja krok po kroku",
+            "done": "Ten krok mam za sobą",
+            "final": "Ostatni krok, opcjonalny, ale zalecany",
+            "end": "To wszystko. Mam nadzieję, że to pomoże."
+        },
         "original": "Oryginalny poradnik w Notion",
         "discord": "Oficjalny Discord",
         "facts": {
@@ -121,15 +128,10 @@
         },
         "navigation": "Kroki poradnika",
         "progress": "Zrobione kroki: {{done}} z {{total}}",
-        "stepLabel": "Krok {{current}} z {{total}}",
         "stepOpenLabel": "Krok {{number}}: {{title}}",
         "stepDoneLabel": "Krok {{number}}: {{title}}, zrobiony",
         "optional": "Opcjonalne",
         "restartGuide": "Zacznij poradnik od nowa",
-        "previous": "Wstecz",
-        "next": "Gotowe, dalej",
-        "finish": "Gotowe, wróć",
-        "skipOptional": "Pomiń ten krok",
         "copy": "Kopiuj",
         "copyValue": "Kopiuj {{value}}",
         "copied": "Skopiowano",
@@ -138,7 +140,6 @@
         "ipMap": {
             "title": "Dwa adresy, nie pomyl ich",
             "goesTo": "trafia do",
-            "now": "Teraz potrzebujesz tego",
             "note": "To tylko przykłady: u ciebie będą inne.",
             "pc": {
                 "from": "IP komputera",

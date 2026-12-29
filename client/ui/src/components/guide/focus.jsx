@@ -30,11 +30,11 @@ export function scrollGuideTo(node, alignTop, instant) {
 
 /**
  * Up and down follow the reading order. The library's nearest-neighbour search skips short buttons
- * that sit between two full-width blocks. The step list is a separate column, reached with left.
+ * that sit between two full-width blocks. The step list is a separate column, reached with right.
  */
 function moveInReadingOrder(node, direction) {
     if (direction !== 'up' && direction !== 'down') return true;
-    const sidebarIsBeside = window.innerWidth > 860;
+    const sidebarIsBeside = window.innerWidth > 980;
     const column = item => (sidebarIsBeside ? item.closest('.guide-sidebar') : null);
     const stops = [].filter.call(
         node.closest('.guide-page').querySelectorAll('[data-guide-stop]'),
@@ -67,7 +67,7 @@ export function useGuideFocus({ focusKey, domFocus = true } = {}) {
         if (active === node) return;
         if (domFocus) node.focus({ preventScroll: true });
         else if (active && active.closest && active.closest('.guide-page')) active.blur();
-        if (usingKeys) scrollGuideTo(node.closest('.guide-card-heading') || node);
+        if (usingKeys) scrollGuideTo(node);
     }, [focused]);
 
     return { ref, stop: ownKey, focused, showFocus: focused && usingKeys, onFocus: () => { if (!focused) focusSelf(); } };

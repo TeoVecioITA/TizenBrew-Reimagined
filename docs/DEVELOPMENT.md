@@ -65,3 +65,7 @@ To try the builds without publishing, start the workflow by hand in **Actions**,
 Programs that are already installed notice the new release by themselves, and from version 2.2.0 on they install it when the user agrees. For that, the names of the files have to stay the same. The program compares each file with the SHA-256 that GitHub shows for it.
 
 On Windows the downloaded file replaces the old one and starts it again. On macOS and Linux the running program replaces its own file, and `packaging/test-self-update.js` tries that in every build.
+
+## Photos in the guide
+
+The steps are in `client/ui/src/components/guide/steps.js`. Each one names its photos, which are `client/ui/src/assets/guide/<name>.webp`. Until a photo is there, the guide shows a drawing. Remove the location and other details of the camera from a photo first, and cover names of networks and accounts.

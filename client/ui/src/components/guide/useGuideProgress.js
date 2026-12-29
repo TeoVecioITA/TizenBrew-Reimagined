@@ -17,25 +17,25 @@ function load() {
     }
 }
 
+/** The step that is being read and the ones that are done, also the next time the guide is opened. */
 export default function useGuideProgress() {
     const [progress, setProgress] = useState(load);
 
-    function save(step, done) {
-        setProgress({ step, done });
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ step: STEPS[step].key, done }));
-        } catch (_) { }
+    function save(change) {
+        setProgress(current => {
+            const next = change(current);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ step: STEPS[next.step].key, done: next.done }));
+            } catch (_) { }
+            return next;
+        });
     }
 
     return {
         step: progress.step,
         done: progress.done,
-        goTo: step => save(step, progress.done),
-        complete: nextStep => {
-            const key = STEPS[progress.step].key;
-            const done = progress.done.indexOf(key) === -1 ? [...progress.done, key] : progress.done;
-            save(nextStep, done);
-        },
-        reset: () => save(0, []),
+        goTo: step => save(({ done }) => ({ step, done })),
+        toggle: key => save(({ step, done }) => ({ step, done: done.indexOf(key) === -1 ? [...done, key] : done.filter(item => item !== key) })),
+        reset: () => save(() => ({ step: 0, done: [] })),
     };
 }
