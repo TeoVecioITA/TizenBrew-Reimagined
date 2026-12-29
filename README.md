@@ -57,7 +57,7 @@ On Android? [Run it from source](#-run-it-from-source).
 
 ## 👀 A look inside
 
-<sub>These are screenshots of version 2.2.0, connected to a simulated TV.</sub>
+<sub>These are screenshots of version 2.3.0, connected to a simulated TV.</sub>
 
 ### Connect
 
