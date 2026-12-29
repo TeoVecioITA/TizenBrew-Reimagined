@@ -146,6 +146,26 @@ test('diagnostics tell the version and hide the home folder', async t => {
     assert.ok(!text.includes(home) && !text.includes('Mario') && !text.includes('secret-id'));
 });
 
+test('a public report describes the TV without names or addresses', async t => {
+    const { client, home } = await setUpWithInfo(t, {}, {
+        id: 'uuid:secret-id', name: 'TV of Mario', ssid: 'Casa Rossi', wifiMac: 'a0:b1:c2:d3:e4:f5', modelName: 'QE55Q60CAUXZT', model: '23_NKL_UHD_T09', resolution: '3840x2160'
+    });
+    await client.connect();
+    client.send(Events.InstallFile, { data: await createWgt() });
+    await client.result();
+    client.send(Events.Diagnostics, { action: 'report' });
+    const { report } = await client.next(Events.Diagnostics);
+    assert.match(report.tv, /^Samsung QE55Q60CAUXZT from 2023/);
+    assert.ok(report.system.endsWith(`version ${version}`));
+    const text = report.details.concat(report.log).join('\n');
+    assert.match(text, /TV: QE55Q60CAUXZT \(23_NKL_UHD_T09\)/);
+    assert.match(text, /Resolution: 3840x2160/);
+    assert.match(text, /Connection: CONNECTED/);
+    assert.match(text, /Error: \[AUTHOR_CERT_MISMATCH\]/);
+    assert.ok(report.log.length > 0);
+    [home, 'Mario', 'secret-id', 'Rossi', 'a0:b1', '192.168.'].forEach(secret => assert.ok(!text.includes(secret), secret));
+});
+
 test('installs several files of this computer one after another', async t => {
     const { client, tv } = await setUp(t, {});
     await client.connect();

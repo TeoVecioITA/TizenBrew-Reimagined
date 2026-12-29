@@ -6,7 +6,8 @@ import { GlobalStateContext } from '../ClientContext.jsx';
 import AlertIcon from './AlertIcon.jsx';
 import Modal, { DialogButton } from './Modal.jsx';
 import { isTV, isConnectionProblem, problemInfo, problemKey, removedKey, downloadPage, textValues } from './problems.js';
-import { reportUrl } from './report.js';
+import { problemIssue } from './report.js';
+import { useReport } from './useReport.js';
 
 const TIZENBREW_ID = 'xvvl3S1bvH';
 
@@ -103,6 +104,8 @@ function Problem({ problem }) {
         else if (action === 'openGuide') loc.route('/ui/dist/index.html/guide');
         else if (action === 'openDownload') window.open(downloadPage(code, context.repo), '_blank', 'noopener');
     }
+
+    const report = useReport(problemIssue(problem, t(problemKey(code, 'title'), { ...textValues(t, context), lng: 'en' })));
 
     function copyDetails() {
         copyText([code, detail, JSON.stringify(context)].filter(Boolean).join('\n'))
@@ -206,7 +209,7 @@ function Problem({ problem }) {
                     <BugAntIcon aria-hidden="true" />
                     <span>
                         {t('alerts.report.text')}{' '}
-                        <a href={reportUrl(problem, { title: t(problemKey(code, 'title'), { ...textValues(t, context), lng: 'en' }), version: state.sharedData.appInfo?.version })} target="_blank" rel="noopener noreferrer">{t('alerts.report.action')}</a>
+                        <a {...report}>{t('alerts.report.action')}</a>
                     </span>
                 </p>
             )}

@@ -5,7 +5,8 @@ import { useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import { FocusButton } from './Item.jsx';
 import { copyText } from './alerts/ProblemDialog.jsx';
-import { NEW_ISSUE, REPOSITORY } from './alerts/report.js';
+import { REPOSITORY } from './alerts/report.js';
+import { useReport } from './alerts/useReport.js';
 import ToolDialog, { DialogButton } from './tools/ToolDialog.jsx';
 import '../styles/project.css';
 
@@ -44,11 +45,12 @@ function SupportDialog({ onClose }) {
 /** The two icons in the top bar. */
 export function ProjectButtons() {
     const { t } = useTranslation();
+    const report = useReport();
     const [open, setOpen] = useState(false);
 
     return (
         <>
-            <a className="dash-icon-button project-button" href={NEW_ISSUE} {...external} aria-label={t('project.issue.title')} data-tip={t('project.issue.title')}>
+            <a className="dash-icon-button project-button" {...report} aria-label={t('project.issue.title')} data-tip={t('project.issue.title')}>
                 <BugAntIcon className="dash-icon" />
             </a>
             <FocusButton className="dash-icon-button project-button project-button-support" focusKey="project-support" aria-haspopup="dialog" aria-label={t('project.support.title')} data-tip={t('project.support.title')} onClick={() => setOpen(true)}>
@@ -62,6 +64,7 @@ export function ProjectButtons() {
 /** The same two with an explanation, for the home page. */
 export default function ProjectLinks() {
     const { t } = useTranslation();
+    const report = useReport();
     const [open, setOpen] = useState(false);
     const copy = id => (
         <span className="dash-help-copy">
@@ -72,7 +75,7 @@ export default function ProjectLinks() {
 
     return (
         <div className="project-links">
-            <a className="dash-help" href={NEW_ISSUE} {...external}>
+            <a className="dash-help" {...report}>
                 <span className="dash-help-icon"><BugOutlineIcon /></span>
                 {copy('issue')}
                 <ArrowTopRightOnSquareIcon className="dash-card-arrow" />

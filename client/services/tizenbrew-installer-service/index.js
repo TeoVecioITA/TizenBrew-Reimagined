@@ -44,7 +44,7 @@ module.exports.onStart = function () {
     const { createUpdateCheck } = require('./utils/UpdateCheck.js');
     const { createSelfUpdate, assetName } = require('./utils/SelfUpdate.js');
     const { findGameHost } = require('./utils/GameHost.js');
-    const { buildDiagnostics } = require('./utils/Diagnostics.js');
+    const { buildDiagnostics, buildReport } = require('./utils/Diagnostics.js');
     const { getNetwork, localAddressFor } = require('./utils/NetworkInfo.js');
     const { trustSystemCertificates } = require('./utils/SecureConnections.js');
     const { checkConnection } = require('./utils/ConnectionCheck.js');
@@ -984,6 +984,34 @@ module.exports.onStart = function () {
         }, { home: homedir(), name: read(() => userInfo().username), host: read(hostname) });
     }
 
+    const checkTvConnection = ip => checkConnection(ip, {
+        getNetwork, localAddressFor,
+        readInfo: address => readTvInfo(address, tvApiPort, 3000),
+        isPortOpen: address => isPortOpen(address, adbPort, 2000),
+        isConnected: address => isConnected && activeDeviceIp === address
+    });
+
+    // For an issue on GitHub, which everybody can read.
+    async function describeForIssue() {
+        const read = getValue => { try { return getValue(); } catch (_) { return ''; } };
+        const tvs = library.getTvs();
+        const tv = connectedTv && connectedTv.tv || tvs[0] || null;
+        const ip = tv && tv.ip || activeDeviceIp;
+        const [network, info, check] = await Promise.all([
+            getNetwork(), ip ? readTvInfo(ip, tvApiPort, 3000) : null, ip ? checkTvConnection(ip).catch(() => null) : null
+        ]);
+        const { validUntil } = describeCertificate();
+        return buildReport({
+            version: appVersion, platform: process.platform, release: systemRelease(), arch: process.arch,
+            tv, info, check, connection: connectionState, network: network.adapters.map(({ kind, address }) => ({ kind, isRecommended: address === network.recommended })),
+            tizenVersion: platformRequest && platformRequest.version, hasCertificate: hasCertificates(readConfig()), validUntil,
+            lastJob: jobState.kind ? jobState : null, log: read(() => readFileSync(logFile, 'utf8').slice(-20000))
+        }, {
+            home: homedir(), name: read(() => userInfo().username), host: read(hostname),
+            secrets: tvs.reduce((list, item) => list.concat(item.label, item.name, item.duid, item.id), [info && info.name, info && info.ssid])
+        });
+    }
+
     // What an app may use on the TV is written in its package, so the package has to be downloaded first.
     async function describePermissions(marketFile) {
         const target = await market.resolveFile(marketFile);
@@ -1352,7 +1380,8 @@ module.exports.onStart = function () {
                     return true;
                 }
                 case Events.Diagnostics: {
-                    describeSystem().then(text => reply({ text }), error => reply({ error: toPayload(toInstallerError(error)) }));
+                    const describe = payload.action === 'report' ? describeForIssue().then(report => ({ report })) : describeSystem().then(text => ({ text }));
+                    describe.then(reply, error => reply({ error: toPayload(toInstallerError(error)) }));
                     return true;
                 }
                 case Events.AppInfo: {
@@ -1371,12 +1400,7 @@ module.exports.onStart = function () {
                 case Events.ConnectionCheck: {
                     const last = library.getTvs()[0];
                     const ip = typeof payload.ip === 'string' && isIP(payload.ip.trim()) ? payload.ip.trim() : activeDeviceIp || last && last.ip || null;
-                    checkConnection(ip, {
-                        getNetwork, localAddressFor,
-                        readInfo: address => readTvInfo(address, tvApiPort, 3000),
-                        isPortOpen: address => isPortOpen(address, adbPort, 2000),
-                        isConnected: address => isConnected && activeDeviceIp === address
-                    }).then(reply, error => reply({ error: toPayload(toInstallerError(error)) }));
+                    checkTvConnection(ip).then(reply, error => reply({ error: toPayload(toInstallerError(error)) }));
                     return true;
                 }
                 case Events.OpenedList: {

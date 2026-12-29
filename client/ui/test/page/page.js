@@ -152,6 +152,28 @@ test('the page works in a browser', async t => {
         assert.deepEqual((await browser.run(inspect)).names, []);
     });
 
+    await step('fills in the issue on GitHub', async () => {
+        await browser.open(address('desktop'));
+        await browser.until(() => {
+            const link = document.querySelector('a.project-button');
+            return !!link && /tv=Samsung/.test(link.href);
+        });
+        const link = await browser.until(() => {
+            if (!window.reported) {
+                window.reported = { url: '' };
+                window.open = () => ({ location: { replace: url => { window.reported.url = url; } } });
+                document.querySelector('a.project-button').click();
+            }
+            return window.reported.url;
+        });
+        const fields = new URL(link).searchParams;
+        assert.equal(fields.get('template'), 'problem.yml');
+        assert.match(fields.get('tv'), /^Samsung \S+/);
+        assert.match(fields.get('system'), /version \d+\.\d+\.\d+$/);
+        assert.match(fields.get('diagnostics'), /Connection: [\s\S]*Browser: [\s\S]*Latest events:\n./);
+        assert.ok(link.length <= 5500, `${link.length} characters`);
+    });
+
     await step('shows the history and lets a phone in', async () => {
         await browser.open(address('tools'));
         await browser.until(shows, 'History');

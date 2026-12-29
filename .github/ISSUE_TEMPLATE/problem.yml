@@ -18,7 +18,7 @@ body:
     id: system
     attributes:
       label: Computer and version of the program
-      placeholder: Windows 11, version 2.2.0
+      placeholder: Windows 11, version 2.3.0
     validations:
       required: true
   - type: input
@@ -30,5 +30,5 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics
-      description: Optional. Tools › Diagnostics creates this report. Read it before you paste it.
+      description: The program fills this in when you open the page from there, without names, addresses or passwords. You can change it.
       render: text

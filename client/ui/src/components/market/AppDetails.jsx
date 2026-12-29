@@ -1,7 +1,8 @@
 import { ArrowDownTrayIcon, ArrowTopRightOnSquareIcon, BugAntIcon, LanguageIcon, PencilSquareIcon, ShieldCheckIcon, TvIcon } from '@heroicons/react/24/solid';
 import { useContext, useMemo, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
-import { appReportUrl } from '../alerts/report.js';
+import { appIssue } from '../alerts/report.js';
+import { useReport } from '../alerts/useReport.js';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import NoteDialog from '../tools/NoteDialog.jsx';
 import ToolDialog, { DialogButton } from '../tools/ToolDialog.jsx';
@@ -57,8 +58,8 @@ export default function AppDetails({ app, variant, catalog, tvVersion, canInstal
     const description = useTranslated(variant.description, i18n.language);
     const translator = useTranslator(i18n.language);
     const similar = useMemo(() => similarApps(app, catalog.apps), [app, catalog]);
-    const { appInfo, connection, library, savedTvs } = state.sharedData;
-    const tv = savedTvs.filter(item => item.ip === connection.ip)[0] || savedTvs[0];
+    const { library, savedTvs } = state.sharedData;
+    const report = useReport(appIssue(app, variant));
     const note = library.notes[variant.packageId];
     const tooNew = isTooNew(variant, tvVersion);
     const facts = [
@@ -137,7 +138,7 @@ export default function AppDetails({ app, variant, catalog, tvVersion, canInstal
 
             <p className="alert-report">
                 <BugAntIcon aria-hidden="true" />
-                <span>{t('details.report')}{' '}<a href={appReportUrl({ app, variant, tvModel: tv && tv.model, tizen: tvVersion, version: appInfo && appInfo.version })} target="_blank" rel="noopener noreferrer">{t('alerts.report.action')}</a></span>
+                <span>{t('details.report')}{' '}<a {...report}>{t('alerts.report.action')}</a></span>
             </p>
         </ToolDialog>
     );
