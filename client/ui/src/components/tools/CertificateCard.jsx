@@ -77,6 +77,23 @@ export default function CertificateCard() {
     );
 }
 
+/** Asks for a password and saves the backup, wherever it is offered. */
+export function BackupDialog({ onClose }) {
+    const { state, dispatch } = useContext(GlobalStateContext);
+    return (
+        <PasswordDialog
+            action="export"
+            client={state.client}
+            onClose={onClose}
+            onDone={result => {
+                onClose();
+                saveFile(result.file);
+                dispatch({ type: 'ADD_NOTIFICATION', payload: { type: 'success', key: 'alerts.backupCreated' } });
+            }}
+        />
+    );
+}
+
 function PasswordDialog({ action, name, content, client, replaces, onClose, onDone }) {
     const { t } = useTranslation();
     const [password, setPassword] = useState('');

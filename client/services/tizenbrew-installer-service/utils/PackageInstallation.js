@@ -71,6 +71,14 @@ function uninstallPackage(id, adbClient) {
         });
 }
 
+// The names of what an app may use on the TV, for example "tv.window".
+function readPrivileges(root, isWgt) {
+    const names = isWgt ? [].concat(root['tizen:privilege'] || []).map(item => item && item.$ && item.$.name)
+        : [].concat(root.privileges || []).reduce((list, group) => list.concat(group && group.privilege || []), []);
+    return names.map(name => toText(typeof name === 'string' ? name : name && name._, 200).replace(/^https?:\/\/[^/]+\/privilege\//, ''))
+        .filter((name, index, all) => name && all.indexOf(name) === index).slice(0, 100);
+}
+
 function parsePackage(buffer) {
     // Only WGT packages are supported, as Tizen 3 does not support native apps.
     const parser = new xml2js.Parser();
@@ -97,7 +105,8 @@ function parsePackage(buffer) {
                             packageId,
                             isWgt,
                             name: [].concat(names).map(readName).filter(Boolean)[0] || null,
-                            version: toText(root.$ && root.$.version, 40) || null
+                            version: toText(root.$ && root.$.version, 40) || null,
+                            privileges: readPrivileges(root, isWgt)
                         };
                     });
             } else {

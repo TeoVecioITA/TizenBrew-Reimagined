@@ -11,25 +11,17 @@ import SavedTvs from '../components/discovery/SavedTvs.jsx';
 import TvFinder from '../components/discovery/TvFinder.jsx';
 import { readLastIp, useDiscovery } from '../components/discovery/useDiscovery.js';
 import { LINKS } from '../components/guide/steps.js';
+import { ConnectionCheckButton } from '../components/tools/ConnectionCheck.jsx';
 import FinalCheck from '../components/tools/FinalCheck.jsx';
+import Reminders from '../components/tools/Reminders.jsx';
 import BundleCard from '../components/market/BundleCard.jsx';
 import MarketplaceTeaser from '../components/market/MarketplaceTeaser.jsx';
 import { Events } from '../components/WebSocketClient.js';
+import { isPhone } from '../components/alerts/problems.js';
+import { useFileInstall } from '../components/useFileInstall.js';
 import { keepNativeKeys, useInstaller } from '../components/useInstaller.js';
 import TBLogo from '../assets/tizenbrew.svg';
 import '../styles/dashboard.css';
-
-const MAX_FILES = 50;
-
-// The content as Base64, or null when the file is empty or cannot be read.
-function readFile(file) {
-    return new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onerror = () => resolve(null);
-        reader.onload = () => resolve(reader.result.split(',')[1] || null);
-        reader.readAsDataURL(file);
-    });
-}
 
 function isIpv4(address) {
     const parts = address.split('.');
@@ -42,6 +34,7 @@ export default function Desktop() {
     return (
         <main className="dash-page" onKeyDown={keepNativeKeys}>
             {state.sharedData.finalCheck.active && <div className="tool-page-top"><FinalCheck /></div>}
+            <div className="tool-page-top is-reminders"><Reminders /></div>
             {state.sharedData.connectedToTV ? <Dashboard /> : <ConnectCard />}
         </main>
     );
@@ -53,52 +46,13 @@ function Dashboard() {
     const loc = useLocation();
     const { busy, activeCard, operation, start } = useInstaller();
     const fileInput = useRef(null);
-    const [dragging, setDragging] = useState(false);
     const [fileError, setFileError] = useState(null);
-    const [reading, setReading] = useState(false);
+    const { installFiles } = useFileInstall();
     const ip = state.sharedData.connection?.ip;
     const progress = t(operation || 'dashboard.starting');
 
-    // A file dropped next to the card would otherwise replace the page with that file.
-    useEffect(() => {
-        const ignoreDrop = (event) => event.preventDefault();
-        window.addEventListener('dragover', ignoreDrop);
-        window.addEventListener('drop', ignoreDrop);
-        return () => {
-            window.removeEventListener('dragover', ignoreDrop);
-            window.removeEventListener('drop', ignoreDrop);
-        };
-    }, []);
-
     function installRepository(card, url) {
         start(card, { type: Events.InstallPackage, payload: { url } });
-    }
-
-    // One file is installed at once. Several go to the queue, which shows what became of each one.
-    async function installFiles(chosen) {
-        const files = Array.from(chosen);
-        if (!files.length || busy || reading) return;
-        if (files.length > MAX_FILES) {
-            setFileError(t('dashboard.file.tooMany', { max: MAX_FILES }));
-            return;
-        }
-        setFileError(null);
-        setReading(true);
-        const ready = [];
-        const skipped = [];
-        for (const file of files) {
-            const isApp = /\.(wgt|tpk)$/i.test(file.name);
-            const data = isApp ? await readFile(file) : null;
-            if (data) ready.push({ label: file.name, data });
-            else skipped.push({ name: file.name, isApp });
-        }
-        setReading(false);
-        if (skipped.length) {
-            setFileError(files.length > 1 ? t('dashboard.file.skipped', { files: skipped.map(file => file.name).join(', ') })
-                : t(skipped[0].isApp ? 'dashboard.file.unreadable' : 'dashboard.file.wrongType'));
-        }
-        if (ready.length > 1) state.client.queueUploads(ready);
-        else if (ready.length) start('file', { type: Events.InstallFile, payload: ready[0] });
     }
 
     function cardState(id) {
@@ -152,24 +106,10 @@ function Dashboard() {
                     className="dash-span-6"
                     icon={<DocumentArrowUpIcon />}
                     title={t('installer.selectToInstall')}
-                    description={dragging ? t('dashboard.file.drop') : t('dashboard.file.description')}
-                    error={!dragging && fileError}
+                    description={t('dashboard.file.description')}
+                    error={fileError && t(fileError.key, fileError.args)}
                     action={t('dashboard.file.action')}
-                    dragging={dragging}
                     onClick={() => fileInput.current.click()}
-                    onDragOver={(event) => {
-                        event.preventDefault();
-                        event.dataTransfer.dropEffect = busy ? 'none' : 'copy';
-                        if (!busy) setDragging(true);
-                    }}
-                    onDragLeave={(event) => {
-                        if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false);
-                    }}
-                    onDrop={(event) => {
-                        event.preventDefault();
-                        setDragging(false);
-                        installFiles(event.dataTransfer.files);
-                    }}
                 />
                 <p className="dash-tip"><LightBulbIcon aria-hidden="true" /><span>{t('dashboard.githubTip')}</span></p>
             </div>
@@ -183,13 +123,14 @@ function Dashboard() {
                 hidden
                 onChange={(event) => {
                     const input = event.currentTarget;
-                    installFiles(input.files);
+                    setFileError(null);
+                    installFiles(input.files).then(setFileError);
                     // Without this, choosing the same file again does not fire a change event.
                     input.value = '';
                 }}
             />
 
-            {!state.sharedData.finalCheck.active && (
+            {!isPhone && !state.sharedData.finalCheck.active && (
                 <FocusButton
                     className="dash-help"
                     focusKey="dash-final-check"
@@ -328,6 +269,7 @@ function ConnectCard() {
                     <span className="connection-footer-dot" />
                     <span>{t('installer.sameNetworkHint')}</span>
                 </div>
+                <ConnectionCheckButton ip={isIpv4(ip.trim()) ? ip.trim() : null} disabled={!serviceConnected} />
                 <button
                     type="button"
                     className="connection-guide-link"

@@ -1,7 +1,8 @@
 import assert from 'node:assert';
 import test from 'node:test';
 import { isOnTv, readList, readRepo, resolveApps, writeList } from '../src/components/market/appList.js';
-import { isRecent, prepareCatalog } from '../src/components/market/catalog.js';
+import { createBundleLink, readBundleLink } from '../src/components/market/bundleLink.js';
+import { isRecent, isUpdated, isWithout, prepareCatalog, searchApps, similarApps } from '../src/components/market/catalog.js';
 
 const variant = (file, packageId, more) => ({ file, label: file, packageId, installable: true, flags: [], ...more });
 const catalog = prepareCatalog({
@@ -58,4 +59,44 @@ test('new apps are those of the last two weeks', () => {
     const now = Date.parse('2026-12-29T12:00:00Z');
     assert.deepStrictEqual(catalog.apps.map(app => isRecent(app, now)), [true, false]);
     assert.strictEqual(isRecent({ added: '' }, now), false);
+});
+
+test('a bundle survives the way through a link', () => {
+    const apps = [{ name: 'Più ☕', marketFile: 'One.wgt', packageId: 'OneApp0001' }, { name: 'Brew', repo: 'reisxd/TizenBrew' }];
+    const link = createBundleLink('Salotto ★', apps);
+    assert.match(link, /^http:\/\/127\.0\.0\.1:8091\/ui\/dist\/index\.html\/marketplace#bundle=[\w-]+$/);
+    assert.deepStrictEqual(readBundleLink(` ${link}\n`), { name: 'Salotto ★', apps });
+    assert.deepStrictEqual(readBundleLink(link.split('bundle=')[1]), { name: 'Salotto ★', apps });
+    ['', 'https://example.com', 'abc', '#bundle=%%%', `bundle=${'a'.repeat(70000)}`].forEach(text => assert.strictEqual(readBundleLink(text).error, 'FILE_INVALID', text.slice(0, 30)));
+});
+
+test('the search forgives typing mistakes only when nothing else is found', () => {
+    const { apps } = prepareCatalog({
+        categories: [{ id: 'tv', name: 'TV' }],
+        apps: ['Jellyfin', 'Moonlight', 'YouTube Mod', 'Stremio', 'Plex'].map(name => ({ id: name, name, category: 'tv', variants: [variant(`${name}.wgt`)] }))
+    });
+    const find = query => searchApps(apps, query).map(app => app.name);
+    assert.deepStrictEqual(find('jelyfin'), ['Jellyfin']);
+    assert.deepStrictEqual(find('moonligth'), ['Moonlight']);
+    assert.deepStrictEqual(find('yuotube mod'), ['YouTube Mod']);
+    assert.deepStrictEqual(find('stremoi'), ['Stremio']);
+    assert.deepStrictEqual(find('plex'), ['Plex']);
+    assert.deepStrictEqual(find('xyz'), []);
+    assert.deepStrictEqual(find('kodi'), []);
+});
+
+test('tells updated apps from new ones, hides flags and finds similar apps', () => {
+    const now = Date.parse('2026-12-29');
+    const { apps } = prepareCatalog({
+        categories: [{ id: 'iptv', name: 'IPTV' }, { id: 'games', name: 'Games' }],
+        apps: [
+            { id: 'A', name: 'Alpha', category: 'iptv', added: '2026-12-20', updated: '2026-12-28', description: 'Xtream playlist guide', variants: [variant('A.wgt', 'a', { flags: ['paid'] }), variant('A2.wgt', 'a')] },
+            { id: 'B', name: 'Beta', category: 'iptv', added: '2026-01-20', updated: '2026-12-28', description: 'Something else entirely', variants: [variant('B.wgt', 'b', { flags: ['paid'] })] },
+            { id: 'C', name: 'Gamma', category: 'iptv', added: '2026-01-20', updated: '2026-02-28', description: 'Xtream playlist viewer', variants: [variant('C.wgt', 'c')] },
+            { id: 'D', name: 'Delta', category: 'games', description: 'Xtream playlist guide', variants: [variant('D.wgt', 'd')] }
+        ]
+    });
+    assert.deepStrictEqual(apps.map(app => isUpdated(app, now)), [false, true, false, false]);
+    assert.deepStrictEqual(apps.filter(app => isWithout(app, ['paid'])).map(app => app.id), ['A', 'C', 'D']);
+    assert.deepStrictEqual(similarApps(apps[0], apps).map(app => app.id), ['C', 'B']);
 });

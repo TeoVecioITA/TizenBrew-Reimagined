@@ -1,9 +1,10 @@
 import { PlusIcon } from '@heroicons/react/20/solid';
-import { ShareIcon } from '@heroicons/react/24/outline';
+import { LinkIcon, ShareIcon } from '@heroicons/react/24/outline';
 import { useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import { FocusButton } from '../Item.jsx';
 import CreateListDialog from './CreateListDialog.jsx';
+import LinkDialog from './LinkDialog.jsx';
 import OpenListButton from './OpenList.jsx';
 import '../../styles/tools.css';
 
@@ -11,6 +12,7 @@ import '../../styles/tools.css';
 export default function MyBundlesCard() {
     const { t } = useTranslation();
     const [isCreating, setCreating] = useState(false);
+    const [isPasting, setPasting] = useState(false);
 
     return (
         <section className="market-bundle is-own" aria-labelledby="market-own-title">
@@ -25,8 +27,12 @@ export default function MyBundlesCard() {
                         <PlusIcon /><span>{t('lists.create')}</span>
                     </FocusButton>
                     <OpenListButton label={t('lists.open')} focusKey="market-list-open" />
+                    <FocusButton className="market-button" focusKey="market-list-link" onClick={() => setPasting(true)}>
+                        <LinkIcon /><span>{t('lists.link.open')}</span>
+                    </FocusButton>
                 </div>
             </header>
+            {isPasting && <LinkDialog onClose={() => setPasting(false)} />}
             {isCreating && <CreateListDialog onClose={() => setCreating(false)} />}
         </section>
     );

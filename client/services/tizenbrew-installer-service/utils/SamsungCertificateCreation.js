@@ -1,8 +1,12 @@
 const { Signature, SamsungCertificateCreator } = require('tizen')
 const { getDuid } = require('./Buxton2.js');
+const { withExpiredCertificate, isExpired } = require('./SecureConnections.js');
 const { createInstallerError, redact } = require('./InstallerError.js');
 const forge = require('node-forge');
 const JSZip = require('jszip');
+
+// More TVs than anybody has at home, so that the request stays short.
+const MAX_DUIDS = 10;
 
 /**
  * Returns the stored author certificate and its password if they can sign new packages, otherwise null.
@@ -26,11 +30,11 @@ function findReusableAuthor(config) {
 }
 
 // The steps of SamsungCertificateCreator.createCertificate without those for the author certificate.
-async function createWithExistingAuthor(authorInfo, accessInfo, duid, author) {
+async function createWithExistingAuthor(authorInfo, accessInfo, duids, author) {
     const creator = new SamsungCertificateCreator();
     const info = Object.assign({}, authorInfo, { password: author.password });
     await creator._downloadVDCertificates();
-    const request = creator._generateDistributorCert(info, [duid]);
+    const request = creator._generateDistributorCert(info, duids);
     const distributorXML = await creator._fetchDistributorCert(accessInfo, info, request);
     const certificate = await creator._fetchDistributorCert(accessInfo, info, request);
     return {
@@ -42,12 +46,18 @@ async function createWithExistingAuthor(authorInfo, accessInfo, duid, author) {
     };
 }
 
-function createSamsungCertificate(authorInfo, accessInfo, adbClient, isTV, reusableAuthor) {
+/** `otherDuids` are the device IDs of the other TVs of the user, so that one certificate works on all of them. */
+function createSamsungCertificate(authorInfo, accessInfo, adbClient, isTV, reusableAuthor, otherDuids) {
     return getDuid(adbClient, isTV)
         .then(duid => {
-            if (reusableAuthor) return createWithExistingAuthor(authorInfo, accessInfo, duid, reusableAuthor);
-            return new SamsungCertificateCreator().createCertificate(authorInfo, accessInfo, [duid])
-                .then(certificate => Object.assign({ password: authorInfo.password, authorReused: false }, certificate));
+            const duids = [duid].concat((otherDuids || []).filter(other => other !== duid)).slice(0, MAX_DUIDS);
+            const create = () => reusableAuthor ? createWithExistingAuthor(authorInfo, accessInfo, duids, reusableAuthor)
+                : new SamsungCertificateCreator().createCertificate(authorInfo, accessInfo, duids)
+                    .then(certificate => Object.assign({ password: authorInfo.password, authorReused: false }, certificate));
+            return create().catch(error => {
+                if (!isExpired(error)) throw error;
+                return withExpiredCertificate(create);
+            }).then(certificate => Object.assign({ duids }, certificate));
         })
         .catch(error => {
             throw createInstallerError('CERTIFICATE_CREATE_FAILED', redact(`Samsung Certificate Creation Error: ${error.message}`));

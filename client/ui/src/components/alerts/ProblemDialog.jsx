@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon, ArrowTopRightOnSquareIcon, BookOpenIcon, BugAntIcon, ChevronDownIcon, ClipboardDocumentCheckIcon, ClipboardDocumentIcon, KeyIcon, TrashIcon } from '@heroicons/react/24/solid';
+import { ArrowPathIcon, ArrowTopRightOnSquareIcon, BookOpenIcon, BugAntIcon, ChevronDownIcon, ClipboardDocumentCheckIcon, ClipboardDocumentIcon, KeyIcon, SignalIcon, TrashIcon } from '@heroicons/react/24/solid';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import AlertIcon from './AlertIcon.jsx';
 import Modal, { DialogButton } from './Modal.jsx';
@@ -15,6 +15,7 @@ const actionIcons = {
     signInAgain: KeyIcon,
     openSignIn: KeyIcon,
     retry: ArrowPathIcon,
+    checkConnection: SignalIcon,
     openGuide: BookOpenIcon,
     openDownload: ArrowTopRightOnSquareIcon
 };
@@ -71,6 +72,7 @@ function Problem({ problem }) {
         signInAgain: true,
         retry: isCurrent && (isRemoved || client.canRetry()),
         openSignIn: true,
+        checkConnection: !isTV,
         openGuide: true,
         openDownload: !!downloadPage(code, context.repo)
     };
@@ -97,6 +99,7 @@ function Problem({ problem }) {
         if (action === 'reinstall') client.uninstallAndReinstall(context.packageId);
         else if (action === 'retry') isRemoved ? client.finishReinstall() : client.retryInstall();
         else if (action === 'signInAgain' || action === 'openSignIn') dispatch({ type: 'SET_QR_CODE', payload: true });
+        else if (action === 'checkConnection') dispatch({ type: 'SET_TOOLS', payload: { connectionCheck: { ip: context.ip || null } } });
         else if (action === 'openGuide') loc.route('/ui/dist/index.html/guide');
         else if (action === 'openDownload') window.open(downloadPage(code, context.repo), '_blank', 'noopener');
     }

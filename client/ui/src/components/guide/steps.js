@@ -105,6 +105,7 @@ export const STEPS = [
 export const TROUBLES = [
     { id: 'noConnection' },
     { id: 'disconnected' },
+    { id: 'systemUpdate' },
     { id: 'blackPage' },
     { id: 'shortcut', visual: 'modules', copy: TIZENTUBE_MODULE },
     { id: 'certificate', raw: 'install failed[118, -11], reason: Author certificate not match' },

@@ -139,6 +139,6 @@ async function setUp(t, tvOptions, env) {
 }
 
 module.exports = {
-    PACKAGE_ID, until, createWgt, createConfig, readConfig, writeConfig,
+    PACKAGE_ID, freePort, until, createWgt, createConfig, readConfig, writeConfig,
     listBackups, requestCertificate, readAuthorKey, Client, setUp
 };

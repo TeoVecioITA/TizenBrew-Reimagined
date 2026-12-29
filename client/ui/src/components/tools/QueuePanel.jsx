@@ -41,11 +41,11 @@ export default function QueuePanel() {
                                 <li key={item.id} className={`is-${item.state}`}>
                                     <Icon className={item.state === 'running' ? 'dash-spinner' : ''} aria-hidden="true" />
                                     <div className="queue-copy">
-                                        <p dir="auto">{item.label}</p>
+                                        <p dir="auto">{item.label}{item.tv && <span className="queue-tv"> → {item.tv.name}</span>}</p>
                                         <p className="queue-state">{item.error ? t(problemKey(item.error.code, 'title'), textValues(t, { app: item.label })) : t(`queue.states.${item.state}`)}</p>
                                     </div>
                                     {item.state === 'failed' && (
-                                        <button type="button" className="queue-action" aria-label={t('queue.retryApp', { app: item.label })} disabled={!connectedToTV} onClick={() => state.client.queueInstall([{ file: item.file, label: item.label }])}>{t('queue.retry')}</button>
+                                        <button type="button" className="queue-action" aria-label={t('queue.retryApp', { app: item.label })} disabled={!connectedToTV} onClick={() => state.client.queueInstall([{ file: item.file, label: item.label }], item.tv ? [item.tv.id] : undefined)}>{t('queue.retry')}</button>
                                     )}
                                     {item.state === 'waiting' && (
                                         <button type="button" className="tool-icon-button" aria-label={t('queue.removeApp', { app: item.label })} onClick={() => send({ action: 'remove', id: item.id })}><XMarkIcon /></button>

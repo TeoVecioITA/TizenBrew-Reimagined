@@ -49,7 +49,7 @@ export function FocusButton({ className, disabled, focusKey, onClick, children, 
     );
 }
 
-export default function Item({ id, icon, badge, title, description, error, action, tone, busy, busyLabel, disabled, dragging, className, ...props }) {
+export default function Item({ id, icon, badge, title, description, error, action, tone, busy, busyLabel, disabled, className, ...props }) {
     return (
         <FocusButton
             {...props}
@@ -57,7 +57,7 @@ export default function Item({ id, icon, badge, title, description, error, actio
             disabled={disabled}
             aria-labelledby={`dash-card-${id}-title`}
             aria-describedby={`dash-card-${id}-text`}
-            className={classNames('dash-card', tone && `dash-card-${tone}`, busy && 'is-busy', dragging && 'is-dragging', className)}
+            className={classNames('dash-card', tone && `dash-card-${tone}`, busy && 'is-busy', className)}
         >
             <span className="dash-card-body">
                 <span className="dash-card-head">

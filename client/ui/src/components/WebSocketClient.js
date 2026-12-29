@@ -1,4 +1,4 @@
-import { appName, createId, isTV, problemInfo, repoName, toProblem } from './alerts/problems.js';
+import { appName, createId, isPhone, isTV, problemInfo, repoName, toProblem } from './alerts/problems.js';
 
 const Events = {
     InstallPackage: 1,
@@ -21,7 +21,13 @@ const Events = {
     SavedTVs: 18,
     Diagnostics: 19,
     AppInfo: 20,
-    GameHost: 21
+    GameHost: 21,
+    ConnectionCheck: 22,
+    OpenedList: 23,
+    AppPermissions: 24,
+    AppLibrary: 25,
+    AppVersions: 26,
+    PhoneAccess: 27
 };
 
 // Shown when an app was chosen before a TV was connected.
@@ -34,6 +40,7 @@ const TOLD_VERSION_KEY = 'tizenbrew-told-version';
 const UPDATED_KEY = 'tizenbrew-updated-to';
 // After these the queue stops, so the user has to know at once.
 const QUEUE_STOPPERS = ['TV_CONNECTION_LOST', 'TV_NOT_CONNECTED', 'NETWORK_OFFLINE', 'TV_STORAGE_FULL'];
+const aboutOf = payload => payload && (payload.marketFile || payload.packageId) || null;
 const isOpen = item => item.state === 'waiting' || item.state === 'running';
 
 // Shared by all tabs, so opening another one does not repeat an old result.
@@ -131,8 +138,10 @@ class Client {
             this.dispatch('SET_SERVICE_CONNECTED', true);
             if (this.tvWatchers) this.sendWatch();
             if (!isTV) {
-                this.askCertificate({ action: 'status' });
+                // Certificates stay with the computer.
+                if (!isPhone) this.askCertificate({ action: 'status' });
                 this.socket.send(JSON.stringify({ type: Events.AppInfo }));
+                this.socket.send(JSON.stringify({ type: Events.AppLibrary, payload: {} }));
             }
             if (this.offlineNoticeId) {
                 this.notify({ id: this.offlineNoticeId, type: 'success', key: 'alerts.serviceBack' });
@@ -213,7 +222,7 @@ class Client {
                 break;
 
             case Events.SavedTVs:
-                this.dispatch('SET_TOOLS', { savedTvs: payload.tvs });
+                this.dispatch('SET_TOOLS', { savedTvs: payload.tvs, addressChange: payload.addressChange || null });
                 break;
 
             case Events.InstallQueue:
@@ -234,9 +243,21 @@ class Client {
                 this.answer(type, payload);
                 break;
 
+            case Events.AppLibrary:
+                this.dispatch('SET_TOOLS', { library: payload });
+                break;
+
+            case Events.PhoneAccess:
+                this.dispatch('SET_TOOLS', { phone: payload });
+                break;
+
             case Events.MyApps:
             case Events.Diagnostics:
             case Events.GameHost:
+            case Events.ConnectionCheck:
+            case Events.OpenedList:
+            case Events.AppPermissions:
+            case Events.AppVersions:
                 this.answer(type, payload);
                 break;
 
@@ -284,7 +305,7 @@ class Client {
             this.dispatch('SET_QR_CODE', true);
             return;
         }
-        if (!isTV) this.askCertificate({ action: 'status' });
+        if (!isTV && !isPhone) this.askCertificate({ action: 'status' });
         this.dispatch('SET_QR_CODE', false);
         this.dispatch('SET_CERTIFICATE_READY', { authorReused: payload.authorReused });
         this.notify({ type: 'success', key: 'alerts.certificateReady', toast: false });
@@ -424,6 +445,8 @@ class Client {
         if (job.kind === 'remove') return null;
         const pending = this.pendingRequest;
         const { payload } = pending || {};
+        // An earlier version, which would otherwise be repeated as the newest one.
+        if (pending?.type === Events.AppVersions && payload.packageId === job.packageId) return pending;
         if (job.marketFile) return { type: Events.InstallPackage, payload: { marketFile: job.marketFile } };
         if (job.uploadId) return { type: Events.InstallPackage, payload: { uploadId: job.uploadId } };
         if (job.repo) return { type: Events.InstallPackage, payload: { url: job.repo } };
@@ -493,7 +516,8 @@ class Client {
             this.showProblem('SERVICE_OFFLINE');
             return false;
         }
-        if ([Events.InstallPackage, Events.InstallFile, Events.UninstallPackage, Events.RemoveApp].indexOf(data.type) !== -1) {
+        if ([Events.InstallPackage, Events.InstallFile, Events.UninstallPackage, Events.RemoveApp].indexOf(data.type) !== -1
+            || data.type === Events.AppVersions && data.payload.action === 'install') {
             this.hideConnectedNotice();
             this.setPending(data);
         }
@@ -508,7 +532,7 @@ class Client {
                 resolve({ ok: false, error: { code: 'SERVICE_OFFLINE' } });
                 return;
             }
-            const question = { resolve };
+            const question = { resolve, about: aboutOf(payload) };
             question.timer = setTimeout(() => {
                 this.questions[type] = this.questions[type].filter(item => item !== question);
                 resolve({ ok: false, error: { code: 'NO_ANSWER' } });
@@ -520,8 +544,10 @@ class Client {
 
     answer(type, payload, all) {
         const waiting = this.questions[type] || [];
-        const answered = all ? waiting : waiting.slice(0, 1);
-        this.questions[type] = waiting.slice(answered.length);
+        // An answer that says which app it is about belongs to the question about that app.
+        const about = aboutOf(payload);
+        const answered = all ? waiting : waiting.filter(question => !about || question.about === about).slice(0, 1);
+        this.questions[type] = waiting.filter(question => answered.indexOf(question) === -1);
         answered.forEach(question => {
             clearTimeout(question.timer);
             question.resolve(payload);
@@ -544,8 +570,21 @@ class Client {
             : { type: 'success', key: 'alerts.queueDone', args: { count } });
     }
 
-    queueInstall(files) {
-        return this.send({ type: Events.InstallQueue, payload: { action: 'add', files } });
+    // `tvs` are the IDs of the TVs, when it is not only for the connected one.
+    queueInstall(files, tvs) {
+        return this.send({ type: Events.InstallQueue, payload: { action: 'add', files, tvs } });
+    }
+
+    // Several parts of the page want this list at the same time, and the TV should only be asked once.
+    loadMyApps() {
+        if (!this.myAppsRequest) {
+            this.myAppsRequest = this.ask(Events.MyApps, {}).then(result => {
+                this.myAppsRequest = null;
+                if (result.apps) this.dispatch('SET_TOOLS', { myApps: result });
+                return result;
+            });
+        }
+        return this.myAppsRequest;
     }
 
     // Each file goes in its own message, because all of them together can be too large for one.

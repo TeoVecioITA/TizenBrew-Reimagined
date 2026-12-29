@@ -7,8 +7,8 @@ const { createInstallerError, isInstallerError, classifyDownloadError, isValidPa
 const { MARKETPLACE_PUBLIC_KEY } = require('./marketplaceKey.js');
 
 // Client for the Apps2Samsung community catalog. The rules come from docs/catalog.md in
-// github.com/Apps2Samsung/tizen-community-packages. This service does not verify TLS certificates, so the snapshot
-// signature and the SHA-256 of every file are the only protection against modified data.
+// github.com/Apps2Samsung/tizen-community-packages. On old TVs the certificates of servers are not checked, so the
+// snapshot signature and the SHA-256 of every file have to protect against modified data by themselves.
 const SNAPSHOT_URL = 'https://apps2samsung.com/catalog/resolved.json.signed';
 const PROVIDER_ID = 'tizen-community';
 const CACHE_NAME = 'resolved.json.signed';
@@ -149,6 +149,31 @@ function readEntry(app, asset, categoryIds) {
     };
 }
 
+/**
+ * The catalog does not say when a file was updated. Every update gets a release with a higher number, and an app that
+ * was added on some day is in a release of that day or later. So a release is at least as new as the newest app in it
+ * and in the ones before.
+ */
+function addUpdateDates(entries) {
+    const numberOf = entry => {
+        const parts = /\/download\/community-(\d{1,9})\//.exec(entry.url);
+        return parts ? Number(parts[1]) : null;
+    };
+    let latest = '';
+    Array.from(entries.values()).filter(entry => numberOf(entry) !== null)
+        .sort((a, b) => numberOf(a) - numberOf(b) || ((a.added || '') < (b.added || '') ? -1 : 1))
+        .reduce((groups, entry) => {
+            const last = groups[groups.length - 1];
+            if (last && numberOf(last[0]) === numberOf(entry)) last.push(entry);
+            else groups.push([entry]);
+            return groups;
+        }, [])
+        .forEach(group => {
+            group.forEach(entry => { if (entry.added && entry.added > latest) latest = entry.added; });
+            group.forEach(entry => { entry.updated = latest || null; });
+        });
+}
+
 function readSnapshot(snapshot) {
     if (!isObject(snapshot)) throw invalid('The catalog is not a JSON object.');
     if (snapshot.schemaVersion !== 1) throw invalid('The catalog uses a format this version does not know. Update the installer.');
@@ -185,6 +210,7 @@ function readSnapshot(snapshot) {
         else skipped++;
     });
     if (!entries.size) throw invalid('The catalog has no usable packages.');
+    addUpdateDates(entries);
     return { time, categories, entries, skipped };
 }
 
@@ -277,6 +303,7 @@ function toApp(group, tvVersion) {
         category: main.category,
         repoUrl: main.repoUrl,
         added: variants.map(entry => entry.added).filter(Boolean).sort()[0] || null,
+        updated: variants.map(entry => entry.updated).filter(Boolean).sort().pop() || null,
         icon: firstValue('icon'),
         previewImage: firstValue('previewImage'),
         variants: variants.map(entry => ({

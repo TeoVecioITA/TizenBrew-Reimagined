@@ -1,6 +1,7 @@
 import { CheckIcon, ClipboardDocumentCheckIcon, XMarkIcon } from '@heroicons/react/24/solid';
 import { useContext } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
+import { isPhone } from '../alerts/problems.js';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import { Events } from '../WebSocketClient.js';
 import '../../styles/tools.css';
@@ -12,7 +13,7 @@ export default function FinalCheck() {
     const { state } = useContext(GlobalStateContext);
     const { t } = useTranslation();
     const { finalCheck } = state.sharedData;
-    if (!finalCheck.active) return null;
+    if (!finalCheck.active || isPhone) return null;
     const finished = progress[finalCheck.state] || 0;
     const isDone = finalCheck.state === 'done';
 

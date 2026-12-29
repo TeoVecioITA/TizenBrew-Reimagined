@@ -368,6 +368,16 @@
                     "Als je de app verwijdert, worden ook de gegevens en de modules die je op de tv hebt toegevoegd gewist.",
                     "Blijf vanaf nu deze computer gebruiken. Het installatieprogramma gebruikt waar mogelijk dezelfde certificaatsleutel, ook als je opnieuw inlogt."
                 ]
+            },
+            "systemUpdate": {
+                "title": "De apps zijn weg na een Samsung-update",
+                "cause": "Een systeemupdate kan de ontwikkelaarsmodus uitzetten en apps verwijderen die niet uit de Samsung-store komen.",
+                "fixes": [
+                    "Open op de tv Apps, druk op 1 2 3 4 5, zet de ontwikkelaarsmodus aan en voer bij Host PC IP het IP-adres van deze computer in.",
+                    "Houd de aan/uit-knop ingedrukt tot het Samsung-logo verschijnt en verbind daarna met de tv op de startpagina.",
+                    "Op de startpagina staat welke apps ontbreken. Kies “$t(reminders.missing.restore)”.",
+                    "Zet aan het eind Host PC IP weer op 127.0.0.1, zoals in de laatste stap van de gids."
+                ]
             }
         }
     },
@@ -412,7 +422,6 @@
         "file": {
             "description": "Heb je al apps gedownload? Kies een of meer .wgt- of .tpk-bestanden of sleep ze hierheen.",
             "action": "Bestanden kiezen",
-            "drop": "Laat de bestanden los om ze te installeren.",
             "wrongType": "Dit bestand kan niet worden geïnstalleerd. Kies een .wgt- of .tpk-bestand.",
             "unreadable": "Het bestand is leeg of kan niet worden gelezen. Download het opnieuw en probeer het nog eens.",
             "tooMany": "Kies maximaal {{max}} bestanden tegelijk.",
@@ -457,7 +466,7 @@
         "certificateReady": "Samsung-certificaat gemaakt. Je kunt nu installeren.",
         "installed": "Installatie voltooid: {{app}}. Je vindt de app bij Apps op de tv.",
         "installedTizenBrew": "TizenBrew is geïnstalleerd. Zet nu op de tv Host PC IP op 127.0.0.1, start de tv opnieuw op en open TizenBrew via Apps.",
-        "certificateNotCopied": "De tv heeft de kopie van je certificaat niet geaccepteerd. Blijf apps vanaf deze computer installeren en updaten: het installatieprogramma op de tv zou een ander certificaat gebruiken, en de tv weigert updates die met een ander certificaat zijn ondertekend.",
+        "certificateNotCopied": "De tv heeft geen kopie van je certificaat. Blijf apps vanaf deze computer installeren en updaten: het installatieprogramma op de tv zou een ander certificaat gebruiken, en de tv weigert updates die met een ander certificaat zijn ondertekend.",
         "installedTizenBrewTv": "TizenBrew is geïnstalleerd. Open het via Apps op de tv.",
         "dataLoss": "Hiermee wordt {{app}} met alle gegevens en instellingen van de tv verwijderd. Dit kan niet ongedaan worden gemaakt.",
         "dataLossTizenBrew": "Hiermee wordt TizenBrew met de instellingen en de modules die je hebt toegevoegd van de tv verwijderd. Dit kan niet ongedaan worden gemaakt: je moet de modules opnieuw toevoegen.",
@@ -485,7 +494,8 @@
             "notNow": "Niet nu",
             "understood": "OK",
             "openTools": "Hulpmiddelen openen",
-            "openDownload": "Downloadpagina openen"
+            "openDownload": "Downloadpagina openen",
+            "checkConnection": "Probleem zoeken"
         },
         "signInAgainNote": "Je huidige certificaat blijft staan tot opnieuw inloggen is gelukt. Het installatieprogramma houdt waar mogelijk dezelfde sleutel, zodat je eerder geïnstalleerde apps nog kunt updaten.",
         "removed": {
@@ -961,6 +971,12 @@
         "noFavorites": {
             "title": "Nog geen favorieten",
             "text": "Druk op de ster bij een app en je vindt die hier terug."
+        },
+        "recentlyUpdated": "Bijgewerkt",
+        "updatedBadge": "Bijgewerkt",
+        "hide": {
+            "paid": "Betaalde verbergen",
+            "closed": "Gesloten code verbergen"
         }
     },
     "discovery": {
@@ -1136,7 +1152,8 @@
             "sign-in": "Log in bij Samsung om door te gaan.",
             "connection": "De verbinding met de tv is verbroken. Verbind opnieuw en ga dan door.",
             "network": "Er is geen internetverbinding. Controleer die en ga dan door.",
-            "storage": "De tv is vol. Verwijder er iets van en ga dan door."
+            "storage": "De tv is vol. Verwijder er iets van en ga dan door.",
+            "restart": "Het programma is gesloten voordat deze apps waren geïnstalleerd. Het gaat verder als de tv verbonden is."
         }
     },
     "myApps": {
@@ -1201,7 +1218,8 @@
         "waiting": "De nieuwe versie is klaar. Die start zodra het werk op de tv af is.",
         "restarting": "Herstarten met de nieuwe versie. Deze pagina komt vanzelf terug.",
         "failed": "Het bijwerken is niet gelukt, dus je hebt nog de oude versie. Probeer het opnieuw of download de nieuwe versie van de pagina.",
-        "done": "Bijgewerkt naar versie {{version}}."
+        "done": "Bijgewerkt naar versie {{version}}.",
+        "notes": "Wat is er nieuw"
     },
     "lists": {
         "title": "Jouw bundels",
@@ -1234,6 +1252,29 @@
         "errors": {
             "FILE_INVALID": "Dit bestand is geen lijst met apps, of het is beschadigd. Kies een bestand dat eindigt op .tbapps.",
             "FILE_TOO_NEW": "Dit bestand komt uit een nieuwere versie van TizenBrew Reimagined. Werk de app bij en open het opnieuw."
+        },
+        "tvs": {
+            "title": "Installeren op",
+            "help": "De tv's worden na elkaar gedaan. Ze moeten allemaal aanstaan en elk moet deze computer accepteren."
+        },
+        "fromTv": {
+            "action": "Van een tv kopiëren",
+            "title": "Apps van je tv's",
+            "text": "Alles wat je vanaf deze computer hebt geïnstalleerd, wordt per tv onthouden. Kies er een om dezelfde apps op de verbonden tv te installeren.",
+            "empty": "Er is nog niets vanaf deze computer geïnstalleerd.",
+            "count_one": "{{count}} app",
+            "count_other": "{{count}} apps",
+            "current": "nu verbonden",
+            "folder": "Na elke installatie wordt een kopie van elke lijst opgeslagen in: {{folder}}"
+        },
+        "link": {
+            "copy": "Link kopiëren",
+            "copied": "De link is gekopieerd. Je vriend opent hem op een computer waarop TizenBrew Reimagined draait, of plakt hem bij “Link openen”.",
+            "open": "Link openen",
+            "show": "Apps tonen",
+            "label": "Link van de bundel",
+            "help": "Plak de hele link die je hebt gekregen.",
+            "invalid": "Dit is geen volledige bundellink. Kopieer hem opnieuw, van het begin tot het eind."
         }
     },
     "gameHost": {
@@ -1250,5 +1291,181 @@
         "pinText": "Dat doe je op de pagina van het programma op deze computer. De eerste keer waarschuwt de browser voor het certificaat: dat is normaal, want de pagina staat op je eigen computer.",
         "openPin": "Pagina voor de pincode openen",
         "firewall": "Vindt de tv de computer niet? Controleer of beide op hetzelfde netwerk zitten en of de firewall het programma doorlaat."
+    },
+    "connectionCheck": {
+        "action": "Zoek het verbindingsprobleem",
+        "running": "De verbinding controleren…",
+        "unavailable": "De controle is niet gelukt. Probeer het opnieuw.",
+        "again": "Opnieuw controleren",
+        "steps": {
+            "network": "Deze computer zit op een netwerk",
+            "tv": "De tv staat aan en reageert",
+            "developer": "De ontwikkelaarsmodus staat aan",
+            "host": "Host PC IP is het adres van deze computer",
+            "port": "De tv accepteert verbindingen"
+        },
+        "states": {
+            "ok": "OK",
+            "failed": "Hier zit een probleem",
+            "unknown": "Niet gecontroleerd"
+        },
+        "results": {
+            "none": {
+                "title": "De verbinding werkt",
+                "text": "{{name}} reageert en accepteert deze computer. Ben je nog niet verbonden? Kies dan “Verbinden met tv”."
+            },
+            "network": {
+                "title": "Deze computer zit niet op een netwerk",
+                "text": "Verbind hem met hetzelfde wifi- of kabelnetwerk als de tv en controleer opnieuw."
+            },
+            "no-address": {
+                "title": "Het adres van de tv ontbreekt",
+                "text": "Voer op de startpagina het IP-adres van de tv in en controleer opnieuw."
+            },
+            "tv": {
+                "title": "De tv reageert niet",
+                "text": "Niets reageert op {{ip}}. Zet de tv aan, controleer of hij op hetzelfde netwerk zit en niet op gastwifi, en vergelijk het adres met dat in de netwerkinstellingen van de tv."
+            },
+            "developer": {
+                "title": "De ontwikkelaarsmodus staat uit",
+                "text": "Open op de tv Apps en druk op 1 2 3 4 5. Zet de ontwikkelaarsmodus aan, voer bij Host PC IP het adres hieronder in en houd de aan/uit-knop ingedrukt tot de tv opnieuw opstart."
+            },
+            "host": {
+                "title": "De tv verwacht een andere computer",
+                "text": "Op de tv staat Host PC IP op {{host}}. Open op de tv Apps, druk op 1 2 3 4 5, voer het adres hieronder in en houd de aan/uit-knop ingedrukt tot de tv opnieuw opstart."
+            },
+            "port": {
+                "title": "De tv moet opnieuw opstarten",
+                "text": "De instellingen kloppen, maar de tv accepteert nog geen verbindingen. Houd de aan/uit-knop van de afstandsbediening ingedrukt tot het Samsung-logo verschijnt. Controleer ook of geen ander programma of andere computer met de tv verbonden is."
+            }
+        }
+    },
+    "reminders": {
+        "title": "Nog te doen",
+        "renew": "Opnieuw inloggen",
+        "address": {
+            "title": "Deze computer heeft een nieuw adres",
+            "text": "{{name}} verwacht nog {{from}} en zal de verbinding dus weigeren. Open op de tv Apps, druk op 1 2 3 4 5, voer bij Host PC IP het adres hieronder in en start de tv opnieuw op."
+        },
+        "missing": {
+            "title_one": "{{count}} app staat niet meer op de tv",
+            "title_other": "{{count}} apps staan niet meer op de tv",
+            "text": "Ontbreekt: {{apps}}. Een Samsung-systeemupdate of een reset kan ze verwijderen.",
+            "restore": "Opnieuw installeren",
+            "forget": "Ik heb ze verwijderd",
+            "list": "Ontbrekende apps"
+        },
+        "expiry": {
+            "title": "Je certificaat verloopt op {{date}}",
+            "text": "Daarna kun je er geen apps meer mee installeren of updaten. Verbind de tv en log opnieuw in bij Samsung om het te vernieuwen."
+        },
+        "expired": {
+            "title": "Je certificaat is verlopen op {{date}}",
+            "text": "Verbind de tv en log opnieuw in bij Samsung. Zonder nieuw certificaat weigert de tv nieuwe apps en updates."
+        },
+        "backup": {
+            "title": "Bewaar een kopie van je certificaat",
+            "text": "Gaat deze computer stuk, dan kun je alleen met deze kopie de apps op je tv nog updaten zonder ze eerst te verwijderen."
+        },
+        "updates": {
+            "title_one": "{{count}} app heeft een update",
+            "title_other": "{{count}} apps hebben een update",
+            "text": "Nieuwe versies voor: {{apps}}."
+        }
+    },
+    "details": {
+        "author": "Maker",
+        "category": "Categorie",
+        "version": "Versie",
+        "size": "Grootte",
+        "required": "Werkt op",
+        "added": "Toegevoegd",
+        "updated": "Laatste update",
+        "source": "Projectpagina",
+        "moreTvs": "Op meerdere tv's",
+        "preview": "Afbeelding van {{app}}",
+        "translate": "Beschrijving vertalen",
+        "translating": "Vertalen…",
+        "permissionsTitle": "Wat de app op de tv mag gebruiken",
+        "showPermissions": "Rechten tonen (downloadt {{size}})",
+        "loadingPermissions": "Het pakket lezen…",
+        "permissionsFailed": "Het pakket kon niet worden gelezen. Probeer het later opnieuw.",
+        "noPermissions": "De app vraagt geen rechten.",
+        "permissions": {
+            "internet": "Internet",
+            "remote": "Toetsen van de afstandsbediening",
+            "launch": "Andere apps openen",
+            "files": "Bestanden en opslag",
+            "sound": "Volume en geluid",
+            "window": "Video en venster op het scherm",
+            "display": "Scherm en stroom",
+            "apps": "Zien welke apps er zijn geïnstalleerd",
+            "install": "Apps installeren en verwijderen",
+            "device": "Informatie over de tv en het netwerk",
+            "microphone": "Microfoon",
+            "camera": "Camera",
+            "bluetooth": "Bluetooth"
+        },
+        "similar": "Vergelijkbare apps",
+        "report": "Werkt deze app niet op je tv?"
+    },
+    "notes": {
+        "title": "Notitie over {{app}}",
+        "label": "Je notitie",
+        "help": "Alleen jij ziet die. Hij blijft op deze computer.",
+        "add": "Notitie toevoegen",
+        "change": "Notitie wijzigen"
+    },
+    "versions": {
+        "action": "Oudere versies",
+        "title": "Versies van {{app}}",
+        "loading": "Andere versies zoeken…",
+        "text": "Werkt de nieuwe versie niet goed? Ga terug naar een oudere. Weigert de tv die, verwijder dan eerst de app en installeer hem daarna.",
+        "none": "Er is nog geen oudere versie. Vanaf nu worden de pakketten die je installeert hier bewaard.",
+        "failed": "De versies konden niet worden geladen. Probeer het opnieuw.",
+        "kept": "Op deze computer",
+        "releases": "Op GitHub",
+        "current": "Geïnstalleerd",
+        "unknown": "Onbekende versie",
+        "savedOn": "bewaard op {{date}}",
+        "beta": "testversie",
+        "installVersion": "Versie {{version}} installeren",
+        "offline": "GitHub is nu niet bereikbaar, dus die versies ontbreken."
+    },
+    "history": {
+        "title": "Geschiedenis",
+        "text": "Wat vanaf deze computer is geïnstalleerd en verwijderd.",
+        "empty": "Nog niets. Dit vult zich bij elke installatie.",
+        "all": "Alles tonen ({{count}})",
+        "less": "Minder tonen",
+        "clear": "Wissen"
+    },
+    "phone": {
+        "title": "Gebruik het op je telefoon",
+        "text": "Open deze pagina op een telefoon op dezelfde wifi, bijvoorbeeld vanaf de bank. Het staat uit tot je het aanzet en stopt samen met dit programma.",
+        "start": "Aanzetten",
+        "stop": "Uitzetten",
+        "scan": "Scan de code met de camera en vul de pincode in.",
+        "code": "QR-code met het adres van deze pagina",
+        "connected_one": "{{count}} telefoon verbonden",
+        "connected_other": "{{count}} telefoons verbonden",
+        "firewall": "Opent de pagina niet op de telefoon? Misschien heeft de firewall van deze computer om toestemming gevraagd: sta het toe voor privénetwerken.",
+        "signIn": "Je moet inloggen bij Samsung. Doe dat op de computer, daar staat hetzelfde venster open: daarna gaat de installatie verder.",
+        "pin": {
+            "title": "Vul de pincode in",
+            "text": "Die zie je op de computer, bij Hulpmiddelen.",
+            "wrong": "Verkeerde pincode. Probeer het opnieuw.",
+            "button": "Doorgaan"
+        },
+        "problems": {
+            "too-many": "Uitgezet na te veel verkeerde pincodes. Zet het weer aan voor een nieuwe.",
+            "port": "Starten is niet gelukt, omdat een ander programma dezelfde poort gebruikt.",
+            "no-network": "Deze computer zit niet op een netwerk."
+        }
+    },
+    "drop": {
+        "title": "Sleep de bestanden hierheen",
+        "text": "Apps (.wgt, .tpk) of een bundel (.tbapps)",
+        "connectFirst": "Verbind eerst je tv en sleep het bestand dan opnieuw hierheen."
     }
 }

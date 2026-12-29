@@ -13,6 +13,23 @@ export function hidePrivate(text) {
         .replace(/[A-Za-z0-9+/=_-]{40,}/g, '[hidden]');
 }
 
+/** The page for telling that an app does not work, with the TV and the package already in it. */
+export function appReportUrl({ app, variant, tvModel, tizen, version }) {
+    const body = [
+        '### What happens',
+        '<!-- For example: it does not open, the screen stays black. You can write in your own language. -->',
+        '',
+        '',
+        '### Details',
+        `- App: ${app.name}`,
+        `- Package: ${variant.file}${variant.version ? ` (${variant.version})` : ''}`,
+        `- TV: ${hidePrivate(tvModel) || ''}`,
+        `- Tizen: ${tizen || ''}`,
+        `- TizenBrew Reimagined: ${version || 'unknown'}`
+    ].join('\n');
+    return `${NEW_ISSUE}?title=${encodeURIComponent(`App does not work: ${app.name}`)}&body=${encodeURIComponent(body)}`;
+}
+
 /** The page for a new issue, with everything the installer knows about the problem already in it. */
 export function reportUrl({ code, detail, context }, { title, version }) {
     const app = context.repo || context.marketFile || context.app;

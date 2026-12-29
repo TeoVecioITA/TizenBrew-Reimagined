@@ -2,6 +2,7 @@ import { ArrowDownTrayIcon, ArrowPathIcon, SparklesIcon } from '@heroicons/react
 import { useContext, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import { GlobalStateContext } from '../ClientContext.jsx';
+import Markdown from '../Markdown.jsx';
 import { useInstaller } from '../useInstaller.js';
 import ToolDialog, { DialogButton } from './ToolDialog.jsx';
 
@@ -27,6 +28,11 @@ export function UpdateProgress({ install }) {
             </div>
         </div>
     );
+}
+
+export function ReleaseNotes({ notes, isOpen }) {
+    const { t } = useTranslation();
+    return <details className="update-notes" open={isOpen}><summary>{t('update.notes')}</summary><Markdown text={notes} /></details>;
 }
 
 /** Shows up as soon as a newer version was found. "Later" keeps it closed until the app is started again. */
@@ -73,6 +79,7 @@ export default function UpdateDialog({ isBlocked }) {
         >
             <p className="alert-text">{t(phase === 'failed' ? 'update.failed' : 'update.text')}</p>
             {isRunning && <UpdateProgress install={appInfo.install} />}
+            {!isRunning && update.notes && <ReleaseNotes notes={update.notes} isOpen />}
         </ToolDialog>
     );
 }

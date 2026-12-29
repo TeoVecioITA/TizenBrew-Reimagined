@@ -252,4 +252,4 @@ function createTvDiscovery(options) {
     return { start, stop, getState };
 }
 
-module.exports = { createTvDiscovery, describeTv, readTvInfo };
+module.exports = { createTvDiscovery, describeTv, readTvInfo, isPortOpen };

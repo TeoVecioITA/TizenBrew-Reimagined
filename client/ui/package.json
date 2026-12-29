@@ -7,6 +7,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test test/*.test.js",
+    "test:page": "node --test test/page/page.js",
     "check-translations": "node scripts/check-translations.js"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "postcss-preset-env": "^10.1.2",
     "preact": "^10.25.3",
     "preact-iso": "^2.8.1",
+    "qrcode-generator": "^2.0.4",
     "react": "npm:@preact/compat",
     "react-dom": "npm:@preact/compat",
     "react-i18next": "^15.4.0"

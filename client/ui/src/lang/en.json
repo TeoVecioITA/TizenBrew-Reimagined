@@ -368,6 +368,16 @@
                     "Removing the app also erases its data and the modules you added on the TV.",
                     "From then on, keep using this computer. The installer reuses the same certificate key whenever it can, even if you sign in again."
                 ]
+            },
+            "systemUpdate": {
+                "title": "The apps are gone after a Samsung update",
+                "cause": "A system update can turn Developer Mode off and remove apps that are not from the Samsung store.",
+                "fixes": [
+                    "On the TV open Apps, press 1 2 3 4 5, turn Developer Mode on and enter the IP of this computer as Host PC IP.",
+                    "Hold Power until the Samsung logo appears, then connect the TV on the home page.",
+                    "The home page tells which apps are missing. Choose “$t(reminders.missing.restore)”.",
+                    "At the end, set Host PC IP to 127.0.0.1 again, as in the last step of the guide."
+                ]
             }
         }
     },
@@ -412,7 +422,6 @@
         "file": {
             "description": "Already downloaded some apps? Choose one or more .wgt or .tpk files, or drop them here.",
             "action": "Choose files",
-            "drop": "Drop the files to install them.",
             "wrongType": "This file cannot be installed. Choose a .wgt or .tpk file.",
             "unreadable": "The file is empty or cannot be read. Download it again and retry.",
             "tooMany": "Choose at most {{max}} files at a time.",
@@ -457,7 +466,7 @@
         "certificateReady": "Samsung certificate created. You can install now.",
         "installed": "Installation complete: {{app}}. You'll find it under Apps on the TV.",
         "installedTizenBrew": "TizenBrew is installed. Next, set Host PC IP to 127.0.0.1 on the TV and restart it, then open TizenBrew from Apps.",
-        "certificateNotCopied": "The TV did not accept a copy of your certificate. Keep installing and updating apps from this computer: the installer on the TV would use another certificate, and the TV refuses updates signed with a different one.",
+        "certificateNotCopied": "The TV has no copy of your certificate. Keep installing and updating apps from this computer: the installer on the TV would use another certificate, and the TV refuses updates signed with a different one.",
         "installedTizenBrewTv": "TizenBrew is installed. Open it from Apps on the TV.",
         "dataLoss": "This deletes {{app}} from the TV together with its data and settings. It can't be undone.",
         "dataLossTizenBrew": "This deletes TizenBrew from the TV together with its settings and the modules you added. It can't be undone: you'll have to add the modules again.",
@@ -485,7 +494,8 @@
             "notNow": "Not now",
             "understood": "OK",
             "openTools": "Open tools",
-            "openDownload": "Open the download page"
+            "openDownload": "Open the download page",
+            "checkConnection": "Find the problem"
         },
         "signInAgainNote": "Your current certificate stays in place until the new sign-in succeeds. The installer keeps its key whenever it can, so apps you already installed can still be updated.",
         "removed": {
@@ -961,6 +971,12 @@
         "noFavorites": {
             "title": "No favorites yet",
             "text": "Press the star on an app and you will find it here."
+        },
+        "recentlyUpdated": "Updated",
+        "updatedBadge": "Updated",
+        "hide": {
+            "paid": "Hide paid apps",
+            "closed": "Hide closed source"
         }
     },
     "discovery": {
@@ -1136,7 +1152,8 @@
             "sign-in": "Sign in to Samsung to continue.",
             "connection": "The TV was disconnected. Connect it again, then continue.",
             "network": "There is no internet connection. Check it, then continue.",
-            "storage": "The TV is full. Delete something from it, then continue."
+            "storage": "The TV is full. Delete something from it, then continue.",
+            "restart": "The program was closed before these apps were installed. It continues when the TV is connected."
         }
     },
     "myApps": {
@@ -1201,7 +1218,8 @@
         "waiting": "The new version is ready. It starts as soon as the work on the TV is finished.",
         "restarting": "Restarting with the new version. This page comes back by itself.",
         "failed": "The update did not work, so you still have the old version. Try again, or download the new one from its page.",
-        "done": "Updated to version {{version}}."
+        "done": "Updated to version {{version}}.",
+        "notes": "What's new"
     },
     "lists": {
         "title": "Your bundles",
@@ -1234,6 +1252,29 @@
         "errors": {
             "FILE_INVALID": "This file is not a list of apps, or it is damaged. Choose one that ends in .tbapps.",
             "FILE_TOO_NEW": "This file comes from a newer version of TizenBrew Reimagined. Update the app, then open it again."
+        },
+        "tvs": {
+            "title": "Install on",
+            "help": "The TVs are done one after the other. All of them have to be on, and each has to accept this computer."
+        },
+        "fromTv": {
+            "action": "Copy from a TV",
+            "title": "Apps of your TVs",
+            "text": "Everything you installed from this computer is remembered for each TV. Choose one to install the same apps on the connected TV.",
+            "empty": "Nothing was installed from this computer yet.",
+            "count_one": "{{count}} app",
+            "count_other": "{{count}} apps",
+            "current": "connected now",
+            "folder": "A copy of each list is saved after every install in: {{folder}}"
+        },
+        "link": {
+            "copy": "Copy the link",
+            "copied": "The link is copied. Your friend opens it on a computer where TizenBrew Reimagined is running, or pastes it in “Open a link”.",
+            "open": "Open a link",
+            "show": "Show the apps",
+            "label": "Link of the bundle",
+            "help": "Paste the whole link that you received.",
+            "invalid": "This is not a complete bundle link. Copy it again, from the beginning to the end."
         }
     },
     "gameHost": {
@@ -1250,5 +1291,181 @@
         "pinText": "It goes on the page of the program on this computer. The browser warns about the certificate the first time: that is normal, because the page is on your own computer.",
         "openPin": "Open the PIN page",
         "firewall": "If the TV does not find the computer, check that both are on the same network and that the firewall lets the program through."
+    },
+    "connectionCheck": {
+        "action": "Find the problem with the connection",
+        "running": "Checking the connection…",
+        "unavailable": "The check did not work. Try again.",
+        "again": "Check again",
+        "steps": {
+            "network": "This computer is on a network",
+            "tv": "The TV is on and answers",
+            "developer": "Developer Mode is on",
+            "host": "Host PC IP is the address of this computer",
+            "port": "The TV accepts connections"
+        },
+        "states": {
+            "ok": "OK",
+            "failed": "There is a problem here",
+            "unknown": "Not checked"
+        },
+        "results": {
+            "none": {
+                "title": "The connection works",
+                "text": "{{name}} answers and accepts this computer. If you are not connected yet, choose “Connect to TV”."
+            },
+            "network": {
+                "title": "This computer is not on a network",
+                "text": "Connect it to the same Wi-Fi or cable network as the TV, then check again."
+            },
+            "no-address": {
+                "title": "The address of the TV is missing",
+                "text": "Enter the IP address of the TV on the home page, then check again."
+            },
+            "tv": {
+                "title": "The TV does not answer",
+                "text": "Nothing answers at {{ip}}. Turn the TV on, check that it is on the same network and not on a guest Wi-Fi, and compare the address with the one in its network settings."
+            },
+            "developer": {
+                "title": "Developer Mode is off",
+                "text": "On the TV open Apps and press 1 2 3 4 5. Turn Developer Mode on, enter the address below as Host PC IP, then hold Power until the TV restarts."
+            },
+            "host": {
+                "title": "The TV expects another computer",
+                "text": "On the TV, Host PC IP is {{host}}. On the TV open Apps, press 1 2 3 4 5, enter the address below, then hold Power until the TV restarts."
+            },
+            "port": {
+                "title": "The TV needs a restart",
+                "text": "The settings are right, but the TV does not accept connections yet. Hold Power on the remote until the Samsung logo appears. Also check that no other program or computer is connected to the TV."
+            }
+        }
+    },
+    "reminders": {
+        "title": "To do",
+        "renew": "Sign in again",
+        "address": {
+            "title": "This computer has a new address",
+            "text": "{{name}} still expects {{from}}, so it will refuse the connection. On the TV open Apps, press 1 2 3 4 5, enter the address below as Host PC IP, then restart the TV."
+        },
+        "missing": {
+            "title_one": "{{count}} app is no longer on the TV",
+            "title_other": "{{count}} apps are no longer on the TV",
+            "text": "Missing: {{apps}}. A Samsung system update or a reset can remove them.",
+            "restore": "Install again",
+            "forget": "I removed them",
+            "list": "Missing apps"
+        },
+        "expiry": {
+            "title": "Your certificate expires on {{date}}",
+            "text": "After that you cannot install or update apps with it. Connect the TV and sign in to Samsung again to renew it."
+        },
+        "expired": {
+            "title": "Your certificate expired on {{date}}",
+            "text": "Connect the TV and sign in to Samsung again. Without a new certificate the TV refuses new apps and updates."
+        },
+        "backup": {
+            "title": "Save a copy of your certificate",
+            "text": "If this computer breaks, only with this copy you can still update the apps on your TV without removing them first."
+        },
+        "updates": {
+            "title_one": "{{count}} app has an update",
+            "title_other": "{{count}} apps have an update",
+            "text": "New versions for: {{apps}}."
+        }
+    },
+    "details": {
+        "author": "Author",
+        "category": "Category",
+        "version": "Version",
+        "size": "Size",
+        "required": "Works on",
+        "added": "Added",
+        "updated": "Last update",
+        "source": "Project page",
+        "moreTvs": "On several TVs",
+        "preview": "Picture of {{app}}",
+        "translate": "Translate the description",
+        "translating": "Translating…",
+        "permissionsTitle": "What it may use on the TV",
+        "showPermissions": "Show the permissions (downloads {{size}})",
+        "loadingPermissions": "Reading the package…",
+        "permissionsFailed": "The package could not be read. Try again later.",
+        "noPermissions": "It asks for no permissions.",
+        "permissions": {
+            "internet": "Internet",
+            "remote": "Keys of the remote",
+            "launch": "Open other apps",
+            "files": "Files and storage",
+            "sound": "Volume and sound",
+            "window": "Video and window on the screen",
+            "display": "Screen and power",
+            "apps": "See which apps are installed",
+            "install": "Install and remove apps",
+            "device": "Information about the TV and its network",
+            "microphone": "Microphone",
+            "camera": "Camera",
+            "bluetooth": "Bluetooth"
+        },
+        "similar": "Similar apps",
+        "report": "Does this app not work on your TV?"
+    },
+    "notes": {
+        "title": "Note about {{app}}",
+        "label": "Your note",
+        "help": "Only you see it. It stays on this computer.",
+        "add": "Add a note",
+        "change": "Change the note"
+    },
+    "versions": {
+        "action": "Earlier versions",
+        "title": "Versions of {{app}}",
+        "loading": "Looking for other versions…",
+        "text": "Does the new version not work well? Go back to an earlier one. If the TV refuses it, remove the app first and then install it.",
+        "none": "There is no earlier version yet. From now on, the packages you install are kept here.",
+        "failed": "The versions could not be loaded. Try again.",
+        "kept": "On this computer",
+        "releases": "On GitHub",
+        "current": "Installed",
+        "unknown": "Unknown version",
+        "savedOn": "saved on {{date}}",
+        "beta": "test version",
+        "installVersion": "Install version {{version}}",
+        "offline": "GitHub cannot be reached right now, so its versions are missing."
+    },
+    "history": {
+        "title": "History",
+        "text": "What was installed and removed from this computer.",
+        "empty": "Nothing yet. It fills up with every install.",
+        "all": "Show all ({{count}})",
+        "less": "Show less",
+        "clear": "Clear"
+    },
+    "phone": {
+        "title": "Use it from your phone",
+        "text": "Open this page on a phone in the same Wi-Fi, for example from the sofa. It is off until you switch it on, and ends with this program.",
+        "start": "Switch on",
+        "stop": "Switch off",
+        "scan": "Scan the code with the camera, then enter the PIN.",
+        "code": "QR code with the address of this page",
+        "connected_one": "{{count}} phone connected",
+        "connected_other": "{{count}} phones connected",
+        "firewall": "Does the page not open on the phone? The firewall of this computer may have asked for permission: allow it for private networks.",
+        "signIn": "Samsung needs you to sign in. Do it on the computer, where the same window is open: the install goes on from there.",
+        "pin": {
+            "title": "Enter the PIN",
+            "text": "You see it on the computer, in Tools.",
+            "wrong": "Wrong PIN. Try again.",
+            "button": "Continue"
+        },
+        "problems": {
+            "too-many": "Switched off after too many wrong PINs. Switch it on again to get a new one.",
+            "port": "It could not start, because another program uses the same port.",
+            "no-network": "This computer is not on a network."
+        }
+    },
+    "drop": {
+        "title": "Drop the files here",
+        "text": "Apps (.wgt, .tpk) or a bundle (.tbapps)",
+        "connectFirst": "Connect your TV first, then drop the file again."
     }
 }

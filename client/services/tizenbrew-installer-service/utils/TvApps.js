@@ -28,6 +28,7 @@ function parseAppList(text) {
                 name: toText(current.app_title, 120),
                 version: toText(current.app_version, 40),
                 installedAt: /^\d{4}-\d{2}-\d{2}/.test(current.install_date || '') ? current.install_date.slice(0, 10) : null,
+                size: Number(current.app_size) || 0,
                 isRemovable: current.is_removable !== '0',
                 // The store numbers its apps. An app that was added by hand has its package ID here, or nothing.
                 isFromStore: /^\d+$/.test(toText(current.app_id))
@@ -134,6 +135,7 @@ function describeApps(listed, records, catalog, releases) {
             name: own(app.packageId) ? own(app.packageId).name : record && record.name || app.name || shown && shown.name || app.packageId,
             version: app.version || null,
             installedAt: app.installedAt,
+            size: app.size || null,
             icon: shown ? shown.icon : null,
             source: repo ? 'github' : entry || files.length ? 'market' : 'file',
             repo,

@@ -1,0 +1,1468 @@
+{
+    "service": {
+        "alreadyRunning": "Der Dienst läuft bereits.",
+        "started": "Dienst gestartet.",
+        "waiting": "Bereit",
+        "offline": "Dienst läuft nicht"
+    },
+    "language": {
+        "name": "Deutsch",
+        "label": "Sprache"
+    },
+    "about": {
+        "appVersion": "App-Version",
+        "tizenVersion": "Tizen-Version",
+        "tvModel": "Fernsehermodell",
+        "title": "TizenBrew Installer",
+        "description": "Installiert TizenBrew und andere Tizen-Apps auf deinem Samsung-Fernseher.",
+        "service": "Installationsdienst",
+        "connectedTv": "Verbundener Fernseher",
+        "noTv": "Keiner",
+        "unknown": "Unbekannt"
+    },
+    "app": {
+        "launchFailed": "Der Dienst konnte nicht starten: {{message}}",
+        "globalNavigation": "Hauptnavigation"
+    },
+    "intro": {
+        "skip": "Intro überspringen"
+    },
+    "notifications": {
+        "title": "Letzte Aktivitäten",
+        "open": "Letzte Aktivitäten öffnen",
+        "close": "Letzte Aktivitäten schließen",
+        "empty": "Noch nichts passiert",
+        "dismiss": "Meldung schließen"
+    },
+    "connection": {
+        "CONNECTED": "Verbunden",
+        "CONNECTING": "Verbindet",
+        "RECONNECTING": "Verbindet neu",
+        "UNSTABLE": "Verbindung wackelt",
+        "DISCONNECTED": "Getrennt",
+        "ERROR": "Verbindungsfehler",
+        "attempt_one": "Versuch {{count}}",
+        "attempt_other": "Versuch {{count}}"
+    },
+    "errors": {
+        "debuggingNotEnabled": "Fehler: Keine Verbindung zum SDB-Daemon. Hast du Host PC IP wirklich auf 127.0.0.1 geändert? Falls ja, halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint."
+    },
+    "installStatus": {
+        "fetching": "App wird heruntergeladen",
+        "resigning": "App wird signiert",
+        "parsing": "App wird geprüft",
+        "installing": "Wird auf dem Fernseher installiert",
+        "installed": "Installiert",
+        "failed": "Installation fehlgeschlagen",
+        "installFailed": "Installation fehlgeschlagen: {{line}}",
+        "uninstalling": "Alte Version wird entfernt",
+        "preparing": "Wird vorbereitet",
+        "removed": "App entfernt"
+    },
+    "resigning": {
+        "resigningRequired": "Neu signieren nötig",
+        "resigningRequiredDesc": "Seit Tizen 7 müssen alle Pakete mit einem Samsung-Zertifikat neu signiert werden.\nScanne den QR-Code, melde dich bei deinem Samsung-Konto an und kopiere dann die JSON-Antwort, die du nach dem Anmelden bekommst.",
+        "resigningRequiredPCDesc": "Seit Tizen 7 müssen alle Pakete mit einem Samsung-Zertifikat neu signiert werden.\nKlicke auf den Knopf unten, um dich bei deinem Samsung-Konto anzumelden.",
+        "resigningRequiredOpenAuthButton": "Beim Samsung-Konto anmelden",
+        "resigningRequiredAccessInfo": "Wenn du die JSON-Antwort kopiert hast, öffne http://{{ip}}:4794, füge sie in das Eingabefeld ein und drücke auf „Submit“.",
+        "resigningDeviceSameNetwork": "Dein Gerät muss im selben Netzwerk sein wie dein Fernseher."
+    },
+    "installer": {
+        "installTB": "TizenBrew installieren",
+        "installTBI": "TizenBrew Installer installieren",
+        "connectToTV": "Fernseher verbinden",
+        "deviceSetup": "Gerät einrichten",
+        "serviceReady": "Dienst bereit",
+        "serviceOffline": "Dienst offline",
+        "connectionSubtitle": "Verbinde deinen Samsung-Fernseher mit diesem Computer, um Tizen-Apps zu installieren.",
+        "ipAddress": "IP-Adresse des Fernsehers",
+        "ipAddressHint": "Du findest die Adresse in den Netzwerkeinstellungen deines Fernsehers.",
+        "sameNetworkHint": "Fernseher und Computer müssen im selben Netzwerk sein.",
+        "updateTB": "TizenBrew aktualisieren",
+        "installFromUSB": "Von USB installieren",
+        "installFromGH": "Von GitHub installieren",
+        "selectToInstall": "Datei auswählen",
+        "installingAgain": "TizenBrew Installer ist als USB-Demo-Paket installiert. Er wird jetzt als normales Paket neu installiert.",
+        "alreadyInstalled": "TizenBrew Installer ist als USB-Demo-Paket installiert. Du kannst es jetzt deinstallieren.",
+        "usbTitle": "Von USB installieren",
+        "usbEmpty": "Auf dem USB-Stick wurde nichts zum Installieren gefunden.",
+        "usbHint": "Öffne einen Ordner und wähle ein .wgt- oder .tpk-Paket zum Installieren.",
+        "githubRepository": "GitHub-Repository im Format Besitzer/Repository",
+        "githubHint": "Tippe Besitzer/Repository ein oder füge den github.com-Link ein."
+    },
+    "installerDesktop": {
+        "sdbConnectionRefused": "Keine Verbindung zum SDB-Daemon. Prüfe, ob der Fernseher an ist und die IP stimmt.",
+        "sdbConnectionReset": "Keine Verbindung zum SDB-Daemon. Entweder steht bei Host PC IP nicht die IP dieses Geräts, oder du hast den Fernseher nicht richtig neu gestartet. Halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint."
+    },
+    "setupGuide": {
+        "openGuide": "Neu hier? Folge der Anleitung",
+        "backToInstaller": "Zurück zum Installer",
+        "openInstaller": "Installer-Seite öffnen",
+        "title": "TizenBrew-Anleitung",
+        "intro": "So bringst du TizenBrew auf deinen Samsung-Fernseher: einfach erklärt, ein kleiner Schritt nach dem anderen.",
+        "credit": "Anleitung von Teoz",
+        "original": "Originalanleitung auf Notion",
+        "discord": "Offizielles Discord",
+        "facts": {
+            "what": {
+                "title": "Was ist das?",
+                "text": "Mit TizenBrew installierst du Web-Apps aus der Community und veränderte Apps wie TizenTube auf deinem Fernseher, ohne jedes Mal Tizen Studio zu brauchen."
+            },
+            "tvs": {
+                "title": "Welche Fernseher?",
+                "text": "Samsung-Fernseher mit Tizen 3.0 oder neuer, also Modelle ab 2017."
+            },
+            "need": {
+                "title": "Was brauchst du?",
+                "text": "Diesen Computer, den Fernseher und seine Fernbedienung, alles im selben Netzwerk. Kein USB-Stick nötig, und Node.js ist schon eingebaut."
+            }
+        },
+        "navigation": "Schritte der Anleitung",
+        "progress": "{{done}} von {{total}} Schritten erledigt",
+        "stepLabel": "Schritt {{current}} von {{total}}",
+        "stepOpenLabel": "Schritt {{number}}: {{title}}",
+        "stepDoneLabel": "Schritt {{number}}: {{title}}, erledigt",
+        "optional": "Freiwillig",
+        "restartGuide": "Anleitung neu starten",
+        "previous": "Zurück",
+        "next": "Fertig, weiter",
+        "finish": "Fertig, zum Installer",
+        "skipOptional": "Überspringen",
+        "copy": "Kopieren",
+        "copyValue": "{{value}} kopieren",
+        "copied": "Kopiert",
+        "copyFallback": "Kopieren ging nicht. Markiere den Text und kopiere ihn selbst.",
+        "visualNote": "Die Bilder sind vereinfachte Zeichnungen. Namen und Positionen der Menüs sind je nach Modell und Softwareversion anders.",
+        "ipMap": {
+            "title": "Zwei Adressen, nicht vertauschen",
+            "goesTo": "gehört zu",
+            "now": "Die brauchst du jetzt",
+            "note": "Das sind nur Beispiele: Deine sehen anders aus.",
+            "pc": {
+                "from": "IP des Computers",
+                "to": "Am Fernseher",
+                "where": "Entwicklermodus → Host PC IP"
+            },
+            "tv": {
+                "from": "IP des Fernsehers",
+                "to": "Am Computer",
+                "where": "Installer → $t(installer.ipAddress)"
+            }
+        },
+        "visuals": {
+            "apps": "Apps",
+            "settings": "Einstellungen",
+            "developerMode": "Entwicklermodus",
+            "on": "Ein",
+            "network": "Netzwerk",
+            "status": "Status",
+            "connected": "Verbunden",
+            "ipAddress": "IP-Adresse",
+            "releaseNow": "Jetzt loslassen",
+            "blackPage": "Eine schwarze Seite ist normal",
+            "blackPageWait": "Warte: Das kann ein paar Minuten dauern",
+            "orderCertificate": "erstellt das Zertifikat",
+            "orderInstaller": "installiert die App",
+            "orderTizenbrew": "installiert die App",
+            "repositoryFormat": "Besitzer/Repository"
+        },
+        "steps": {
+            "prepare": {
+                "short": "IP des Computers",
+                "title": "IP-Adresse deines Computers finden",
+                "description": "Der Fernseher nimmt nur Verbindungen von einem Computer an, den er kennt. Darum brauchst du zuerst die Adresse dieses Computers.",
+                "actions": {
+                    "sameNetwork": {
+                        "title": "Bring Fernseher und Computer ins selbe Netzwerk.",
+                        "text": "Derselbe Router zu Hause, per WLAN oder Kabel. Im Gast-WLAN sehen sich die Geräte oft nicht."
+                    },
+                    "ipv4": {
+                        "title": "Merk dir die IP-Adresse dieses Computers.",
+                        "text": "Der Installer hat sie schon für dich gefunden. Im nächsten Schritt gibst du sie am Fernseher ein."
+                    }
+                }
+            },
+            "developerMode": {
+                "short": "Entwicklermodus",
+                "title": "Entwicklermodus am Fernseher einschalten",
+                "description": "Hier sagst du dem Fernseher, welcher Computer Apps installieren darf.",
+                "actions": {
+                    "openApps": {
+                        "title": "Drücke am Fernseher Home, öffne Apps und dann die App-Einstellungen.",
+                        "text": "Such nach einem Zahnrad, „Einstellungen“ oder „Alle installierten Apps anzeigen“."
+                    },
+                    "enterCode": {
+                        "title": "Drücke 1 2 3 4 5 auf der Fernbedienung.",
+                        "text": "Öffne nicht die Suche, drücke einfach die Zahlen. Hat deine Fernbedienung keine Zahlentasten, nimm die Tastatur auf dem Bildschirm. Dann erscheint das Fenster für den Entwicklermodus (Developer Mode)."
+                    },
+                    "turnOn": {
+                        "title": "Stell den Entwicklermodus auf „Ein“.",
+                        "text": "Das Feld für die Adresse ist im selben Fenster."
+                    },
+                    "hostIp": {
+                        "title": "Gib bei Host PC IP die IP deines Computers ein und wähle OK.",
+                        "text": "Nicht die IP des Fernsehers und auch nicht 127.0.0.1: Die kommt erst im letzten Schritt."
+                    }
+                }
+            },
+            "restart": {
+                "short": "Neustart",
+                "title": "IP des Fernsehers notieren, dann neu starten",
+                "description": "Der Entwicklermodus funktioniert erst nach einem richtigen Neustart.",
+                "actions": {
+                    "tvIp": {
+                        "title": "Öffne am Fernseher die Netzwerkeinstellungen und schreib dir seine IP-Adresse auf.",
+                        "text": "Meist unter Einstellungen → Netzwerk oder WLAN, dann bei den erweiterten Einstellungen oder IP-Einstellungen."
+                    },
+                    "holdPower": {
+                        "title": "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint.",
+                        "text": "Halte weiter, auch wenn der Bildschirm dunkel wird. Kurzes Drücken schickt den Fernseher nur in den Standby, das reicht nicht."
+                    },
+                    "wait": {
+                        "title": "Warte auf den Startbildschirm des Fernsehers.",
+                        "text": "Lass den Installer am Computer offen: Er sucht den Fernseher selbst und zeigt ihn hier an, sobald er bereit ist."
+                    }
+                }
+            },
+            "connect": {
+                "short": "Verbinden",
+                "title": "Installer mit dem Fernseher verbinden",
+                "description": "Zurück zum Computer. Diesmal brauchst du die Adresse des Fernsehers.",
+                "actions": {
+                    "openPage": {
+                        "title": "Öffne die Installer-Seite.",
+                        "text": "Die Anleitung merkt sich, wo du bist. Du kannst jederzeit zurückkommen."
+                    },
+                    "enterIp": {
+                        "title": "Gib die IP des Fernsehers bei „$t(installer.ipAddress)“ ein.",
+                        "text": "Wenn der Fernseher unten erscheint, wähle einfach „Verbinden“. Sonst gib seine Adresse mit den Punkten und ohne Leerzeichen ein."
+                    },
+                    "connect": {
+                        "title": "Wähle „$t(installer.connectToTV)“ und warte auf „$t(connection.CONNECTED)“.",
+                        "text": "Der Status steht oben auf der Seite."
+                    }
+                }
+            },
+            "install": {
+                "short": "TizenBrew installieren",
+                "title": "TizenBrew installieren",
+                "description": "Beim ersten Mal dauert es ein paar Minuten, weil Samsung ein Zertifikat für dich erstellen muss. Lass den Fernseher an.",
+                "actions": {
+                    "installer": {
+                        "title": "Wähle „$t(installer.installTBI)“.",
+                        "text": "Wenn du gefragt wirst, ob ein Zertifikat erstellt werden darf, antworte mit Ja."
+                    },
+                    "signIn": {
+                        "title": "Melde dich auf der Seite, die sich öffnet, bei deinem Samsung-Konto an.",
+                        "text": "Danach wirst du ab Tizen 7 gefragt. Warte, bis die Seite meldet, dass sie fertig ist, und schließe sie dann."
+                    },
+                    "again": {
+                        "title": "Wähle noch einmal „$t(installer.installTBI)“ und warte.",
+                        "text": "Beim ersten Mal wurde das Zertifikat erstellt, jetzt wird die App selbst installiert. Wenn du dich nicht anmelden musstest, ist das schon erledigt."
+                    },
+                    "tizenbrew": {
+                        "title": "Wähle „$t(installer.installTB)“ und warte, bis alles fertig ist.",
+                        "text": "Einmal klicken reicht, auch wenn eine Weile scheinbar nichts passiert."
+                    }
+                },
+                "tips": {
+                    "sameComputer": "Nimm für spätere Installationen und Updates wieder diesen Computer. Der Fernseher lehnt Updates mit einem anderen Zertifikat ab."
+                }
+            },
+            "extras": {
+                "short": "Mehr Apps",
+                "title": "Mehr Apps von GitHub installieren",
+                "description": "Solange der Fernseher verbunden ist, kannst du weitere Apps aus der Community hinzufügen. Moonlight zum Beispiel streamt Spiele von deinem PC.",
+                "actions": {
+                    "repository": {
+                        "title": "Wähle „$t(installer.installFromGH)“ und gib das Repository ein.",
+                        "text": "Nur den Teil Besitzer/Repository, ohne github.com."
+                    },
+                    "confirm": {
+                        "title": "Drücke die Eingabetaste und warte, bis alles fertig ist.",
+                        "text": "Wiederhole das für jede App, die du möchtest."
+                    }
+                },
+                "tips": {
+                    "included": "TizenTube musst du hier nicht installieren: Es steckt schon in TizenBrew."
+                }
+            },
+            "restore": {
+                "short": "Letzte Einstellung",
+                "title": "Fernseher wieder auf sich selbst zeigen lassen",
+                "description": "Freiwillig, aber empfohlen: TizenTube funktioniert nur mit dieser Einstellung.",
+                "actions": {
+                    "reopen": {
+                        "title": "Öffne am Fernseher wieder das Fenster für den Entwicklermodus (Developer Mode).",
+                        "text": "Wie in Schritt 2: Apps, App-Einstellungen, dann 1 2 3 4 5."
+                    },
+                    "localIp": {
+                        "title": "Ändere Host PC IP auf 127.0.0.1 und wähle OK.",
+                        "text": "Das bedeutet „dieses Gerät selbst“. Lass den Entwicklermodus an."
+                    },
+                    "restart": {
+                        "title": "Starte den Fernseher komplett neu.",
+                        "text": "Halte wie vorher die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint."
+                    },
+                    "open": {
+                        "title": "Such TizenTube auf dem Startbildschirm.",
+                        "text": "Es sollte von selbst erscheinen. Falls nicht, zeigt dir die Hilfe unten, wie du es hinzufügst."
+                    }
+                },
+                "tips": {
+                    "rtl": "Ist dein Fernseher auf eine Sprache eingestellt, die von rechts nach links geschrieben wird? Dann gib stattdessen 1.0.0.127 ein.",
+                    "later": "Willst du später Apps installieren, gib bei Host PC IP wieder die IP deines Computers ein und starte den Fernseher neu. Wenn du fertig bist, stell wieder 127.0.0.1 ein und starte noch mal neu."
+                }
+            }
+        },
+        "troubleshooting": {
+            "open": "Klappt etwas nicht?",
+            "title": "Klappt etwas nicht?",
+            "related": "Kommst du nicht weiter?",
+            "more": "Immer noch nicht? Frag die Community:",
+            "noConnection": {
+                "title": "Der Fernseher verbindet sich nicht",
+                "cause": "Fast immer wurde eine Adresse vertauscht oder der Fernseher nicht richtig neu gestartet.",
+                "fixes": [
+                    "Prüfe am Fernseher, ob bei Host PC IP die IP dieses Computers steht. Du siehst sie auf der Verbindungsseite, und sie kann sich ändern. Hast du mehrere Netzwerkadapter, nimm den, der gerade benutzt wird.",
+                    "Steht bei Host PC IP 127.0.0.1, hört der Fernseher nur auf sich selbst. Gib wieder die IP deines Computers ein.",
+                    "Prüfe, ob du im Installer die IP des Fernsehers eingegeben hast, nicht die des Computers.",
+                    "Starte den Fernseher neu: Halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint.",
+                    "Prüfe, ob beide im selben Netzwerk sind und nicht im Gast-WLAN, und schalte am Computer jedes VPN aus.",
+                    "Immer noch nichts? Zieh den Stecker des Fernsehers für 30 Sekunden, steck ihn wieder ein und probier es noch mal."
+                ]
+            },
+            "disconnected": {
+                "title": "Der Installer hat den Fernseher verloren",
+                "cause": "Der Fernseher ist in den Standby gegangen, hat eine neue Adresse oder hat die Verbindung beendet.",
+                "fixes": [
+                    "Starte den Fernseher komplett neu: Halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint.",
+                    "Schau in den Netzwerkeinstellungen des Fernsehers nach, ob sich seine IP geändert hat.",
+                    "Verbinde dich auf der Installer-Seite neu und wiederhole dann die abgebrochene Installation."
+                ]
+            },
+            "blackPage": {
+                "title": "Die Anmeldeseite von Samsung ist schwarz",
+                "cause": "Das ist normal: Die Seite arbeitet und kann ein paar Minuten brauchen.",
+                "fixes": [
+                    "Lass sie offen, bis sie meldet, dass sie fertig ist, und schließe sie dann.",
+                    "Geh zurück zum Installer und wähle noch einmal „$t(installer.installTBI)“.",
+                    "Hat sich nach mehreren Minuten nichts getan, schließe die Seite und starte die Installation neu."
+                ]
+            },
+            "shortcut": {
+                "title": "Die TizenTube-Verknüpfung fehlt",
+                "cause": "Die Verknüpfung erscheint nur, wenn bei Host PC IP 127.0.0.1 steht.",
+                "fixes": [
+                    "Prüfe, ob bei Host PC IP 127.0.0.1 steht und ob du den Fernseher danach komplett neu gestartet hast.",
+                    "Öffne TizenBrew am Fernseher und geh zum Module Manager.",
+                    "Füge das Modul unten hinzu und geh dann zurück zum Startbildschirm."
+                ]
+            },
+            "certificate": {
+                "title": "Fehler „Author certificate not match“",
+                "cause": "Der Fernseher hat diese App schon, aber mit einem anderen Zertifikat signiert, zum Beispiel von einem anderen Computer. Ein neues Zertifikat hat einen neuen Schlüssel, auch beim selben Samsung-Konto. Darum lehnt der Fernseher das Update ab.",
+                "fixes": [
+                    "Entferne die alte Version. Wähle dafür in der Fehlermeldung des Installers „Alte Version entfernen und neu installieren“.",
+                    "Oder mach es am Fernseher: Apps → Einstellungen → App auswählen → Löschen. Installiere sie dann neu.",
+                    "Wenn du die App entfernst, sind auch ihre Daten und die Module weg, die du am Fernseher hinzugefügt hast.",
+                    "Bleib ab dann bei diesem Computer. Der Installer nutzt wenn möglich denselben Zertifikatsschlüssel, auch wenn du dich neu anmeldest."
+                ]
+            },
+            "systemUpdate": {
+                "title": "Nach einem Samsung-Update sind die Apps weg",
+                "cause": "Ein Systemupdate kann den Entwicklermodus ausschalten und Apps entfernen, die nicht aus dem Samsung-Store stammen.",
+                "fixes": [
+                    "Öffne am Fernseher Apps, drücke 1 2 3 4 5, schalte den Entwicklermodus (Developer Mode) ein und gib bei Host PC IP die IP dieses Computers ein.",
+                    "Halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint, und verbinde dann den Fernseher auf der Startseite.",
+                    "Die Startseite zeigt dir, welche Apps fehlen. Wähle „$t(reminders.missing.restore)“.",
+                    "Stell am Ende Host PC IP wieder auf 127.0.0.1, wie im letzten Schritt der Anleitung."
+                ]
+            }
+        }
+    },
+    "header": {
+        "home": "Start",
+        "guide": "Anleitung",
+        "about": "Info"
+    },
+    "dashboard": {
+        "githubTip": "Tipp: Das Installieren über einen GitHub-Link klappt manchmal nicht. Dann lade die .wgt-Datei selbst herunter und öffne sie mit „$t(installer.selectToInstall)“.",
+        "connectedTo": "Mit dem Fernseher unter {{ip}} verbunden",
+        "title": "Was möchtest du installieren?",
+        "orderHint": "Zum ersten Mal? Installiere zuerst TizenBrew Installer, dann TizenBrew.",
+        "tvHint": "Wähle mit den Pfeiltasten deiner Fernbedienung eine App und drücke dann OK.",
+        "busyHint": "{{status}}. Lass den Fernseher an und diese Seite offen.",
+        "starting": "Startet",
+        "step": "Schritt {{number}}",
+        "install": "Installieren",
+        "update": "Aktualisieren",
+        "cancel": "Abbrechen",
+        "otherApps": "Weitere Apps",
+        "ipInvalid": "Das ist keine gültige IP-Adresse. Sie besteht aus vier Zahlen von 0 bis 255 mit Punkten dazwischen, zum Beispiel 192.168.1.25.",
+        "installer": {
+            "description": "Bringt diesen Installer auf den Fernseher. So kannst du später ohne Computer Apps installieren und aktualisieren."
+        },
+        "tizenbrew": {
+            "description": "Die Haupt-App. Sie startet TizenTube und andere Module auf deinem Fernseher. Installiere sie neu, um sie zu aktualisieren.",
+            "updateDescription": "TizenBrew ist schon auf diesem Fernseher. Hol dir die neueste Version von GitHub."
+        },
+        "github": {
+            "description": "Installiere die neueste Version jeder Tizen-App, die auf GitHub veröffentlicht ist, zum Beispiel Moonlight.",
+            "action": "Repository wählen",
+            "intro": "Der Installer lädt die neueste Version aus dem Repository herunter und installiert das .wgt- oder .tpk-Paket auf dem Fernseher.",
+            "label": "GitHub-Repository",
+            "placeholder": "Besitzer/Repository",
+            "examples": "Beispiele",
+            "required": "Gib zuerst ein Repository ein.",
+            "invalid": "Das sieht nicht nach einem GitHub-Repository aus. Nutze Besitzer/Repository oder einen github.com-Link.",
+            "busy": "Gerade läuft eine Installation. Warte, bis sie fertig ist, bevor du die nächste startest.",
+            "notConnected": "Verbinde dich zuerst auf der Startseite mit dem Fernseher."
+        },
+        "file": {
+            "description": "Schon Apps heruntergeladen? Wähle eine oder mehrere .wgt- oder .tpk-Dateien, oder zieh sie hierher.",
+            "action": "Dateien wählen",
+            "wrongType": "Diese Datei lässt sich nicht installieren. Wähle eine .wgt- oder .tpk-Datei.",
+            "unreadable": "Die Datei ist leer oder nicht lesbar. Lade sie neu herunter und versuch es noch mal.",
+            "tooMany": "Wähle höchstens {{max}} Dateien auf einmal.",
+            "skipped": "Übersprungen: {{files}}. Nur vollständige .wgt- und .tpk-Dateien lassen sich installieren."
+        },
+        "usb": {
+            "description": "Installiere eine .wgt- oder .tpk-Datei von einem USB-Stick, der im Fernseher steckt.",
+            "action": "Dateien ansehen",
+            "parent": "Zurück zum vorherigen Ordner"
+        },
+        "guide": {
+            "title": "Brauchst du Hilfe?",
+            "description": "Die Anleitung erklärt jeden Schritt, vom Entwicklermodus bis zum ersten Start.",
+            "action": "Anleitung öffnen"
+        },
+        "notion": {
+            "title": "Originalanleitung auf Notion",
+            "description": "Die Anleitung von Teoz, auf der unsere Anleitung beruht. Sie öffnet sich in einem neuen Tab.",
+            "action": "Auf Notion öffnen"
+        }
+    },
+    "alerts": {
+        "thisApp": "diese App",
+        "thisAddress": "die eingegebene Adresse",
+        "whatToDo": "Das kannst du tun",
+        "technicalDetails": "Technische Details",
+        "progress": "Fortschritt der Installation",
+        "installingApp": "{{app}} wird installiert",
+        "keepTvOn": "Lass den Fernseher an. Das kann ein paar Minuten dauern.",
+        "inProgress": "Läuft gerade",
+        "history": "Früher",
+        "clearAll": "Alle löschen",
+        "repeated": "{{times}}-mal",
+        "showSolution": "Lösung zeigen",
+        "openWithUnread": "Letzte Aktivitäten öffnen, {{unread}} neu",
+        "tvConnected": "Fernseher verbunden ({{ip}}). Du kannst wählen, was du installieren willst.",
+        "tvReconnecting": "Kontakt zum Fernseher verloren. Neuer Versuch, Nummer {{attempt}}.",
+        "tvLost": "Kontakt zum Fernseher verloren ({{ip}}).",
+        "tvUnstable": "Die Verbindung zum Fernseher ist wackelig. Stell die Geräte wenn möglich näher an den Router.",
+        "serviceOffline": "Der Installationsdienst antwortet nicht. Diese Seite verbindet sich von selbst wieder, sobald er zurück ist.",
+        "serviceBack": "Der Installationsdienst ist wieder da.",
+        "certificateReady": "Samsung-Zertifikat erstellt. Du kannst jetzt installieren.",
+        "installed": "Installation fertig: {{app}}. Du findest die App am Fernseher unter Apps.",
+        "installedTizenBrew": "TizenBrew ist installiert. Stell jetzt am Fernseher Host PC IP auf 127.0.0.1, starte ihn neu und öffne dann TizenBrew unter Apps.",
+        "certificateNotCopied": "Der Fernseher hat keine Kopie deines Zertifikats. Installiere und aktualisiere Apps weiter von diesem Computer aus: Der Installer auf dem Fernseher würde ein anderes Zertifikat nutzen, und Updates mit einem anderen Zertifikat lehnt der Fernseher ab.",
+        "installedTizenBrewTv": "TizenBrew ist installiert. Öffne es am Fernseher unter Apps.",
+        "dataLoss": "Das löscht {{app}} samt Daten und Einstellungen vom Fernseher. Das kann man nicht rückgängig machen.",
+        "dataLossTizenBrew": "Das löscht TizenBrew samt Einstellungen und deinen hinzugefügten Modulen vom Fernseher. Das kann man nicht rückgängig machen: Du musst die Module dann neu hinzufügen.",
+        "removeSelf": "Du benutzt {{app}} gerade, darum kann sich die App nicht selbst entfernen. Wenn du sie entfernst, werden ihre Daten und Einstellungen auf dem Fernseher gelöscht.",
+        "removeByHand": {
+            "title": "Lieber selbst entfernen?",
+            "steps": [
+                "Drücke am Fernseher Home, öffne Apps und dann das Zahnrad für die Einstellungen.",
+                "Wähle die App ({{app}}), dann „Löschen“, und bestätige. Ihre Daten und Einstellungen werden auch gelöscht.",
+                "Komm hierher zurück und drücke wieder auf „Installieren“."
+            ]
+        },
+        "copy": {
+            "idle": "Details kopieren",
+            "copied": "Kopiert",
+            "failed": "Kopieren ging nicht. Markiere den Text oben."
+        },
+        "actions": {
+            "reinstall": "Alte Version entfernen und neu installieren",
+            "signInAgain": "Erneut bei Samsung anmelden",
+            "openSignIn": "Bei Samsung anmelden",
+            "retry": "Erneut versuchen",
+            "openGuide": "Anleitung öffnen",
+            "close": "Schließen",
+            "notNow": "Jetzt nicht",
+            "understood": "OK",
+            "openTools": "Werkzeuge öffnen",
+            "openDownload": "Download-Seite öffnen",
+            "checkConnection": "Problem finden"
+        },
+        "signInAgainNote": "Dein jetziges Zertifikat bleibt, bis die neue Anmeldung geklappt hat. Der Installer behält wenn möglich seinen Schlüssel, damit du installierte Apps weiter aktualisieren kannst.",
+        "removed": {
+            "title": "Die neue Version ist noch nicht installiert",
+            "text": "Die alte Version wurde schon vom Fernseher entfernt, aber die neue ließ sich nicht installieren. Im Moment fehlt {{app}} auf dem Fernseher.",
+            "reason": "Das hat es verhindert: {{reason}}",
+            "reconnectSteps": [
+                "Prüfe, ob der Fernseher an ist, und warte, bis oben „Verbunden“ steht. Falls nicht, schließe dieses Fenster, gib die Adresse des Fernsehers ein und verbinde neu.",
+                "Drücke auf „Erneut versuchen“. Die neue Version ist bereit und muss nicht noch mal heruntergeladen werden.",
+                "Hast du dieses Fenster geschlossen, öffnet es sich wieder, sobald der Fernseher neu verbunden ist. Du findest es auch oben unter der Glocke."
+            ],
+            "startAgainSteps": [
+                "Warte, bis oben „Verbunden“ steht. Falls nicht, gib die Adresse des Fernsehers ein und verbinde neu.",
+                "Wähle die App auf der Startseite noch mal aus und installiere sie wie beim ersten Mal."
+            ],
+            "unconfirmed": {
+                "title": "Der Fernseher hat die neue Version nicht bestätigt",
+                "text": "Die alte Version wurde schon vom Fernseher entfernt, und der Fernseher hat nicht gemeldet, ob die neue installiert ist. Vielleicht fehlt {{app}} im Moment auf dem Fernseher."
+            }
+        },
+        "removingApp": "{{app}} wird entfernt",
+        "appRemoved": "Vom Fernseher entfernt: {{app}}.",
+        "queueDone_one": "Die Warteschlange ist fertig: {{count}} App installiert.",
+        "queueDone_other": "Die Warteschlange ist fertig: {{count}} Apps installiert.",
+        "queueDoneWithErrors": "Die Warteschlange ist fertig. Installiert: {{count}}, fehlgeschlagen: {{failed}}. In der Liste siehst du, warum.",
+        "newVersion": "Version {{version}} von TizenBrew Reimagined ist da.",
+        "backupCreated": "Backup erstellt. Bewahre die Datei woanders auf als auf diesem Computer und merk dir ihr Passwort.",
+        "backupRestored": "Zertifikat wiederhergestellt. Du kannst die damit installierten Apps wieder aktualisieren.",
+        "report": {
+            "text": "Klappt es immer noch nicht?",
+            "action": "Auf GitHub melden, schon ausgefüllt"
+        }
+    },
+    "signing": {
+        "title": "Melde dich bei Samsung an, um weiterzumachen",
+        "why": "Ab Tizen 7 installiert ein Samsung-Fernseher nur Apps, die mit einem Zertifikat für genau diesen Fernseher signiert sind. Samsung erstellt es kostenlos mit deinem Konto. Das machst du normalerweise nur einmal.",
+        "steps": [
+            "Drücke auf „Bei Samsung anmelden“. Ein neuer Tab öffnet sich.",
+            "Melde dich mit deinem Samsung-Konto an und warte. Die Seite kann eine Minute lang leer bleiben.",
+            "Wenn dort steht, dass das Zertifikat erstellt wurde, schließe den Tab und komm hierher zurück."
+        ],
+        "signIn": "Bei Samsung anmelden",
+        "openAgain": "Anmeldeseite erneut öffnen",
+        "waitingTitle": "Warten auf das Samsung-Zertifikat",
+        "waitingText": "Melde dich im anderen Tab fertig an. Dieses Fenster ändert sich von selbst, wenn das Zertifikat bereit ist.",
+        "waitingSteps": [
+            "Lass den Fernseher an und verbunden.",
+            "Schließe den Samsung-Tab nicht, auch wenn er eine Weile leer bleibt.",
+            "Zeigt der Tab einen Fehler oder ging er nicht auf, öffne die Anmeldeseite erneut. Vielleicht hat dein Browser den neuen Tab blockiert."
+        ],
+        "tvSteps": [
+            "Scanne den QR-Code mit einem Handy, das im selben Netzwerk ist wie der Fernseher.",
+            "Melde dich mit deinem Samsung-Konto an und kopiere dann den ganzen Text, den du am Ende siehst.",
+            "Öffne am Handy http://{{ip}}:4794, füge den Text in das Feld ein und drücke auf „Submit“.",
+            "Warte, bis sich dieses Fenster ändert. Das kann eine Minute dauern."
+        ],
+        "tvIpUnknown": "TV-IP-ADRESSE",
+        "qrAlt": "QR-Code, der die Anmeldeseite von Samsung öffnet",
+        "reuseNote": "Das Zertifikat wird auf diesem Computer gespeichert und bei jeder Installation wieder benutzt, weil der Fernseher eine App nur mit demselben Schlüssel aktualisiert. Meldest du dich neu an, behält der Installer den Schlüssel wenn möglich.",
+        "reuseNoteTv": "Das Zertifikat wird auf diesem Fernseher gespeichert und bei jeder Installation wieder benutzt, weil der Fernseher eine App nur mit demselben Schlüssel aktualisiert. Meldest du dich neu an, behält der Installer den Schlüssel wenn möglich.",
+        "readyTitle": "Zertifikat bereit",
+        "readyText": "Samsung hat dein Zertifikat erstellt. Du kannst jetzt auf der Startseite wählen, was du installieren willst.",
+        "installNow": "{{app}} installieren",
+        "authorReused": "Der Installer hat deinen bisherigen Schlüssel behalten. Deine installierten Apps lassen sich also wie gewohnt aktualisieren.",
+        "authorNew": "Dieses Zertifikat hat einen neuen Schlüssel. Hast du früher Apps mit einem anderen Zertifikat installiert, musst du jede davon vor dem Aktualisieren einmal vom Fernseher entfernen. Ihre Daten gehen dabei verloren.",
+        "readyTextRetry": "Samsung hat dein Zertifikat erstellt. Die Installation hat noch nicht begonnen: Drücke auf den Knopf unten, um mit {{app}} weiterzumachen."
+    },
+    "problems": {
+        "AUTHOR_CERT_MISMATCH": {
+            "title": "Auf dem Fernseher ist eine Version mit anderem Zertifikat",
+            "cause": "Auf dem Fernseher gibt es schon {{app}}, signiert mit einem anderen Zertifikat. Ein neues Zertifikat hat einen neuen Schlüssel, und der Fernseher nimmt nur Updates mit demselben Schlüssel wie bei der ersten Installation an. Dein Netzwerk und dein Fernseher funktionieren einwandfrei.",
+            "steps": [
+                "Drücke auf „Alte Version entfernen und neu installieren“. Der Installer löscht die alte App vom Fernseher und installiert die neue mit deinem jetzigen Zertifikat.",
+                "Lass den Fernseher an, bis du siehst, dass die Installation fertig ist."
+            ]
+        },
+        "CERTIFICATE_INVALID": {
+            "title": "Der Fernseher hat das Zertifikat nicht angenommen",
+            "cause": "Das Samsung-Zertifikat, mit dem {{app}} signiert wurde, gilt nicht für diesen Fernseher. Vielleicht ist es abgelaufen oder wurde für einen anderen Fernseher erstellt.",
+            "steps": [
+                "Prüfe, ob Datum und Uhrzeit am Fernseher stimmen.",
+                "Drücke auf „Erneut bei Samsung anmelden“, um ein gültiges Zertifikat für diesen Fernseher zu bekommen.",
+                "Wenn das Zertifikat bereit ist, installiere noch mal."
+            ]
+        },
+        "SIGNING_FAILED": {
+            "title": "Die App ließ sich nicht signieren",
+            "cause": "Der Installer konnte {{app}} nicht mit deinem Zertifikat signieren. Am Fernseher wurde nichts geändert.",
+            "steps": [
+                "Versuch es noch mal.",
+                "Hast du selbst eine Datei gewählt, lade sie neu herunter: Vielleicht ist sie beschädigt.",
+                "Klappt es bei keiner App, melde dich erneut bei Samsung an, um ein neues Zertifikat zu erstellen."
+            ]
+        },
+        "CERTIFICATE_CREATE_FAILED": {
+            "title": "Samsung hat das Zertifikat nicht erstellt",
+            "cause": "Die Anmeldung hat geklappt, aber das Zertifikat konnte nicht erstellt werden. Oft liegt es kurz an den Servern von Samsung oder an der Verbindung zum Fernseher.",
+            "steps": [
+                "Prüfe, ob du online bist und der Fernseher an und verbunden ist.",
+                "Warte ein paar Minuten und melde dich dann neu an.",
+                "Hast du den Anmeldetext selbst eingefügt, kopiere ihn ganz, auch die erste und die letzte geschweifte Klammer."
+            ]
+        },
+        "TV_STORAGE_FULL": {
+            "title": "Der Speicher des Fernsehers ist voll",
+            "cause": "Auf dem Fernseher ist nicht genug Platz, um {{app}} zu installieren.",
+            "steps": [
+                "Drücke am Fernseher Home, öffne Apps und dann das Zahnrad für die Einstellungen.",
+                "Lösche eine oder mehrere Apps, die du nicht benutzt.",
+                "Versuch es noch mal."
+            ]
+        },
+        "TV_VERSION_UNSUPPORTED": {
+            "title": "Diese App braucht ein neueres Fernsehersystem",
+            "cause": "Die Tizen-Version des Fernsehers ist zu alt für {{app}}.",
+            "steps": [
+                "Öffne am Fernseher Einstellungen, Support, Software-Update und installiere vorhandene Updates.",
+                "Gibt es keine Updates, such auf der Seite der App nach einer älteren Version für deine Tizen-Version."
+            ]
+        },
+        "INSTALL_FAILED": {
+            "title": "Der Fernseher hat die Installation abgelehnt",
+            "cause": "Die App ist auf dem Fernseher angekommen, aber er hat die Installation von {{app}} abgebrochen. In den technischen Details steht der Grund, den der Fernseher genannt hat.",
+            "steps": [
+                "Starte den Fernseher neu: Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint.",
+                "Verbinde neu und versuch es noch mal.",
+                "Klappt es wieder nicht, kopiere die technischen Details und bitte die TizenBrew-Community um Hilfe."
+            ]
+        },
+        "INSTALL_NO_RESPONSE": {
+            "title": "Der Fernseher hat nicht gesagt, wie die Installation ausging",
+            "cause": "Die Installation hat begonnen, aber der Fernseher hat das Ergebnis nie bestätigt. Vielleicht ist die App trotzdem installiert.",
+            "steps": [
+                "Öffne am Fernseher Apps und schau, ob die App da ist.",
+                "Fehlt sie, starte den Fernseher neu: Halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint.",
+                "Verbinde neu und versuch es noch mal."
+            ]
+        },
+        "UNINSTALL_FAILED": {
+            "title": "Die alte Version ließ sich nicht entfernen",
+            "cause": "Der Fernseher hat nicht erlaubt, {{app}} zu löschen. Darum wurde die neue Version nicht installiert.",
+            "steps": [
+                "Drücke am Fernseher Home, öffne Apps und dann das Zahnrad für die Einstellungen.",
+                "Wähle die App, dann „Löschen“, und bestätige. Ihre Daten und Einstellungen werden auch gelöscht.",
+                "Komm hierher zurück und versuch es noch mal."
+            ]
+        },
+        "INSTALL_IN_PROGRESS": {
+            "title": "Es läuft noch eine andere Installation. Warte, bis sie fertig ist.",
+            "cause": "Der Installer bearbeitet immer nur eine App.",
+            "steps": [
+                "Warte, bis die laufende Installation fertig ist.",
+                "Starte dann die nächste."
+            ]
+        },
+        "PACKAGE_INVALID": {
+            "title": "Diese Datei ist keine Fernseher-App",
+            "cause": "Der Installer nimmt nur Apps für Samsung-Fernseher an, also .wgt- oder .tpk-Dateien. Diese Datei ist etwas anderes oder beschädigt.",
+            "steps": [
+                "Prüfe, ob der Dateiname auf .wgt oder .tpk endet.",
+                "Hast du eine .zip-Datei heruntergeladen, entpacke sie und wähle die .wgt- oder .tpk-Datei darin.",
+                "Stimmt der Name, lade die Datei neu herunter."
+            ]
+        },
+        "FILE_TRANSFER_FAILED": {
+            "title": "Die App ließ sich nicht auf den Fernseher kopieren",
+            "cause": "Die Verbindung ist beim Senden abgebrochen, oder der Fernseher hat die Datei abgelehnt. Es wurde nichts installiert.",
+            "steps": [
+                "Prüfe, ob der Fernseher an ist und oben „Verbunden“ steht.",
+                "Geh wenn möglich näher an den Router oder nimm ein Netzwerkkabel.",
+                "Versuch es noch mal."
+            ]
+        },
+        "GITHUB_NOT_FOUND": {
+            "title": "Projekt auf GitHub nicht gefunden",
+            "cause": "Auf GitHub gibt es kein öffentliches Projekt mit diesem Namen, oder das Projekt hat noch keine Version veröffentlicht.",
+            "steps": [
+                "Prüfe die Schreibweise. Der Name muss wie Besitzer/Projekt aussehen, zum Beispiel reisxd/TizenBrew.",
+                "Öffne die Projektseite auf GitHub und schau, ob es dort den Bereich Releases gibt."
+            ]
+        },
+        "GITHUB_RATE_LIMIT": {
+            "title": "Zu viele Anfragen an GitHub",
+            "cause": "GitHub begrenzt, wie viele Anfragen pro Stunde aus deinem Netzwerk kommen dürfen, und diese Grenze ist erreicht.",
+            "steps": [
+                "Warte bis zu einer Stunde und versuch es dann noch mal.",
+                "Hast du es eilig, lade die .wgt- oder .tpk-Datei von der Projektseite herunter und installiere sie aus der Datei."
+            ]
+        },
+        "GITHUB_NO_PACKAGE": {
+            "title": "Dieses Projekt hat keine Fernseher-App zum Installieren",
+            "cause": "Die neueste Version auf GitHub enthält keine .wgt- oder .tpk-Datei.",
+            "steps": [
+                "Schau auf der Seite Releases des Projekts: Vielleicht steckt die Datei in einer älteren Version.",
+                "Findest du sie, lade sie herunter und installiere sie aus der Datei."
+            ]
+        },
+        "DOWNLOAD_FAILED": {
+            "title": "Der Download wurde nicht fertig",
+            "cause": "Der Download von {{app}} wurde unterbrochen. Am Fernseher wurde nichts geändert.",
+            "steps": [
+                "Prüfe, ob du github.com im Browser öffnen kannst.",
+                "Versuch es in einer Minute noch mal."
+            ]
+        },
+        "NETWORK_OFFLINE": {
+            "title": "Keine Internetverbindung",
+            "cause": "Der Installer kommt nicht ins Internet und kann darum die App nicht herunterladen.",
+            "steps": [
+                "Prüfe das WLAN oder das Netzwerkkabel.",
+                "Schalte VPN oder Proxy vorübergehend aus.",
+                "Versuch es noch mal."
+            ]
+        },
+        "IP_INVALID": {
+            "title": "Das ist keine gültige Fernseher-Adresse",
+            "cause": "Die Adresse des Fernsehers besteht aus vier Zahlen mit Punkten dazwischen, zum Beispiel 192.168.1.25.",
+            "steps": [
+                "Öffne am Fernseher Einstellungen, Allgemein (oder Verbindung), Netzwerk, Netzwerkstatus, IP-Einstellungen.",
+                "Übernimm die IP-Adresse genau, mit den Punkten und ohne Leerzeichen."
+            ]
+        },
+        "CONNECT_IN_PROGRESS": {
+            "title": "Die Verbindung zum Fernseher wird schon aufgebaut. Warte kurz.",
+            "cause": "Ein Verbindungsversuch läuft noch.",
+            "steps": [
+                "Warte ein paar Sekunden, bis der laufende Versuch fertig ist.",
+                "Klappt er nicht, versuch es noch mal."
+            ]
+        },
+        "TV_REFUSED": {
+            "title": "Der Fernseher hat die Verbindung abgelehnt",
+            "cause": "Unter {{ip}} hat ein Gerät geantwortet, aber es nimmt keine App-Installationen an. Wahrscheinlich ist der Entwicklermodus aus, oder die Adresse gehört zu einem anderen Gerät.",
+            "steps": [
+                "Prüfe, ob es die Adresse des Fernsehers ist: Öffne am Fernseher Einstellungen, Netzwerk, Netzwerkstatus, IP-Einstellungen.",
+                "Öffne am Fernseher Apps, gib 12345 ein und schalte den Entwicklermodus ein. Gib bei Host PC IP die Adresse dieses Computers ein.",
+                "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint, warte auf den Startbildschirm und verbinde neu."
+            ]
+        },
+        "TV_RESET": {
+            "title": "Der Fernseher hat die Verbindung beendet",
+            "cause": "Der Fernseher wurde gefunden, nimmt diesen Computer aber nicht an. Entweder steht am Fernseher bei Host PC IP nicht die Adresse dieses Computers, oder der Fernseher wurde nach dem Ändern nicht komplett neu gestartet.",
+            "steps": [
+                "Lies die IP dieses Computers auf der Verbindungsseite ab. Hat er mehrere Netzwerkadapter, nimm den, der gerade benutzt wird.",
+                "Öffne am Fernseher Apps, gib 12345 ein und trag diese Adresse bei Host PC IP ein.",
+                "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint. Schnell aus- und wieder einschalten reicht nicht.",
+                "Warte auf den Startbildschirm und verbinde dann neu."
+            ]
+        },
+        "TV_TIMEOUT": {
+            "title": "Der Fernseher antwortet nicht",
+            "cause": "Unter {{ip}} hat nichts geantwortet. Vielleicht ist der Fernseher aus, in einem anderen Netzwerk oder hat eine neue Adresse.",
+            "steps": [
+                "Schalte den Fernseher ein und warte auf den Startbildschirm.",
+                "Prüfe, ob Fernseher und Computer im selben Netzwerk sind und nicht in einem Gastnetzwerk.",
+                "Lies die Adresse am Fernseher noch mal ab: Einstellungen, Netzwerk, Netzwerkstatus, IP-Einstellungen.",
+                "Schalte am Computer jedes VPN aus und verbinde neu."
+            ]
+        },
+        "TV_CONNECTION_LOST": {
+            "title": "Die Verbindung zum Fernseher ist weg",
+            "cause": "Der Fernseher hat mittendrin nicht mehr geantwortet. Vielleicht wurde er ausgeschaltet, oder das Netzwerk ist ausgefallen.",
+            "steps": [
+                "Prüfe, ob der Fernseher an ist.",
+                "Warte, bis oben „Verbunden“ steht. Falls nicht, gib die Adresse des Fernsehers ein und verbinde neu.",
+                "Starte die Installation noch mal."
+            ]
+        },
+        "TV_NOT_CONNECTED": {
+            "title": "Verbinde zuerst den Fernseher",
+            "cause": "Der Installer ist gerade mit keinem Fernseher verbunden und weiß darum nicht, wohin mit der App.",
+            "steps": [
+                "Geh zurück zur Startseite und gib die Adresse des Fernsehers ein.",
+                "Drücke auf „Fernseher verbinden“ und warte, bis „Verbunden“ erscheint.",
+                "Starte die Installation noch mal."
+            ]
+        },
+        "RECONNECT_FAILED": {
+            "title": "Der Fernseher war nicht mehr erreichbar",
+            "cause": "Die Verbindung ist abgebrochen, und alle automatischen Versuche sind gescheitert.",
+            "steps": [
+                "Prüfe, ob der Fernseher an ist und im selben Netzwerk wie der Computer.",
+                "Prüfe die Adresse des Fernsehers: Nach einem Neustart kann sie anders sein.",
+                "Gib die Adresse ein und verbinde neu."
+            ]
+        },
+        "DEBUGGING_NOT_ENABLED": {
+            "title": "Der Fernseher kann noch keine eigenen Apps installieren",
+            "cause": "Damit du direkt am Fernseher installieren kannst, muss der Entwicklermodus an sein und bei Host PC IP 127.0.0.1 stehen.",
+            "steps": [
+                "Drücke Home, öffne Apps und gib mit der Fernbedienung oder der Bildschirmtastatur 12345 ein.",
+                "Schalte den Entwicklermodus (Developer Mode) ein, gib bei Host PC IP 127.0.0.1 ein und drücke OK.",
+                "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint, und öffne dann diese App erneut."
+            ]
+        },
+        "SERVICE_OFFLINE": {
+            "title": "Der Installationsdienst läuft nicht",
+            "cause": "Diese Seite konnte das Programm nicht erreichen, das mit dem Fernseher spricht.",
+            "steps": [
+                "Prüfe am Computer, ob das Fenster von TizenBrew Reimagined offen ist. Hast du es geschlossen, starte es neu.",
+                "Schließe am Fernseher diese App und öffne sie erneut.",
+                "Warte ein paar Sekunden: Die Seite verbindet sich von selbst wieder."
+            ]
+        },
+        "UNKNOWN": {
+            "title": "Etwas ist schiefgelaufen",
+            "cause": "Der Installer hat einen Fehler bekommen, den er nicht kennt. In den technischen Details steht die Originalmeldung.",
+            "steps": [
+                "Versuch dasselbe noch mal.",
+                "Passiert es wieder, starte den Fernseher neu (Ein/Aus-Taste halten, bis das Samsung-Logo erscheint) und verbinde dann neu.",
+                "Hilft das nicht, kopiere die technischen Details und frag die TizenBrew-Community."
+            ]
+        },
+        "TV_NOT_READY": {
+            "title": "Der Fernseher macht sich noch bereit",
+            "cause": "Diese App weiß noch nicht, ob am Fernseher der Entwicklermodus eingerichtet ist.",
+            "steps": [
+                "Warte etwa zehn Sekunden und versuch es dann noch mal.",
+                "Ändert sich nichts, drücke Home, öffne Apps, gib 12345 ein und prüfe, ob der Entwicklermodus an ist und bei Host PC IP 127.0.0.1 steht.",
+                "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint, und öffne dann diese App erneut."
+            ]
+        },
+        "TV_VERSION_UNKNOWN": {
+            "title": "Der Fernseher hat seine Tizen-Version nicht verraten",
+            "cause": "Der Installer braucht die Tizen-Version, um zu wissen, ob {{app}} signiert werden muss. Zur Sicherheit hat er aufgehört, bevor am Fernseher etwas geändert wurde.",
+            "steps": [
+                "Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint, und warte dann auf den Startbildschirm.",
+                "Warte, bis oben „Verbunden“ steht, oder verbinde neu.",
+                "Versuch es noch mal."
+            ]
+        },
+        "MARKET_UNAVAILABLE": {
+            "title": "Der Katalog des Marketplace antwortet nicht",
+            "cause": "Der Installer konnte die Liste der Apps nicht herunterladen. Am Fernseher wurde nichts geändert.",
+            "steps": [
+                "Prüfe deine Internetverbindung.",
+                "Versuch es in ein paar Minuten noch mal: Die Website des Katalogs ist vielleicht kurz nicht erreichbar."
+            ]
+        },
+        "MARKET_INVALID": {
+            "title": "Der Katalog hat die Sicherheitsprüfung nicht bestanden",
+            "cause": "Die Liste der Apps ist beschädigt, zu alt oder anders als das Original und wurde darum nicht benutzt. Am Fernseher wurde nichts geändert.",
+            "steps": [
+                "Prüfe, ob Datum und Uhrzeit auf diesem Gerät stimmen.",
+                "Versuch es später noch mal."
+            ]
+        },
+        "MARKET_FILE_UNKNOWN": {
+            "title": "Diese App ist nicht mehr im Marketplace",
+            "cause": "Der Katalog hat sich geändert, und dieses Paket lässt sich von hier nicht mehr installieren. Am Fernseher wurde nichts geändert.",
+            "steps": [
+                "Lade die Marketplace-Seite neu und such die App noch mal.",
+                "Ist sie weg, schau auf der Seite des Projekts nach."
+            ]
+        },
+        "MARKET_HASH_MISMATCH": {
+            "title": "Die heruntergeladene Datei ist nicht die erwartete",
+            "cause": "Das Paket stimmt nicht mit dem im Katalog überein, darum wurde die Installation zur Sicherheit abgebrochen. Am Fernseher wurde nichts geändert.",
+            "steps": [
+                "Versuch es noch mal: Vielleicht war der Download unvollständig.",
+                "Passiert es wieder, installiere diese App nicht aus anderen Quellen und warte, bis der Katalog aktualisiert ist."
+            ]
+        }
+    },
+    "market": {
+        "title": "Marketplace",
+        "intro": "Entdecke Apps von anderen Leuten und hol sie auf deinen Fernseher.",
+        "notice": {
+            "title": "Gut zu wissen, bevor du installierst",
+            "community": "Diese Pakete werden von der Community bereitgestellt, nicht von uns.",
+            "risk": "Wir übernehmen keine Verantwortung für Risiken oder Probleme, die durch ihre Nutzung entstehen.",
+            "purpose": "Diese Seite ist nur ein einfacher Weg, sie mit einem Klick zu installieren."
+        },
+        "teaser": {
+            "text": "Viele Apps aus der Community, mit einem Klick installiert.",
+            "textCount_one": "{{count}} App aus der Community, mit einem Klick installiert.",
+            "textCount_other": "{{count}} Apps aus der Community, mit einem Klick installiert.",
+            "action": "Apps ansehen"
+        },
+        "search": "Nach Name, Beschreibung oder Autor suchen",
+        "searchPlaceholder": "Apps suchen",
+        "clearSearch": "Suche löschen",
+        "sort": "Apps sortieren",
+        "order": {
+            "new": "Neueste",
+            "name": "A–Z"
+        },
+        "categories": "Nach Kategorie filtern",
+        "all": "Alle",
+        "results": "Apps",
+        "count_one": "{{count}} App",
+        "count_other": "{{count}} Apps",
+        "found_one": "{{count}} App gefunden",
+        "found_other": "{{count}} Apps gefunden",
+        "more_one": "{{count}} weitere zeigen",
+        "more_other": "{{count}} weitere zeigen",
+        "shown": "{{shown}} von {{total}} angezeigt",
+        "by": "von {{author}}",
+        "version": "Version {{version}}",
+        "minimumTizen": "Ab Tizen {{version}}",
+        "flagsLabel": "Gut zu wissen",
+        "flags": {
+            "root": "Root-Zugriff",
+            "closed-source": "Nicht quelloffen",
+            "self-updating": "Aktualisiert sich selbst",
+            "paid": "Kostenpflichtig",
+            "freemium": "Gratis, Extras kosten"
+        },
+        "variant": "Paket wählen",
+        "yourTizen": "Dein Fernseher hat Tizen {{version}}.",
+        "install": "Installieren",
+        "installApp": "{{app}} installieren",
+        "installing": "Wird installiert…",
+        "details": "Mehr Details",
+        "detailsOf": "Mehr Details zu {{app}}",
+        "needsTizen": "Braucht Tizen {{required}} oder neuer. Dein Fernseher hat Tizen {{current}}.",
+        "needsSettings": "Diese App muss vor dem Installieren eingerichtet werden, zum Beispiel mit einer Serveradresse. Ihre Seite erklärt, wie.",
+        "notInstallable": "Diese App lässt sich von hier nicht installieren. Ihre Seite erklärt, wie du sie bekommst.",
+        "connectFirst": "Verbinde zuerst deinen Fernseher und geh dann zurück zum Marketplace, um {{app}} zu installieren.",
+        "openElsewhere": "Öffne diese Adresse am Handy oder Computer, um mehr über die App zu erfahren:",
+        "root": {
+            "title": "Diese App bekommt volle Kontrolle über den Fernseher",
+            "text": "Mit Root-Zugriff kann {{app}} auch Teile des Systems ändern, an die andere Apps nicht herankommen. Installiere sie nur, wenn du weißt, was sie tut, und dem Autor vertraust.",
+            "confirm": "Trotzdem installieren"
+        },
+        "loading": "Apps werden geladen…",
+        "updated": "Katalog aktualisiert am {{date}}.",
+        "stale": "Der Katalog lässt sich gerade nicht aktualisieren. Du siehst die Kopie vom {{date}}.",
+        "refresh": "Jetzt aktualisieren",
+        "refreshing": "Wird aktualisiert…",
+        "retry": "Erneut versuchen",
+        "empty": {
+            "title": "Keine Apps gefunden",
+            "text": "Probier ein anderes Wort oder such in allen Kategorien.",
+            "action": "Alle Apps zeigen"
+        },
+        "errors": {
+            "MARKET_UNAVAILABLE": {
+                "title": "Der Katalog lässt sich nicht laden",
+                "text": "Prüfe deine Internetverbindung und versuch es noch mal. Vielleicht ist auch die Website des Katalogs kurz nicht erreichbar."
+            },
+            "MARKET_INVALID": {
+                "title": "Der Katalog hat die Sicherheitsprüfung nicht bestanden",
+                "text": "Die erhaltene Datei ist beschädigt, zu alt oder nicht das Original, darum werden ihre Apps nicht gezeigt. Versuch es später noch mal."
+            },
+            "SERVICE_OFFLINE": {
+                "title": "Der Installationsdienst läuft nicht",
+                "text": "Die Apps erscheinen hier von selbst, sobald der Dienst wieder da ist."
+            }
+        },
+        "category": {
+            "media": "Medienserver & Player",
+            "iptv": "IPTV & Live-TV",
+            "streaming": "Streaming",
+            "games": "Spiele & Emulatoren",
+            "casting": "Übertragen & Kameras",
+            "home": "Startbildschirme & Ambiente",
+            "tools": "Werkzeuge & System",
+            "tizenforge": "TizenForge",
+            "other": "Sonstiges"
+        },
+        "favorites": "Favoriten",
+        "favorite": "{{app}}: Favorit",
+        "recent": "Neu",
+        "new": "Neu",
+        "compatible": "Passt zu deinem Fernseher",
+        "incompatible": "Passt nicht zu deinem Fernseher",
+        "onlyCompatible": "Nur Apps für meinen Fernseher",
+        "lastTv": "Verglichen mit dem zuletzt verbundenen Fernseher, der Tizen {{version}} hat.",
+        "noFavorites": {
+            "title": "Noch keine Favoriten",
+            "text": "Drücke bei einer App auf den Stern, dann findest du sie hier."
+        },
+        "recentlyUpdated": "Aktualisiert",
+        "updatedBadge": "Aktualisiert",
+        "hide": {
+            "paid": "Bezahl-Apps ausblenden",
+            "closed": "Nicht quelloffene ausblenden"
+        }
+    },
+    "discovery": {
+        "pc": {
+            "title": "Zuerst den Fernseher vorbereiten",
+            "text": "Der Fernseher nimmt immer nur einen Computer an. Gib diese Adresse am Fernseher im Entwicklermodus bei Host PC IP ein.",
+            "label": "IP-Adresse dieses Computers",
+            "adapter": "Benutzter Netzwerkadapter: {{name}}",
+            "loading": "Die Adresse dieses Computers wird gesucht…",
+            "manual": "Die Adresse des Computers lässt sich von hier nicht lesen. Öffne am Computer PowerShell, führe diesen Befehl aus und such nach „IPv4-Adresse“.",
+            "steps": {
+                "open": "Drücke am Fernseher Home, öffne Apps und drücke 1 2 3 4 5 auf der Fernbedienung.",
+                "enter": "Schalte den Entwicklermodus (Developer Mode) ein und gib die Adresse oben bei Host PC IP ein.",
+                "restart": "Starte den Fernseher neu: Halte die Ein/Aus-Taste gedrückt, bis das Samsung-Logo erscheint."
+            }
+        },
+        "warning": {
+            "title": "Achtung: Dieser Computer hat {{count}} aktive Netzwerkadapter",
+            "text": "Gib am Fernseher {{address}} ein, die IP des benutzten Adapters ({{name}}). Mit jeder anderen Adresse lehnt der Fernseher die Verbindung ab.",
+            "others": "Diese nicht verwenden:",
+            "virtual": "VPN oder virtuell"
+        },
+        "tv": {
+            "title": "Gefundene Fernseher im Netzwerk",
+            "unnamed": "Fernseher ohne Namen",
+            "connect": "Verbinden",
+            "connectTo": "Mit {{name}} verbinden",
+            "states": {
+                "ready": "Bereit zum Verbinden.",
+                "restart": "Richtig eingestellt. Starte ihn jetzt neu: Halte die Ein/Aus-Taste gedrückt.",
+                "wrong-host": "Host PC IP steht auf {{host}}. Gib {{address}} ein und starte ihn dann neu.",
+                "developer-off": "Der Entwicklermodus ist aus. Schalte ihn ein, gib bei Host PC IP {{address}} ein und starte den Fernseher neu.",
+                "unknown": "Gefunden, aber er nimmt noch keine Verbindungen an. Schalte den Entwicklermodus ein und starte ihn neu.",
+                "offline": "Antwortet nicht. Startest du ihn gerade neu, warte einfach: Er meldet sich von selbst."
+            }
+        },
+        "search": {
+            "running": "Dein Fernseher wird in {{networks}} gesucht…",
+            "notYet": "Noch kein Fernseher, die Suche in {{networks}} läuft weiter. Schalte den Fernseher ein und lass diese Seite offen.",
+            "updating": "Die Suche läuft noch: Nimm dir Zeit, den Fernseher einzustellen und neu zu starten.",
+            "stopped": "Die Suche nach deinem Fernseher wurde beendet.",
+            "again": "Erneut suchen",
+            "noNetwork": "Dieser Computer ist mit keinem Heimnetzwerk verbunden und kann den Fernseher darum nicht suchen."
+        }
+    },
+    "tools": {
+        "title": "Werkzeuge",
+        "intro": "Zertifikat, Fernseher, Versionen und Hilfe, wenn etwas nicht klappt.",
+        "hints": {
+            "backup": "Dein Zertifikat hat noch kein Backup",
+            "update": "Version {{version}} ist da"
+        }
+    },
+    "certificate": {
+        "title": "Zertifikat",
+        "text": "Der Fernseher nimmt nur Updates an, die mit demselben Zertifikat signiert sind wie die erste Installation. Mit einem Backup kannst du deine Apps auch von einem neuen Computer aus aktualisieren.",
+        "status": "Auf diesem Computer",
+        "present": "Vorhanden",
+        "missing": "Keins",
+        "missingText": "Das Zertifikat wird erstellt, wenn du dich bei der ersten Installation auf einem Fernseher ab Tizen 7 bei Samsung anmeldest. Ältere Fernseher brauchen keins.",
+        "validUntil": "Gültig bis",
+        "lastBackup": "Letztes Backup",
+        "never": "Nie",
+        "export": "Backup erstellen",
+        "import": "Backup einspielen",
+        "password": "Passwort",
+        "repeatPassword": "Passwort wiederholen",
+        "exportDialog": {
+            "title": "Backup des Zertifikats erstellen",
+            "text": "Die Datei enthält deinen privaten Schlüssel. Darum ist sie mit einem Passwort geschützt, das du selbst wählst.",
+            "help": "Mindestens 8 Zeichen. Ohne das Passwort lässt sich das Backup nicht öffnen, und niemand kann es wiederherstellen."
+        },
+        "importDialog": {
+            "title": "Zertifikat wiederherstellen",
+            "text": "Gib das Passwort ein, das du für {{file}} gewählt hast.",
+            "replaces": "Das ersetzt das Zertifikat auf diesem Computer. Eine Kopie des jetzigen bleibt in seinem Ordner."
+        },
+        "errors": {
+            "NO_CERTIFICATE": "Auf diesem Computer gibt es kein Zertifikat zum Sichern.",
+            "PASSWORD_SHORT": "Nimm mindestens 8 Zeichen.",
+            "PASSWORD_DIFFERENT": "Die beiden Passwörter sind nicht gleich.",
+            "PASSWORD_WRONG": "Falsches Passwort, oder die Datei ist beschädigt.",
+            "FILE_INVALID": "Diese Datei ist kein Zertifikat-Backup. Wähle die gespeicherte .tbcert-Datei.",
+            "FILE_TOO_NEW": "Dieses Backup stammt von einer neueren Version. Aktualisiere zuerst TizenBrew Reimagined.",
+            "BUSY": "Gerade läuft eine Installation. Warte, bis sie fertig ist, und versuch es dann noch mal.",
+            "UNKNOWN": "Das hat nicht geklappt. Versuch es noch mal."
+        }
+    },
+    "savedTvs": {
+        "title": "Deine Fernseher",
+        "text": "Jeder verbundene Fernseher wird gemerkt, auch wenn der Router ihm eine neue Adresse gibt.",
+        "empty": "Noch kein Fernseher. Nach der ersten Verbindung erscheint er hier.",
+        "manage": "Verwalten",
+        "rename": "Umbenennen",
+        "renameTv": "{{name}} umbenennen",
+        "forget": "Aus der Liste entfernen",
+        "forgetTv": "{{name}} aus der Liste entfernen",
+        "forgetTitle": "{{name}} aus der Liste entfernen?",
+        "forgetText": "Am Fernseher ändert sich nichts. Beim nächsten Verbinden steht er wieder in der Liste.",
+        "name": "Name",
+        "nameHelp": "Zum Beispiel „Wohnzimmer“. Lass das Feld leer, um den Namen des Fernsehers zu nutzen.",
+        "save": "Speichern"
+    },
+    "diagnostics": {
+        "title": "Diagnose",
+        "text": "Wenn etwas nicht klappt, kopiere diesen Bericht und schick ihn der Person, die dir hilft.",
+        "prepare": "Bericht erstellen",
+        "again": "Neu erstellen",
+        "copy": "Kopieren",
+        "check": "Dein Name, deine E-Mail-Adresse, Passwörter und Zertifikate werden entfernt. Namen deiner Dateien können noch vorkommen: Lies den Bericht, bevor du ihn verschickst.",
+        "unavailable": "Der Bericht konnte nicht erstellt werden. Versuch es noch mal."
+    },
+    "version": {
+        "title": "Version",
+        "text": "Neue Versionen erscheinen auf GitHub. Ohne dein OK wird nichts installiert.",
+        "installed": "Installierte Version",
+        "available": "Version {{version}} ist da.",
+        "latest": "Es gibt keine neuere Version.",
+        "failed": "GitHub ist gerade nicht erreichbar. Darum ist unklar, ob es eine neuere Version gibt.",
+        "check": "Jetzt prüfen",
+        "download": "Download-Seite öffnen"
+    },
+    "finalCheck": {
+        "title": "Letzter Check",
+        "close": "Letzten Check schließen",
+        "finished": "(erledigt)",
+        "steps": {
+            "host": "Am Fernseher Host PC IP wieder auf 127.0.0.1 stellen",
+            "restart": "Fernseher neu starten: Ein/Aus-Taste gedrückt halten"
+        },
+        "states": {
+            "checking": "Die Einstellungen des Fernsehers werden abgefragt…",
+            "host-pc": "TizenBrew startet erst, wenn der Fernseher seine eigene Adresse annimmt. Öffne Apps, drücke 1 2 3 4 5 und ändere Host PC IP. Willst du noch andere Apps von diesem Computer installieren, mach das zuerst.",
+            "restart": "Die Adresse stimmt. Starte jetzt den Fernseher neu: Diese Seite merkt das von selbst.",
+            "done": "Alles ist bereit. Öffne TizenBrew am Fernseher unter Apps.",
+            "developer-off": "Der Entwicklermodus ist aus. Schalte ihn wieder ein und stell Host PC IP auf 127.0.0.1.",
+            "unknown": "Dieser Fernseher verrät seine Einstellungen nicht, darum lassen sie sich von hier nicht prüfen. Folge den zwei Schritten und öffne dann TizenBrew.",
+            "offline": "Der Fernseher antwortet nicht. Startest du ihn gerade neu, warte einfach: Der Check läuft von selbst weiter."
+        },
+        "teaser": {
+            "title": "Fertig installiert?",
+            "text": "Prüfe, ob der Fernseher so eingestellt ist, dass TizenBrew startet.",
+            "action": "Check starten"
+        }
+    },
+    "bundle": {
+        "title": "Teoz’ Bundle",
+        "text": "Die Apps, die ich auf meinem eigenen Fernseher nutze. Installiere sie alle zusammen oder einzeln.",
+        "installAll": "Alle installieren",
+        "apps": {
+            "vibelight": "Spielt die Spiele von deinem PC auf dem Fernseher. Der PC braucht Sunshine, Apollo oder Vibepollo.",
+            "stremioOrigin": "Spielt Filme und Serien mit deinem eigenen Stremio-Konto und deinen Add-ons. Es ist eine inoffizielle App."
+        }
+    },
+    "queue": {
+        "title": "Warteschlange",
+        "progress": "{{done}} von {{total}}",
+        "add": "Vormerken",
+        "addApp": "{{app}} in die Warteschlange stellen",
+        "waiting": "Vorgemerkt",
+        "removeApp": "{{app}} aus der Warteschlange entfernen",
+        "retry": "Nochmal",
+        "retryApp": "{{app}} erneut installieren",
+        "resume": "Weiter",
+        "close": "Warteschlange schließen",
+        "states": {
+            "waiting": "Wartet",
+            "running": "Wird installiert…",
+            "done": "Installiert",
+            "failed": "Fehlgeschlagen"
+        },
+        "paused": {
+            "sign-in": "Melde dich bei Samsung an, um weiterzumachen.",
+            "connection": "Die Verbindung zum Fernseher wurde getrennt. Verbinde ihn neu und mach dann weiter.",
+            "network": "Keine Internetverbindung. Prüfe sie und mach dann weiter.",
+            "storage": "Der Speicher des Fernsehers ist voll. Lösche etwas und mach dann weiter.",
+            "restart": "Das Programm wurde geschlossen, bevor diese Apps installiert waren. Es geht weiter, sobald der Fernseher verbunden ist."
+        }
+    },
+    "myApps": {
+        "title": "Meine Apps",
+        "intro": "Die Apps, die du auf den verbundenen Fernseher gebracht hast. Apps aus dem Samsung-Store werden nicht gezeigt.",
+        "loading": "Die Apps des Fernsehers werden abgefragt…",
+        "busy": "Die Liste erscheint, wenn die laufende Aufgabe fertig ist.",
+        "error": "Die Liste konnte nicht geladen werden. Lade sie neu.",
+        "count_one": "{{count}} App, keine Updates",
+        "count_other": "{{count}} Apps, keine Updates",
+        "countUpdates_one": "{{count}} App, Updates: {{updates}}",
+        "countUpdates_other": "{{count}} Apps, Updates: {{updates}}",
+        "refresh": "Neu laden",
+        "updateAll": "Alle aktualisieren ({{count}})",
+        "updateApp": "{{app}} aktualisieren",
+        "newVersion": "Neue Version: {{version}}",
+        "installedOn": "installiert am {{date}}",
+        "removing": "Wird vom Fernseher entfernt",
+        "removeApp": "{{app}} vom Fernseher entfernen",
+        "onlyOwn": "Dieser Fernseher listet seine Apps nicht auf. Du siehst nur die, die von diesem Computer installiert wurden.",
+        "updatesUnknown": "Einige neue Versionen konnten nicht geprüft werden, vielleicht fehlen also Updates.",
+        "connect": {
+            "title": "Verbinde zuerst deinen Fernseher",
+            "text": "Die Liste kommt direkt vom Fernseher.",
+            "action": "Fernseher verbinden"
+        },
+        "empty": {
+            "title": "Noch keine Apps hinzugefügt",
+            "text": "Installiere eine aus dem Marketplace, dann erscheint sie hier."
+        },
+        "remove": {
+            "action": "Entfernen",
+            "title": "{{app}} entfernen?",
+            "confirm": "Vom Fernseher entfernen"
+        }
+    },
+    "project": {
+        "issue": {
+            "title": "Problem melden",
+            "text": "Klappt etwas nicht, oder hast du eine Idee? Eröffne ein Issue auf GitHub."
+        },
+        "support": {
+            "title": "Unterstütze das Projekt kostenlos",
+            "text": "Ich will nichts von dir. Schau, wie du helfen kannst.",
+            "dialogTitle": "Unterstütze das Projekt, kostenlos",
+            "message": "Ich will nichts von dir. Ich mag es einfach, manche Abläufe zu modernisieren und sie für Neulinge einfacher zu machen.",
+            "ways": "Wenn es dir geholfen hat und du etwas zurückgeben möchtest, reicht ein Stern auf GitHub oder das Teilen des Links völlig. Beides ist kostenlos.",
+            "star": "Stern auf GitHub",
+            "copy": {
+                "idle": "Link kopieren",
+                "copied": "Link kopiert",
+                "failed": "Kopieren ging nicht"
+            }
+        }
+    },
+    "update": {
+        "title": "Version {{version}} ist bereit",
+        "text": "Eine neue Version von TizenBrew Reimagined ist da. Sie wird von selbst heruntergeladen, geprüft und installiert, dann startet die App neu.",
+        "install": "Aktualisieren und neu starten",
+        "later": "Später",
+        "downloading": "Neue Version wird heruntergeladen: {{progress}} %",
+        "waiting": "Die neue Version ist bereit. Sie startet, sobald die Arbeit am Fernseher fertig ist.",
+        "restarting": "Neustart mit der neuen Version. Diese Seite kommt von selbst zurück.",
+        "failed": "Das Update hat nicht geklappt, du hast also noch die alte Version. Versuch es noch mal oder lade die neue von ihrer Seite herunter.",
+        "done": "Auf Version {{version}} aktualisiert.",
+        "notes": "Was ist neu"
+    },
+    "lists": {
+        "title": "Deine Bundles",
+        "text": "Pack deine Apps zusammen in eine Datei. Behalte sie oder schick sie an Freunde, die sie hier öffnen.",
+        "create": "Bundle erstellen",
+        "open": "Datei öffnen",
+        "name": "Name des Bundles",
+        "namePlaceholder": "Zum Beispiel: Wohnzimmer",
+        "nameMissing": "Gib dem Bundle einen Namen.",
+        "addRepo": "App von GitHub hinzufügen",
+        "repoInvalid": "Gib sie als Besitzer/Name ein oder füge die Adresse ihrer GitHub-Seite ein.",
+        "add": "Hinzufügen",
+        "fromGitHub": "Von GitHub",
+        "onTheTv": "Auf deinem Fernseher",
+        "createHint": "Damit hier mehr Apps stehen, markiere sie im Marketplace mit dem Stern. Die Datei enthält nur Namen und Adressen, nicht die Apps selbst.",
+        "save": "Datei speichern ({{apps}})",
+        "saved": "{{file}} ist in deinen Downloads. Apps darin: {{apps}}.",
+        "savedWithout": "{{file}} ist in deinen Downloads. Heb die Originaldateien dieser Apps selbst auf, weil sie aus einer Datei kamen: {{missing}}.",
+        "openText": "Wähle, was du installieren willst. Apps, die schon auf dem Fernseher sind, sind nicht ausgewählt.",
+        "connectFirst": "Verbinde zuerst deinen Fernseher und öffne dann diese Datei noch mal, um die Apps zu installieren.",
+        "trust": "Einige Apps kommen von GitHub-Adressen, die wir nicht kennen. Wähle sie nur aus, wenn du der Person vertraust, die dir diese Datei geschickt hat.",
+        "install": "Installieren ({{apps}})",
+        "present": "Schon auf dem Fernseher",
+        "missing": "Nicht mehr im Marketplace",
+        "fromFile": "Aus einer Datei installiert: Nutze „Datei auswählen“ mit der Originaldatei",
+        "backup": "Liste speichern",
+        "restore": "Aus Datei wiederherstellen",
+        "backupText": "Speichere die Liste in einer Datei. Nach einem Zurücksetzen oder auf einem neuen Fernseher kannst du dieselben Apps wieder installieren.",
+        "backupName": "Apps von {{tv}}",
+        "errors": {
+            "FILE_INVALID": "Diese Datei ist keine App-Liste oder ist beschädigt. Wähle eine, die auf .tbapps endet.",
+            "FILE_TOO_NEW": "Diese Datei stammt von einer neueren Version von TizenBrew Reimagined. Aktualisiere die App und öffne sie dann noch mal."
+        },
+        "tvs": {
+            "title": "Installieren auf",
+            "help": "Die Fernseher kommen nacheinander dran. Alle müssen an sein, und jeder muss diesen Computer annehmen."
+        },
+        "fromTv": {
+            "action": "Von einem Fernseher kopieren",
+            "title": "Apps deiner Fernseher",
+            "text": "Alles, was du von diesem Computer installiert hast, wird für jeden Fernseher gemerkt. Wähle einen, um dieselben Apps auf dem verbundenen Fernseher zu installieren.",
+            "empty": "Von diesem Computer wurde noch nichts installiert.",
+            "count_one": "{{count}} App",
+            "count_other": "{{count}} Apps",
+            "current": "gerade verbunden",
+            "folder": "Nach jeder Installation wird eine Kopie jeder Liste gespeichert in: {{folder}}"
+        },
+        "link": {
+            "copy": "Link kopieren",
+            "copied": "Der Link ist kopiert. Wer ihn bekommt, öffnet ihn auf einem Computer, auf dem TizenBrew Reimagined läuft, oder fügt ihn bei „Link öffnen“ ein.",
+            "open": "Link öffnen",
+            "show": "Apps zeigen",
+            "label": "Link des Bundles",
+            "help": "Füge den ganzen Link ein, den du bekommen hast.",
+            "invalid": "Das ist kein vollständiger Bundle-Link. Kopiere ihn noch mal, von Anfang bis Ende."
+        }
+    },
+    "gameHost": {
+        "action": "PC verbinden",
+        "title": "Spiele deine PC-Spiele auf dem Fernseher",
+        "checking": "Dieser Computer wird geprüft…",
+        "running": "Dieser Computer ist bereit zum Streamen",
+        "stopped": "Starte das Streaming-Programm auf diesem Computer",
+        "stoppedText": "Installiere und öffne eines davon. Dieser Schritt wird von selbst abgehakt, sobald es läuft.",
+        "choose": "Öffne {{app}} am Fernseher und wähle {{computer}}",
+        "chooseAny": "Öffne {{app}} am Fernseher und wähle diesen Computer",
+        "address": "Steht er nicht in der Liste, füge ihn mit dieser Adresse hinzu:",
+        "pin": "Gib die PIN ein, die der Fernseher zeigt",
+        "pinText": "Sie gehört auf die Seite des Programms auf diesem Computer. Beim ersten Mal warnt der Browser wegen des Zertifikats: Das ist normal, weil die Seite auf deinem eigenen Computer liegt.",
+        "openPin": "PIN-Seite öffnen",
+        "firewall": "Findet der Fernseher den Computer nicht, prüfe, ob beide im selben Netzwerk sind und die Firewall das Programm durchlässt."
+    },
+    "connectionCheck": {
+        "action": "Verbindungsproblem finden",
+        "running": "Verbindung wird geprüft…",
+        "unavailable": "Die Prüfung hat nicht geklappt. Versuch es noch mal.",
+        "again": "Erneut prüfen",
+        "steps": {
+            "network": "Dieser Computer ist in einem Netzwerk",
+            "tv": "Der Fernseher ist an und antwortet",
+            "developer": "Der Entwicklermodus ist an",
+            "host": "Host PC IP ist die Adresse dieses Computers",
+            "port": "Der Fernseher nimmt Verbindungen an"
+        },
+        "states": {
+            "ok": "OK",
+            "failed": "Hier gibt es ein Problem",
+            "unknown": "Nicht geprüft"
+        },
+        "results": {
+            "none": {
+                "title": "Die Verbindung funktioniert",
+                "text": "{{name}} antwortet und nimmt diesen Computer an. Bist du noch nicht verbunden, wähle „Fernseher verbinden“."
+            },
+            "network": {
+                "title": "Dieser Computer ist in keinem Netzwerk",
+                "text": "Verbinde ihn mit demselben WLAN oder Kabelnetzwerk wie den Fernseher und prüfe dann erneut."
+            },
+            "no-address": {
+                "title": "Die Adresse des Fernsehers fehlt",
+                "text": "Gib auf der Startseite die IP-Adresse des Fernsehers ein und prüfe dann erneut."
+            },
+            "tv": {
+                "title": "Der Fernseher antwortet nicht",
+                "text": "Unter {{ip}} antwortet nichts. Schalte den Fernseher ein, prüfe, ob er im selben Netzwerk ist und nicht im Gast-WLAN, und vergleiche die Adresse mit der in seinen Netzwerkeinstellungen."
+            },
+            "developer": {
+                "title": "Der Entwicklermodus ist aus",
+                "text": "Öffne am Fernseher Apps und drücke 1 2 3 4 5. Schalte den Entwicklermodus ein, gib bei Host PC IP die Adresse unten ein und halte dann die Ein/Aus-Taste, bis der Fernseher neu startet."
+            },
+            "host": {
+                "title": "Der Fernseher erwartet einen anderen Computer",
+                "text": "Am Fernseher steht bei Host PC IP {{host}}. Öffne am Fernseher Apps, drücke 1 2 3 4 5, gib die Adresse unten ein und halte dann die Ein/Aus-Taste, bis der Fernseher neu startet."
+            },
+            "port": {
+                "title": "Der Fernseher braucht einen Neustart",
+                "text": "Die Einstellungen stimmen, aber der Fernseher nimmt noch keine Verbindungen an. Halte die Ein/Aus-Taste der Fernbedienung gedrückt, bis das Samsung-Logo erscheint. Prüfe auch, ob kein anderes Programm oder kein anderer Computer mit dem Fernseher verbunden ist."
+            }
+        }
+    },
+    "reminders": {
+        "title": "Zu erledigen",
+        "renew": "Neu anmelden",
+        "address": {
+            "title": "Dieser Computer hat eine neue Adresse",
+            "text": "{{name}} erwartet noch {{from}} und wird darum die Verbindung ablehnen. Öffne am Fernseher Apps, drücke 1 2 3 4 5, gib bei Host PC IP die Adresse unten ein und starte dann den Fernseher neu."
+        },
+        "missing": {
+            "title_one": "{{count}} App ist nicht mehr auf dem Fernseher",
+            "title_other": "{{count}} Apps sind nicht mehr auf dem Fernseher",
+            "text": "Es fehlen: {{apps}}. Ein Samsung-Systemupdate oder ein Zurücksetzen kann sie entfernen.",
+            "restore": "Neu installieren",
+            "forget": "Ich habe sie entfernt",
+            "list": "Fehlende Apps"
+        },
+        "expiry": {
+            "title": "Dein Zertifikat läuft am {{date}} ab",
+            "text": "Danach kannst du damit keine Apps mehr installieren oder aktualisieren. Verbinde den Fernseher und melde dich erneut bei Samsung an, um es zu erneuern."
+        },
+        "expired": {
+            "title": "Dein Zertifikat ist am {{date}} abgelaufen",
+            "text": "Verbinde den Fernseher und melde dich erneut bei Samsung an. Ohne neues Zertifikat lehnt der Fernseher neue Apps und Updates ab."
+        },
+        "backup": {
+            "title": "Sichere eine Kopie deines Zertifikats",
+            "text": "Geht dieser Computer kaputt, kannst du nur mit dieser Kopie die Apps auf deinem Fernseher noch aktualisieren, ohne sie vorher zu entfernen."
+        },
+        "updates": {
+            "title_one": "{{count}} App hat ein Update",
+            "title_other": "{{count}} Apps haben ein Update",
+            "text": "Neue Versionen für: {{apps}}."
+        }
+    },
+    "details": {
+        "author": "Autor",
+        "category": "Kategorie",
+        "version": "Version",
+        "size": "Größe",
+        "required": "Läuft auf",
+        "added": "Hinzugefügt",
+        "updated": "Letztes Update",
+        "source": "Projektseite",
+        "moreTvs": "Auf mehreren Fernsehern",
+        "preview": "Bild von {{app}}",
+        "translate": "Beschreibung übersetzen",
+        "translating": "Wird übersetzt…",
+        "permissionsTitle": "Was die App am Fernseher nutzen darf",
+        "showPermissions": "Berechtigungen zeigen (lädt {{size}} herunter)",
+        "loadingPermissions": "Paket wird gelesen…",
+        "permissionsFailed": "Das Paket konnte nicht gelesen werden. Versuch es später noch mal.",
+        "noPermissions": "Sie verlangt keine Berechtigungen.",
+        "permissions": {
+            "internet": "Internet",
+            "remote": "Tasten der Fernbedienung",
+            "launch": "Andere Apps öffnen",
+            "files": "Dateien und Speicher",
+            "sound": "Lautstärke und Ton",
+            "window": "Video und Fenster auf dem Bildschirm",
+            "display": "Bildschirm und Strom",
+            "apps": "Sehen, welche Apps installiert sind",
+            "install": "Apps installieren und entfernen",
+            "device": "Infos über den Fernseher und sein Netzwerk",
+            "microphone": "Mikrofon",
+            "camera": "Kamera",
+            "bluetooth": "Bluetooth"
+        },
+        "similar": "Ähnliche Apps",
+        "report": "Läuft diese App nicht auf deinem Fernseher?"
+    },
+    "notes": {
+        "title": "Notiz zu {{app}}",
+        "label": "Deine Notiz",
+        "help": "Nur du siehst sie. Sie bleibt auf diesem Computer.",
+        "add": "Notiz hinzufügen",
+        "change": "Notiz ändern"
+    },
+    "versions": {
+        "action": "Ältere Versionen",
+        "title": "Versionen von {{app}}",
+        "loading": "Andere Versionen werden gesucht…",
+        "text": "Läuft die neue Version nicht gut? Geh zurück zu einer älteren. Lehnt der Fernseher sie ab, entferne zuerst die App und installiere sie dann.",
+        "none": "Es gibt noch keine ältere Version. Ab jetzt werden die installierten Pakete hier aufbewahrt.",
+        "failed": "Die Versionen konnten nicht geladen werden. Versuch es noch mal.",
+        "kept": "Auf diesem Computer",
+        "releases": "Auf GitHub",
+        "current": "Installiert",
+        "unknown": "Unbekannte Version",
+        "savedOn": "gespeichert am {{date}}",
+        "beta": "Testversion",
+        "installVersion": "Version {{version}} installieren",
+        "offline": "GitHub ist gerade nicht erreichbar, darum fehlen die Versionen von dort."
+    },
+    "history": {
+        "title": "Verlauf",
+        "text": "Was von diesem Computer aus installiert und entfernt wurde.",
+        "empty": "Noch nichts. Mit jeder Installation füllt sich die Liste.",
+        "all": "Alle zeigen ({{count}})",
+        "less": "Weniger zeigen",
+        "clear": "Leeren"
+    },
+    "phone": {
+        "title": "Vom Handy aus nutzen",
+        "text": "Öffne diese Seite auf einem Handy im selben WLAN, zum Beispiel vom Sofa aus. Die Funktion ist aus, bis du sie einschaltest, und endet mit diesem Programm.",
+        "start": "Einschalten",
+        "stop": "Ausschalten",
+        "scan": "Scanne den Code mit der Kamera und gib dann die PIN ein.",
+        "code": "QR-Code mit der Adresse dieser Seite",
+        "connected_one": "{{count}} Handy verbunden",
+        "connected_other": "{{count}} Handys verbunden",
+        "firewall": "Öffnet sich die Seite am Handy nicht? Vielleicht hat die Firewall dieses Computers um Erlaubnis gefragt: Erlaube es für private Netzwerke.",
+        "signIn": "Samsung möchte, dass du dich anmeldest. Mach das am Computer, dort ist dasselbe Fenster offen: Die Installation läuft dann weiter.",
+        "pin": {
+            "title": "PIN eingeben",
+            "text": "Du siehst sie am Computer, unter Werkzeuge.",
+            "wrong": "Falsche PIN. Versuch es noch mal.",
+            "button": "Weiter"
+        },
+        "problems": {
+            "too-many": "Nach zu vielen falschen PINs ausgeschaltet. Schalte es wieder ein, um eine neue zu bekommen.",
+            "port": "Es konnte nicht starten, weil ein anderes Programm denselben Port benutzt.",
+            "no-network": "Dieser Computer ist in keinem Netzwerk."
+        }
+    },
+    "drop": {
+        "title": "Dateien hier ablegen",
+        "text": "Apps (.wgt, .tpk) oder ein Bundle (.tbapps)",
+        "connectFirst": "Verbinde zuerst deinen Fernseher und leg die Datei dann noch mal ab."
+    }
+}

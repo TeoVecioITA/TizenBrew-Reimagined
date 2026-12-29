@@ -1,5 +1,7 @@
 import bundle from '../../../../services/tizenbrew-installer-service/utils/bundle.json';
 export const isTV = typeof tizen !== 'undefined';
+// The program answers this computer only at its own name. Any other address is a phone that was let in.
+export const isPhone = !isTV && typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
 const PACKAGE_NAMES = {
     xvvl3S1bvH: 'TizenBrew',
@@ -40,12 +42,12 @@ const CATALOGUE = {
     MARKET_HASH_MISMATCH: { icon: 'certificate', actions: ['retry'] },
     IP_INVALID: { icon: 'connection', actions: ['openGuide'], tone: 'warning' },
     CONNECT_IN_PROGRESS: { icon: 'warning', actions: [], tone: 'warning', toast: true },
-    TV_REFUSED: { icon: 'connection', actions: ['openGuide'], tvText: 'DEBUGGING_NOT_ENABLED' },
-    TV_RESET: { icon: 'connection', actions: ['openGuide'], tvText: 'DEBUGGING_NOT_ENABLED' },
-    TV_TIMEOUT: { icon: 'connection', actions: ['openGuide'], tvText: 'DEBUGGING_NOT_ENABLED' },
-    TV_CONNECTION_LOST: { icon: 'connection', actions: ['openGuide'] },
-    TV_NOT_CONNECTED: { icon: 'connection', actions: ['openGuide'], tone: 'warning', tvText: 'TV_NOT_READY' },
-    RECONNECT_FAILED: { icon: 'connection', actions: ['openGuide'] },
+    TV_REFUSED: { icon: 'connection', actions: ['checkConnection', 'openGuide'], tvText: 'DEBUGGING_NOT_ENABLED' },
+    TV_RESET: { icon: 'connection', actions: ['checkConnection', 'openGuide'], tvText: 'DEBUGGING_NOT_ENABLED' },
+    TV_TIMEOUT: { icon: 'connection', actions: ['checkConnection', 'openGuide'], tvText: 'DEBUGGING_NOT_ENABLED' },
+    TV_CONNECTION_LOST: { icon: 'connection', actions: ['checkConnection', 'openGuide'] },
+    TV_NOT_CONNECTED: { icon: 'connection', actions: ['checkConnection', 'openGuide'], tone: 'warning', tvText: 'TV_NOT_READY' },
+    RECONNECT_FAILED: { icon: 'connection', actions: ['checkConnection', 'openGuide'] },
     DEBUGGING_NOT_ENABLED: { icon: 'tv', actions: ['openGuide'], tone: 'warning' },
     SERVICE_OFFLINE: { icon: 'connection', actions: [], tone: 'warning' },
     UNKNOWN: { icon: 'error', actions: [] }

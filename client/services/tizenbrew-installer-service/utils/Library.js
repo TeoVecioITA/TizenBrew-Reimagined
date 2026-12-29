@@ -5,6 +5,8 @@ const { dirname } = require('path');
 
 const MAX_TVS = 20;
 const MAX_APPS = 500;
+const MAX_HISTORY = 200;
+const MAX_NOTE = 500;
 
 const isObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
@@ -20,7 +22,7 @@ function toText(value, maxLength) {
 function createLibrary(options) {
     const file = options.file;
     const log = options.log || (() => { });
-    let data = { version: 1, tvs: [], apps: {}, backedUpAt: null };
+    let data = { version: 1, tvs: [], apps: {}, backedUpAt: null, notes: {}, history: [] };
 
     try {
         if (existsSync(file)) {
@@ -29,7 +31,9 @@ function createLibrary(options) {
                 version: 1,
                 tvs: (Array.isArray(stored.tvs) ? stored.tvs : []).filter(tv => isObject(tv) && typeof tv.id === 'string' && typeof tv.ip === 'string'),
                 apps: isObject(stored.apps) ? stored.apps : {},
-                backedUpAt: typeof stored.backedUpAt === 'string' ? stored.backedUpAt : null
+                backedUpAt: typeof stored.backedUpAt === 'string' ? stored.backedUpAt : null,
+                notes: isObject(stored.notes) ? stored.notes : {},
+                history: (Array.isArray(stored.history) ? stored.history : []).filter(isObject).slice(0, MAX_HISTORY)
             };
         }
     } catch (error) {
@@ -102,6 +106,27 @@ function createLibrary(options) {
         save();
     }
 
+    /** `changes` can have the address of this computer (hostIp), the device ID (duid) and the certificate the TV knows (profile). */
+    function updateTv(id, changes) {
+        const tv = findTv(id);
+        if (!tv || !Object.keys(changes).some(key => tv[key] !== changes[key])) return;
+        Object.assign(tv, changes);
+        save();
+    }
+
+    // The note belongs to the app, whichever TV it is on.
+    function setNote(packageId, text) {
+        const note = typeof text === 'string' ? text.replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]+/g, ' ').trim().slice(0, MAX_NOTE) : '';
+        if (note) data.notes[packageId] = note;
+        else delete data.notes[packageId];
+        save();
+    }
+
+    function addHistory(entry) {
+        data.history = [Object.assign({ at: new Date().toISOString() }, entry)].concat(data.history).slice(0, MAX_HISTORY);
+        save();
+    }
+
     function renameTv(id, label) {
         const tv = findTv(id);
         if (!tv) return false;
@@ -134,8 +159,14 @@ function createLibrary(options) {
     }
 
     return {
-        rememberTv, moveTv, setTizen, renameTv, forgetTv, recordApp, removeApp,
+        rememberTv, moveTv, setTizen, updateTv, renameTv, forgetTv, recordApp, removeApp, setNote, addHistory,
         getTvs: () => data.tvs.map(tv => Object.assign({}, tv)),
+        getNotes: () => Object.assign({}, data.notes),
+        getHistory: () => data.history.slice(),
+        clearHistory: () => {
+            data.history = [];
+            save();
+        },
         getApps: tvId => hasApps(tvId) ? Object.assign({}, data.apps[tvId]) : {},
         getBackedUpAt: () => data.backedUpAt,
         setBackedUpAt: value => {

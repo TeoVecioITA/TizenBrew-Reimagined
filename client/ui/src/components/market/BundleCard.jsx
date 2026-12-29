@@ -4,6 +4,7 @@ import { useContext, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
 import bundle from '../../../../services/tizenbrew-installer-service/utils/bundle.json';
+import { isPhone } from '../alerts/problems.js';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import { FocusButton } from '../Item.jsx';
 import { bundleCard, homePath, isTv, useInstaller } from '../useInstaller.js';
@@ -83,7 +84,7 @@ export default function BundleCard() {
                                     <Icon className={app.isInstalling ? 'dash-spinner' : ''} />
                                     <span>{t(app.isInstalling ? 'market.installing' : app.isQueued ? 'queue.waiting' : joinsQueue ? 'queue.add' : 'market.install')}</span>
                                 </FocusButton>
-                                {!isTv && app.needsGameHost && (
+                                {!isTv && !isPhone && app.needsGameHost && (
                                     <FocusButton className="market-button" focusKey={`market-bundle-${app.id}-host`} onClick={() => setAssisted(app)}>
                                         <ComputerDesktopIcon /><span>{t('gameHost.action')}</span>
                                     </FocusButton>

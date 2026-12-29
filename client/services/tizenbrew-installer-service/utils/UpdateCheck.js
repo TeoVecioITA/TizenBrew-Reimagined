@@ -4,6 +4,7 @@ const { compareVersions } = require('./TvApps.js');
 const { findAsset } = require('./SelfUpdate.js');
 
 const HOUR = 60 * 60 * 1000;
+const MAX_NOTES = 20000;
 
 /**
  * Asks GitHub for the newest release of this program. Nothing is downloaded here.
@@ -20,6 +21,7 @@ function createUpdateCheck(options) {
     let nextCheck = 0;
     let latest = null;
     let asset = null;
+    let notes = '';
     let failed = false;
     let pending = null;
 
@@ -32,7 +34,7 @@ function createUpdateCheck(options) {
             checkedAt: checkedAt && new Date(checkedAt).toISOString(),
             failed,
             // Built here, so that an answer cannot lead anywhere else.
-            update: isNewer() ? { version: latest.replace(/^v/i, ''), url: `https://github.com/${repo}/releases/tag/${encodeURIComponent(latest)}` } : null
+            update: isNewer() ? { version: latest.replace(/^v/i, ''), url: `https://github.com/${repo}/releases/tag/${encodeURIComponent(latest)}`, notes } : null
         };
     }
 
@@ -44,6 +46,7 @@ function createUpdateCheck(options) {
             const release = response.ok ? await response.json() : null;
             const tag = release && typeof release.tag_name === 'string' ? release.tag_name : '';
             latest = /^v?\d+(?:\.\d+){0,3}$/i.test(tag) ? tag : null;
+            notes = latest && typeof release.body === 'string' ? release.body.slice(0, MAX_NOTES) : '';
             asset = latest && findAsset(release, options.assetName, downloads);
             checkedAt = now();
             failed = false;

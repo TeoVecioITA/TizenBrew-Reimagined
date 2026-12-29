@@ -39,7 +39,13 @@ const Events = {
     SavedTVs: 18,
     Diagnostics: 19,
     AppInfo: 20,
-    GameHost: 21
+    GameHost: 21,
+    ConnectionCheck: 22,
+    OpenedList: 23,
+    AppPermissions: 24,
+    AppLibrary: 25,
+    AppVersions: 26,
+    PhoneAccess: 27
 };
 
 module.exports = {

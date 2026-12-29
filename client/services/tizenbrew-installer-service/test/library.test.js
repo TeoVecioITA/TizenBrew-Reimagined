@@ -226,7 +226,7 @@ test('reports a newer release and only links to the own repository', async () =>
     let time = 1e12;
     let answer = { ok: true, status: 200, json: async () => ({ tag_name: 'v2.1.0', html_url: 'https://evil.example/' }) };
     const check = createUpdateCheck({ repo: 'me/app', version: '2.0.0', now: () => time, log: () => { }, request: async () => { requests++; if (!answer) throw new Error('offline'); return answer; } });
-    assert.deepStrictEqual((await check.check()).update, { version: '2.1.0', url: 'https://github.com/me/app/releases/tag/v2.1.0' });
+    assert.deepStrictEqual((await check.check()).update, { version: '2.1.0', url: 'https://github.com/me/app/releases/tag/v2.1.0', notes: '' });
     await check.check(true);
     assert.strictEqual(requests, 1);
     time += 7 * 3600 * 1000;

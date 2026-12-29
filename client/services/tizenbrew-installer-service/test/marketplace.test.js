@@ -121,6 +121,12 @@ test('the pinned key is the default', async () => {
     await assert.rejects(market.getCatalog(), code('MARKET_INVALID'));
 });
 
+test('tells about when an app was updated', async () => {
+    const app = (file, added, release) => ({ file, name: file, added, asset: { browser_download_url: `https://github.com/Apps2Samsung/tizen-community-packages/releases/download/community-${release}/${file}` } });
+    const { apps } = await catalogOf([app('Old.wgt', '2026-01-05', 7), app('New.wgt', '2026-11-20', 90), app('Kept.wgt', '2026-01-02', 5), app('Changed.wgt', '2026-01-03', 100)]);
+    assert.deepStrictEqual(apps.map(item => [item.name, item.updated]), [['Changed.wgt', '2026-11-20'], ['Kept.wgt', '2026-01-02'], ['New.wgt', '2026-11-20'], ['Old.wgt', '2026-01-05']]);
+});
+
 test('returns the catalog in the agreed format', async () => {
     const icon = 'https://apps2samsung.com/catalog/icons/abc.png';
     const preview = 'https://raw.githubusercontent.com/owner/app/main/a%20b.png?raw=1';
@@ -139,7 +145,7 @@ test('returns the catalog in the agreed format', async () => {
         ],
         apps: [{
             id: 'Game.wgt', name: 'Game', description: 'A test app.', category: 'games',
-            repoUrl: 'https://github.com/owner/app', added: '2026-10-01', icon, previewImage: preview,
+            repoUrl: 'https://github.com/owner/app', added: '2026-10-01', updated: '2026-10-01', icon, previewImage: preview,
             variants: [{
                 file: 'Game.wgt', label: 'Standard', description: 'A test app.', repoUrl: 'https://github.com/owner/app', version: '1.0.0', size: contentOf('Game.wgt').length,
                 requiredVersion: '3.0', flags: ['root', 'new-flag'], packageId: 'AbCdE12345',

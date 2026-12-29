@@ -1,4 +1,4 @@
-import { ArrowDownTrayIcon, PlusIcon, RectangleStackIcon } from '@heroicons/react/24/solid';
+import { ArrowDownTrayIcon, LinkIcon, PlusIcon, RectangleStackIcon } from '@heroicons/react/24/solid';
 import { useContext, useEffect, useMemo, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import bundle from '../../../../services/tizenbrew-installer-service/utils/bundle.json';
@@ -6,9 +6,10 @@ import { GlobalStateContext } from '../ClientContext.jsx';
 import { saveFile } from '../files.js';
 import ToolDialog, { DialogButton, DialogField } from '../tools/ToolDialog.jsx';
 import { useInstaller } from '../useInstaller.js';
-import { Events } from '../WebSocketClient.js';
+import { copyText } from '../alerts/ProblemDialog.jsx';
 import AppChoice from './AppChoice.jsx';
 import { MAX_LIST_APPS, readRepo, resolveApps, sourceOf, writeList } from './appList.js';
+import { createBundleLink } from './bundleLink.js';
 import { useFavorites } from './favorites.js';
 import { useMarket } from './useMarket.js';
 
@@ -31,7 +32,7 @@ export default function CreateListDialog({ onClose }) {
     useEffect(() => {
         if (!connectedToTV || busy) return;
         let isOpen = true;
-        state.client.ask(Events.MyApps, {}).then(result => { if (isOpen && result.apps) setOnTv(result.apps.filter(sourceOf)); });
+        state.client.loadMyApps().then(result => { if (isOpen && result.apps) setOnTv(result.apps.filter(sourceOf)); });
         return () => { isOpen = false; };
     }, [connectedToTV]);
 
@@ -70,12 +71,26 @@ export default function CreateListDialog({ onClose }) {
         setRepo('');
     }
 
+    function checkName() {
+        if (name.trim()) return true;
+        setNameMissing(true);
+        document.getElementById('tool-field-list-name').focus();
+        return false;
+    }
+
+    function copyLink() {
+        if (!checkName()) return;
+        copyText(createBundleLink(name, selected)).then(
+            () => {
+                dispatch({ type: 'ADD_NOTIFICATION', payload: { type: 'success', key: 'lists.link.copied' } });
+                onClose();
+            },
+            () => dispatch({ type: 'ADD_NOTIFICATION', payload: { type: 'error', key: 'alerts.copy.failed' } })
+        );
+    }
+
     function save() {
-        if (!name.trim()) {
-            setNameMissing(true);
-            document.getElementById('tool-field-list-name').focus();
-            return;
-        }
+        if (!checkName()) return;
         const { file, apps } = writeList(name, selected);
         saveFile(file);
         dispatch({ type: 'ADD_NOTIFICATION', payload: { type: 'success', key: 'lists.saved', args: { file: file.name, apps: apps.length } } });
@@ -92,6 +107,9 @@ export default function CreateListDialog({ onClose }) {
             footer={(
                 <>
                     <DialogButton focusKey="tool-create-list-cancel" onClick={onClose}>{t('dashboard.cancel')}</DialogButton>
+                    <DialogButton focusKey="tool-create-list-link" disabled={!selected.length} onClick={copyLink}>
+                        <LinkIcon aria-hidden="true" /><span>{t('lists.link.copy')}</span>
+                    </DialogButton>
                     <DialogButton focusKey="tool-create-list-ok" variant="primary" disabled={!selected.length} onClick={save}>
                         <ArrowDownTrayIcon aria-hidden="true" /><span>{t('lists.save', { apps: selected.length })}</span>
                     </DialogButton>

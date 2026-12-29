@@ -20,6 +20,10 @@ import MyApps from './pages/MyApps.jsx';
 import Tools from './pages/Tools.jsx';
 import QueuePanel from './components/tools/QueuePanel.jsx';
 import UpdateDialog from './components/tools/UpdateDialog.jsx';
+import AppWatch from './components/tools/AppWatch.jsx';
+import ConnectionCheck from './components/tools/ConnectionCheck.jsx';
+import { OpenedList } from './components/market/OpenList.jsx';
+import DropZone from './components/DropZone.jsx';
 import Intro, { shouldPlayIntro } from './components/Intro.jsx';
 
 export default function App() {
@@ -55,6 +59,10 @@ export default function App() {
         <SigningDialog />
         <ProblemDialog />
         {!isTV && <UpdateDialog isBlocked={!!intro} />}
+        {!isTV && <OpenedList isBlocked={!!intro} />}
+        {!isTV && <ConnectionCheck />}
+        {!isTV && <AppWatch />}
+        {!isTV && <DropZone />}
         {intro && <Intro onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
         <div className={`relative z-[1] text-white overflow-hidden ${intro === 'leaving' ? 'intro-reveal' : ''}`} style={{ height: `calc(100vh - ${headerHeight}px)` }}>
           <Router>

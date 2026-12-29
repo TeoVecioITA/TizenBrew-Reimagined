@@ -368,6 +368,16 @@
                     "Uygulama kaldırılınca verileri ve TV'de eklediğiniz modüller de silinir.",
                     "Bundan sonra hep bu bilgisayarı kullanın. Kurulum programı, yeniden oturum açsanız bile mümkün olduğu sürece aynı sertifika anahtarını kullanır."
                 ]
+            },
+            "systemUpdate": {
+                "title": "Samsung güncellemesinden sonra uygulamalar kayboldu",
+                "cause": "Sistem güncellemesi Geliştirici modunu kapatabilir ve Samsung mağazasından gelmeyen uygulamaları kaldırabilir.",
+                "fixes": [
+                    "TV'de Uygulamalar'ı açın, 1 2 3 4 5 tuşlarına basın, Geliştirici modunu açın ve Host PC IP olarak bu bilgisayarın IP'sini girin.",
+                    "Samsung logosu görünene kadar güç düğmesini basılı tutun, sonra ana sayfadan TV'ye bağlanın.",
+                    "Ana sayfa hangi uygulamaların eksik olduğunu gösterir. “$t(reminders.missing.restore)” seçeneğini seçin.",
+                    "Sonunda, rehberin son adımındaki gibi Host PC IP'yi yeniden 127.0.0.1 yapın."
+                ]
             }
         }
     },
@@ -412,7 +422,6 @@
         "file": {
             "description": "Uygulamaları zaten indirdiniz mi? Bir veya daha fazla .wgt veya .tpk dosyası seçin ya da buraya sürükleyip bırakın.",
             "action": "Dosyaları seç",
-            "drop": "Kurmak için dosyaları bırakın.",
             "wrongType": "Bu dosya kurulamaz. Bir .wgt veya .tpk dosyası seçin.",
             "unreadable": "Dosya boş veya okunamıyor. Yeniden indirip tekrar deneyin.",
             "tooMany": "Tek seferde en fazla {{max}} dosya seçin.",
@@ -457,7 +466,7 @@
         "certificateReady": "Samsung sertifikası oluşturuldu. Artık kurulum yapabilirsiniz.",
         "installed": "Kurulum tamamlandı: {{app}}. TV'de Uygulamalar bölümünde bulabilirsiniz.",
         "installedTizenBrew": "TizenBrew kuruldu. Şimdi TV'de Host PC IP'yi 127.0.0.1 yapıp TV'yi yeniden başlatın, sonra TizenBrew'u Uygulamalar'dan açın.",
-        "certificateNotCopied": "TV, sertifikanızın bir kopyasını kabul etmedi. Uygulamaları bu bilgisayardan kurmaya ve güncellemeye devam edin: TV'deki kurulum programı başka bir sertifika kullanır ve TV farklı sertifikayla imzalanmış güncellemeleri reddeder.",
+        "certificateNotCopied": "TV'de sertifikanızın bir kopyası yok. Uygulamaları bu bilgisayardan kurmaya ve güncellemeye devam edin: TV'deki kurulum programı başka bir sertifika kullanır ve TV farklı sertifikayla imzalanmış güncellemeleri reddeder.",
         "installedTizenBrewTv": "TizenBrew kuruldu. TV'de Uygulamalar'dan açın.",
         "dataLoss": "Bu işlem {{app}} uygulamasını verileri ve ayarlarıyla birlikte TV'den siler. Geri alınamaz.",
         "dataLossTizenBrew": "Bu işlem TizenBrew'u ayarları ve eklediğiniz modüllerle birlikte TV'den siler. Geri alınamaz: modülleri yeniden eklemeniz gerekir.",
@@ -485,7 +494,8 @@
             "notNow": "Şimdi değil",
             "understood": "Tamam",
             "openTools": "Araçları aç",
-            "openDownload": "İndirme sayfasını aç"
+            "openDownload": "İndirme sayfasını aç",
+            "checkConnection": "Sorunu bul"
         },
         "signInAgainNote": "Yeni oturum açma başarılı olana kadar mevcut sertifikanız yerinde kalır. Kurulum programı mümkün olduğu sürece anahtarını korur, böylece daha önce kurduğunuz uygulamalar yine güncellenebilir.",
         "removed": {
@@ -961,6 +971,12 @@
         "noFavorites": {
             "title": "Henüz favori yok",
             "text": "Bir uygulamadaki yıldıza bas, burada görünsün."
+        },
+        "recentlyUpdated": "Güncellenen",
+        "updatedBadge": "Güncellendi",
+        "hide": {
+            "paid": "Ücretlileri gizle",
+            "closed": "Kapalı kaynağı gizle"
         }
     },
     "discovery": {
@@ -1136,7 +1152,8 @@
             "sign-in": "Devam etmek için Samsung'da oturum açın.",
             "connection": "TV bağlantısı kesildi. Yeniden bağlayın, sonra devam edin.",
             "network": "İnternet bağlantısı yok. Bağlantıyı kontrol edip devam edin.",
-            "storage": "TV dolu. TV'den bir şeyler silip devam edin."
+            "storage": "TV dolu. TV'den bir şeyler silip devam edin.",
+            "restart": "Bu uygulamalar kurulmadan önce program kapatıldı. TV bağlanınca devam eder."
         }
     },
     "myApps": {
@@ -1201,7 +1218,8 @@
         "waiting": "Yeni sürüm hazır. TV'deki işlem biter bitmez başlar.",
         "restarting": "Yeni sürümle yeniden başlatılıyor. Bu sayfa kendiliğinden geri gelir.",
         "failed": "Güncelleme başarısız oldu, eski sürüm hâlâ duruyor. Yeniden dene ya da yenisini sayfasından indir.",
-        "done": "{{version}} sürümüne güncellendi."
+        "done": "{{version}} sürümüne güncellendi.",
+        "notes": "Yenilikler"
     },
     "lists": {
         "title": "Paketlerin",
@@ -1234,6 +1252,29 @@
         "errors": {
             "FILE_INVALID": "Bu dosya bir uygulama listesi değil ya da bozuk. .tbapps ile biten bir dosya seç.",
             "FILE_TOO_NEW": "Bu dosya TizenBrew Reimagined'ın daha yeni bir sürümünden. Uygulamayı güncelle, sonra yeniden aç."
+        },
+        "tvs": {
+            "title": "Yükleneceği yer",
+            "help": "TV'ler sırayla işlenir. Hepsinin açık olması ve her birinin bu bilgisayarı kabul etmesi gerekir."
+        },
+        "fromTv": {
+            "action": "Bir TV'den kopyala",
+            "title": "TV'lerinin uygulamaları",
+            "text": "Bu bilgisayardan yüklediğin her şey her TV için hatırlanır. Aynı uygulamaları bağlı TV'ye yüklemek için birini seç.",
+            "empty": "Bu bilgisayardan henüz hiçbir şey yüklenmedi.",
+            "count_one": "{{count}} uygulama",
+            "count_other": "{{count}} uygulama",
+            "current": "şu anda bağlı",
+            "folder": "Her yüklemeden sonra her listenin bir kopyası şuraya kaydedilir: {{folder}}"
+        },
+        "link": {
+            "copy": "Bağlantıyı kopyala",
+            "copied": "Bağlantı kopyalandı. Arkadaşın onu TizenBrew Reimagined çalışan bir bilgisayarda açar ya da “Bağlantı aç” kısmına yapıştırır.",
+            "open": "Bağlantı aç",
+            "show": "Uygulamaları göster",
+            "label": "Paketin bağlantısı",
+            "help": "Sana gelen bağlantının tamamını yapıştır.",
+            "invalid": "Bu, tam bir paket bağlantısı değil. Baştan sona yeniden kopyala."
         }
     },
     "gameHost": {
@@ -1250,5 +1291,181 @@
         "pinText": "Bu bilgisayardaki programın sayfasına yazılır. Tarayıcı ilk seferde sertifika uyarısı verir: sayfa kendi bilgisayarında olduğu için bu normaldir.",
         "openPin": "PIN sayfasını aç",
         "firewall": "TV bilgisayarı bulamıyorsa ikisinin aynı ağda olduğunu ve güvenlik duvarının programa izin verdiğini denetle."
+    },
+    "connectionCheck": {
+        "action": "Bağlantı sorununu bul",
+        "running": "Bağlantı kontrol ediliyor…",
+        "unavailable": "Kontrol yapılamadı. Tekrar deneyin.",
+        "again": "Yeniden kontrol et",
+        "steps": {
+            "network": "Bu bilgisayar bir ağa bağlı",
+            "tv": "TV açık ve yanıt veriyor",
+            "developer": "Geliştirici modu açık",
+            "host": "Host PC IP bu bilgisayarın adresi",
+            "port": "TV bağlantı kabul ediyor"
+        },
+        "states": {
+            "ok": "Tamam",
+            "failed": "Burada bir sorun var",
+            "unknown": "Kontrol edilmedi"
+        },
+        "results": {
+            "none": {
+                "title": "Bağlantı çalışıyor",
+                "text": "{{name}} yanıt veriyor ve bu bilgisayarı kabul ediyor. Henüz bağlanmadıysanız “TV'ye bağlan” düğmesini seçin."
+            },
+            "network": {
+                "title": "Bu bilgisayar bir ağa bağlı değil",
+                "text": "TV ile aynı Wi-Fi veya kablolu ağa bağlayın, sonra yeniden kontrol edin."
+            },
+            "no-address": {
+                "title": "TV'nin adresi eksik",
+                "text": "Ana sayfada TV'nin IP adresini girin, sonra yeniden kontrol edin."
+            },
+            "tv": {
+                "title": "TV yanıt vermiyor",
+                "text": "{{ip}} adresinden yanıt yok. TV'yi açın, aynı ağda olduğunu ve misafir Wi-Fi'da olmadığını kontrol edin, adresi TV'nin ağ ayarlarındakiyle karşılaştırın."
+            },
+            "developer": {
+                "title": "Geliştirici modu kapalı",
+                "text": "TV'de Uygulamalar'ı açıp 1 2 3 4 5 tuşlarına basın. Geliştirici modunu açın, Host PC IP olarak aşağıdaki adresi girin, sonra TV yeniden başlayana kadar güç düğmesini basılı tutun."
+            },
+            "host": {
+                "title": "TV başka bir bilgisayar bekliyor",
+                "text": "TV'de Host PC IP şu an {{host}}. TV'de Uygulamalar'ı açın, 1 2 3 4 5 tuşlarına basın, aşağıdaki adresi girin, sonra TV yeniden başlayana kadar güç düğmesini basılı tutun."
+            },
+            "port": {
+                "title": "TV'nin yeniden başlatılması gerekiyor",
+                "text": "Ayarlar doğru ama TV henüz bağlantı kabul etmiyor. Samsung logosu görünene kadar kumandanın güç düğmesini basılı tutun. Ayrıca TV'ye başka bir program veya bilgisayarın bağlı olmadığını kontrol edin."
+            }
+        }
+    },
+    "reminders": {
+        "title": "Yapılacaklar",
+        "renew": "Yeniden oturum aç",
+        "address": {
+            "title": "Bu bilgisayarın yeni bir adresi var",
+            "text": "{{name}} hâlâ {{from}} adresini bekliyor, bu yüzden bağlantıyı reddeder. TV'de Uygulamalar'ı açın, 1 2 3 4 5 tuşlarına basın, Host PC IP olarak aşağıdaki adresi girin, sonra TV'yi yeniden başlatın."
+        },
+        "missing": {
+            "title_one": "{{count}} uygulama artık TV'de yok",
+            "title_other": "{{count}} uygulama artık TV'de yok",
+            "text": "Eksik: {{apps}}. Samsung sistem güncellemesi veya sıfırlama bunları kaldırabilir.",
+            "restore": "Yeniden kur",
+            "forget": "Ben kaldırdım",
+            "list": "Eksik uygulamalar"
+        },
+        "expiry": {
+            "title": "Sertifikanızın süresi {{date}} tarihinde doluyor",
+            "text": "Sonrasında onunla uygulama kuramaz veya güncelleyemezsiniz. Yenilemek için TV'yi bağlayıp Samsung'da yeniden oturum açın."
+        },
+        "expired": {
+            "title": "Sertifikanızın süresi {{date}} tarihinde doldu",
+            "text": "TV'yi bağlayıp Samsung'da yeniden oturum açın. Yeni sertifika olmadan TV yeni uygulamaları ve güncellemeleri reddeder."
+        },
+        "backup": {
+            "title": "Sertifikanızın bir kopyasını saklayın",
+            "text": "Bu bilgisayar bozulursa, TV'deki uygulamaları önce kaldırmadan güncellemeye yalnızca bu kopyayla devam edebilirsiniz."
+        },
+        "updates": {
+            "title_one": "{{count}} uygulamanın güncellemesi var",
+            "title_other": "{{count}} uygulamanın güncellemesi var",
+            "text": "Yeni sürümü olanlar: {{apps}}."
+        }
+    },
+    "details": {
+        "author": "Geliştirici",
+        "category": "Kategori",
+        "version": "Sürüm",
+        "size": "Boyut",
+        "required": "Çalıştığı sürüm",
+        "added": "Eklenme",
+        "updated": "Son güncelleme",
+        "source": "Proje sayfası",
+        "moreTvs": "Birden fazla TV'ye",
+        "preview": "{{app}} görseli",
+        "translate": "Açıklamayı çevir",
+        "translating": "Çevriliyor…",
+        "permissionsTitle": "TV'de neleri kullanabilir",
+        "showPermissions": "İzinleri göster ({{size}} indirir)",
+        "loadingPermissions": "Paket okunuyor…",
+        "permissionsFailed": "Paket okunamadı. Daha sonra tekrar deneyin.",
+        "noPermissions": "Hiçbir izin istemiyor.",
+        "permissions": {
+            "internet": "İnternet",
+            "remote": "Kumanda tuşları",
+            "launch": "Başka uygulamaları açma",
+            "files": "Dosyalar ve depolama",
+            "sound": "Ses ve ses düzeyi",
+            "window": "Ekrandaki video ve pencere",
+            "display": "Ekran ve güç",
+            "apps": "Kurulu uygulamaları görme",
+            "install": "Uygulama kurma ve kaldırma",
+            "device": "TV ve ağı hakkında bilgiler",
+            "microphone": "Mikrofon",
+            "camera": "Kamera",
+            "bluetooth": "Bluetooth"
+        },
+        "similar": "Benzer uygulamalar",
+        "report": "Bu uygulama TV'nizde çalışmıyor mu?"
+    },
+    "notes": {
+        "title": "{{app}} hakkında not",
+        "label": "Notunuz",
+        "help": "Yalnızca siz görürsünüz. Bu bilgisayarda kalır.",
+        "add": "Not ekle",
+        "change": "Notu değiştir"
+    },
+    "versions": {
+        "action": "Önceki sürümler",
+        "title": "{{app}} sürümleri",
+        "loading": "Başka sürümler aranıyor…",
+        "text": "Yeni sürüm iyi çalışmıyor mu? Önceki bir sürüme dönün. TV reddederse önce uygulamayı kaldırın, sonra kurun.",
+        "none": "Henüz önceki bir sürüm yok. Bundan sonra kurduğunuz paketler burada saklanır.",
+        "failed": "Sürümler yüklenemedi. Tekrar deneyin.",
+        "kept": "Bu bilgisayarda",
+        "releases": "GitHub'da",
+        "current": "Kurulu",
+        "unknown": "Bilinmeyen sürüm",
+        "savedOn": "kaydedilme: {{date}}",
+        "beta": "deneme sürümü",
+        "installVersion": "{{version}} sürümünü kur",
+        "offline": "Şu anda GitHub'a ulaşılamıyor, bu yüzden oradaki sürümler eksik."
+    },
+    "history": {
+        "title": "Geçmiş",
+        "text": "Bu bilgisayardan kurulanlar ve kaldırılanlar.",
+        "empty": "Henüz bir şey yok. Her kurulumla dolar.",
+        "all": "Tümünü göster ({{count}})",
+        "less": "Daha az göster",
+        "clear": "Temizle"
+    },
+    "phone": {
+        "title": "Telefonunuzdan kullanın",
+        "text": "Bu sayfayı aynı Wi-Fi'daki bir telefonda, örneğin koltuğunuzdan açın. Siz açana kadar kapalıdır ve bu programla birlikte sona erer.",
+        "start": "Aç",
+        "stop": "Kapat",
+        "scan": "Kodu kamerayla tarayın, sonra PIN'i girin.",
+        "code": "Bu sayfanın adresini içeren QR kodu",
+        "connected_one": "{{count}} telefon bağlı",
+        "connected_other": "{{count}} telefon bağlı",
+        "firewall": "Sayfa telefonda açılmıyor mu? Bu bilgisayarın güvenlik duvarı izin istemiş olabilir: özel ağlar için izin verin.",
+        "signIn": "Samsung'da oturum açmanız gerekiyor. Bunu aynı pencerenin açık olduğu bilgisayarda yapın: kurulum oradan devam eder.",
+        "pin": {
+            "title": "PIN'i girin",
+            "text": "Bilgisayarda, Araçlar bölümünde görünür.",
+            "wrong": "PIN yanlış. Tekrar deneyin.",
+            "button": "Devam et"
+        },
+        "problems": {
+            "too-many": "Çok fazla yanlış PIN girildiği için kapatıldı. Yenisini almak için tekrar açın.",
+            "port": "Başka bir program aynı bağlantı noktasını kullandığı için başlatılamadı.",
+            "no-network": "Bu bilgisayar bir ağa bağlı değil."
+        }
+    },
+    "drop": {
+        "title": "Dosyaları buraya bırakın",
+        "text": "Uygulamalar (.wgt, .tpk) veya bir paket (.tbapps)",
+        "connectFirst": "Önce TV'nizi bağlayın, sonra dosyayı yeniden bırakın."
     }
 }

@@ -24,6 +24,14 @@ const initialState = {
         serviceConnected: false,
         discovery: null,
         savedTvs: [],
+        addressChange: null,
+        // The apps on the connected TV, once it told.
+        myApps: null,
+        library: { tvs: [], history: [], notes: {} },
+        phone: null,
+        connectionCheck: null,
+        // A list of apps that waits for the user's choice: { name, apps }.
+        openList: null,
         queue: { paused: null, items: [] },
         finalCheck: { active: false, state: null, ip: null },
         certificate: null,
@@ -134,7 +142,12 @@ function reducer(state, action) {
         case 'SET_CONNECTED_TO_TV':
             return update({ connectedToTV: action.payload });
         case 'SET_CONNECTION':
-            return update({ connection: action.payload, connectedToTV: action.payload.status === 'CONNECTED' });
+            return update({
+                connection: action.payload,
+                connectedToTV: action.payload.status === 'CONNECTED',
+                // Another TV has other apps.
+                myApps: action.payload.ip === sharedData.connection.ip ? sharedData.myApps : null
+            });
         case 'SET_SERVICE_CONNECTED':
             return update({ serviceConnected: action.payload });
         case 'SET_DISCOVERY':

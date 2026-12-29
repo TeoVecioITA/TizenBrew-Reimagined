@@ -350,7 +350,6 @@
 .dash-card-primary .dash-card-action { color: #fff; }
 .dash-card-primary .dash-card-text.is-error { color: #fff; }
 
-.dash-card.is-dragging { border-color: #22d3ee; border-style: dashed; background: #14324a; }
 .dash-card.is-disabled { cursor: not-allowed; opacity: .55; }
 .dash-card.is-disabled.is-busy { border-color: #22d3ee; cursor: progress; opacity: 1; }
 .dash-card.is-disabled:hover { box-shadow: none; transform: none; }

@@ -31,7 +31,7 @@ The files are not signed with a paid certificate, so your system may stop them t
 - **macOS** says that it cannot check the app. Close the message, open **System Settings › Privacy & Security**, scroll down and choose **Open Anyway**. If macOS asks whether Terminal may find devices on your local network, allow it: otherwise the program cannot reach the TV.
 - **Linux**: extract the file, open a terminal in its folder and run `./TizenBrew-Reimagined_Linux_x64` (or `_arm64`).
 
-On macOS and Linux, keep the terminal window open while you use the program. Closing it stops the program.
+On Windows the program keeps running as an icon next to the clock. On macOS and Linux, keep the terminal window open while you use the program. Closing it stops the program.
 
 You need a **Samsung TV with Tizen 3.0 or newer** (2017 models or later), its remote, and a computer on the **same home network**. No USB drive.
 
@@ -51,7 +51,9 @@ On Android? [Run it from source](#-run-it-from-source).
 | 📱 **My apps** | See, update and remove the apps you added to the TV. |
 | 💬 **Clear errors** | Says what happened and what to do, instead of `install failed[118, -11]`. |
 | 🔑 **Certificate backup** | Keep updating your apps when you change computers. |
-| 🌍 **Seven languages** | English, Français, Italiano, Nederlands, Српски, Türkçe, Tiếng Việt. [Add yours](#-translate-it). |
+| 🩺 **Finds the problem** | Follows the way from the computer to the TV and tells which step fails. |
+| 📲 **From your phone** | Scan a code, enter the PIN and install from the sofa. |
+| 🌍 **Eleven languages** | Deutsch, English, Español, Français, Italiano, Nederlands, Polski, Português, Српски, Türkçe, Tiếng Việt. [Add yours](#-translate-it). |
 
 ## 👀 A look inside
 
@@ -71,7 +73,7 @@ TizenBrew, any Tizen app published on GitHub, or the `.wgt` and `.tpk` files you
 
 ### Discover apps in the Marketplace
 
-**Install** puts an app on the TV with one click. **More details** opens its project page. Every app shows whether it fits your TV, and you can hide the ones that don't. Mark your favorites with the star, and see what is new. Choose others while one is installing and they join the **queue**, which waits for you if the TV or the internet drops.
+**Install** puts an app on the TV with one click. **More details** shows its picture, permissions, similar apps and project page. Every app shows whether it fits your TV, and you can hide the ones that don't. Mark your favorites with the star, and see what is new. Choose others while one is installing and they join the **queue**, which waits for you if the TV or the internet drops.
 
 <p align="center"><img src="docs/assets/screenshot-marketplace.webp" alt="The Marketplace with categories, search and app cards" width="90%" /></p>
 
@@ -82,7 +84,7 @@ The program checks the signature of the catalog and the SHA-256 of every package
 
 ### Share your apps, or keep them for later
 
-**Create a bundle** puts apps from your favorites, your TV or GitHub in a small `.tbapps` file, and **Open a file** installs the ones you choose. In **My apps** you can save the list of the TV the same way, for after a reset or for a new TV. The file holds names and addresses, not the apps, so keep the `.wgt` or `.tpk` files that you installed by hand.
+**Create a bundle** puts apps from your favorites, your TV or GitHub in a small `.tbapps` file, and **Open a file** installs the ones you choose. **Copy the link** does the same without a file: the link opens on a computer where the program is running. In **My apps** you can save the list of the TV the same way, for after a reset or for a new TV. The file holds names and addresses, not the apps, so keep the `.wgt` or `.tpk` files that you installed by hand.
 
 ### Play your PC games
 
@@ -90,7 +92,7 @@ The program checks the signature of the catalog and the SHA-256 of every package
 
 ### Keep your apps up to date
 
-**My apps** lists what you added to the connected TV and shows when there is a new version, also for Marketplace apps that you installed from a file. Update one, update all, or remove what you no longer use.
+**My apps** lists what you added to the connected TV and shows when there is a new version, also for Marketplace apps that you installed from a file. Update one, update all, go back to an earlier version, or remove what you no longer use. If a Samsung update removed your apps, the home page offers to put them back.
 
 <p align="center"><img src="docs/assets/screenshot-my-apps.webp" alt="My apps: five apps on the TV, two with a new version" width="90%" /></p>
 
@@ -106,6 +108,8 @@ Every known problem has its own explanation, with the steps to solve it and, whe
 
 - **Certificate:** a TV refuses updates signed with a different certificate than the first install. Save yours in a password-protected file before you change computers. Nobody can recover that password.
 - **Your TVs:** give each one a name and connect with one click.
+- **From your phone:** switch it on, scan the code and enter the PIN. It works on your home network only, and ends with the program.
+- **History:** what was installed and removed, and when.
 - **Diagnostics:** a report to copy when you ask for help. Your name, email address, passwords and certificates are left out; read it before you send it.
 - **Version:** tells you when a new release is out. One click downloads it, checks it and restarts the program. With version 2.1.0 or older, download the new file from this page once.
 

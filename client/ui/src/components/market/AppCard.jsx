@@ -1,4 +1,4 @@
-import { ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClockIcon, ExclamationTriangleIcon, QueueListIcon, StarIcon } from '@heroicons/react/20/solid';
+import { ArrowDownTrayIcon, ArrowPathIcon, CheckCircleIcon, ClockIcon, ExclamationTriangleIcon, QueueListIcon, StarIcon } from '@heroicons/react/20/solid';
 import { StarIcon as EmptyStarIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 import { useState } from 'preact/hooks';
@@ -7,7 +7,8 @@ import { FocusButton } from '../Item.jsx';
 import { isTv } from '../useInstaller.js';
 import AppLogo from './AppLogo.jsx';
 import VariantPicker from './VariantPicker.jsx';
-import { categoryName, formatSize, isRecent, isTooNew } from './catalog.js';
+import { categoryName, formatSize, isRecent, isTooNew, isUpdated } from './catalog.js';
+import { useTranslated } from './translator.js';
 import CategoryIcon from './CategoryIcon.jsx';
 
 const knownFlags = ['root', 'closed-source', 'self-updating', 'paid', 'freemium'];
@@ -43,13 +44,7 @@ function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queu
         ].filter(Boolean).join(' · ');
     }
 
-    const detailsLabel = t('market.detailsOf', { app: app.name });
-    const details = (
-        <>
-            <span>{t('market.details')}</span>
-            {!isTv && <ArrowTopRightOnSquareIcon />}
-        </>
-    );
+    const description = useTranslated(variant.description, i18n.language);
 
     return (
         <li className={`market-card ${installing ? 'is-installing' : ''} ${pickerOpen ? 'is-open' : ''}`}>
@@ -71,9 +66,10 @@ function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queu
                 </FocusButton>
             </div>
 
-            {(tvVersion || isRecent(app)) && (
+            {(tvVersion || isRecent(app) || isUpdated(app)) && (
                 <p className="market-badges">
                     {isRecent(app) && <span className="market-badge is-new">{t('market.new')}</span>}
+                    {isUpdated(app) && <span className="market-badge is-new">{t('market.updatedBadge')}</span>}
                     {tvVersion && variant.installable && (
                         <span className={`market-badge ${reason ? 'is-blocked' : 'is-compatible'}`}>
                             {reason ? <ExclamationTriangleIcon aria-hidden="true" /> : <CheckCircleIcon aria-hidden="true" />}
@@ -89,7 +85,7 @@ function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queu
                     {categoryName(t, app.category)}
                 </p>
             )}
-            <p className="market-card-text" lang="en" dir="auto">{variant.description}</p>
+            <p className="market-card-text" lang={description.language} dir="auto">{description.text}</p>
 
             {variant.flags.length > 0 && (
                 <ul className="market-flags" aria-label={t('market.flagsLabel')}>
@@ -135,11 +131,9 @@ function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queu
                         <span>{t(installing ? 'market.installing' : isQueued ? 'queue.waiting' : joinsQueue ? 'queue.add' : 'market.install')}</span>
                     </FocusButton>
                 )}
-                {variant.repoUrl && (isTv ? (
-                    <FocusButton className="market-button" focusKey={`${id}-details`} aria-label={detailsLabel} onClick={() => onDetails(app, variant)}>{details}</FocusButton>
-                ) : (
-                    <a className="market-button" href={variant.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={detailsLabel}>{details}</a>
-                ))}
+                {(variant.repoUrl || !isTv) && (
+                    <FocusButton className="market-button" focusKey={`${id}-details`} aria-label={t('market.detailsOf', { app: app.name })} onClick={() => onDetails(app, variant)}>{t('market.details')}</FocusButton>
+                )}
             </div>
         </li>
     );

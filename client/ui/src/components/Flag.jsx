@@ -22,9 +22,29 @@ const flags = {
             <path d="M30 0v40M0 20h60" stroke="#c8102e" strokeWidth="8" />
         </>
     ),
+    de: rows('#000', '#d00', '#ffce00'),
+    es: (
+        <>
+            <rect width="60" height="40" fill="#aa151b" />
+            <rect y="10" width="60" height="20" fill="#f1bf00" />
+        </>
+    ),
     fr: columns('#0055a4', '#fff', '#ef4135'),
     it: columns('#009246', '#fff', '#ce2b37'),
     nl: rows('#ae1c28', '#fff', '#21468b'),
+    pl: (
+        <>
+            <rect width="60" height="40" fill="#fff" />
+            <rect y="20" width="60" height="20" fill="#dc143c" />
+        </>
+    ),
+    pt: (
+        <>
+            <rect width="60" height="40" fill="#da291c" />
+            <rect width="24" height="40" fill="#046a38" />
+            <circle cx="24" cy="20" r="8" fill="#da291c" stroke="#ffe900" strokeWidth="3" />
+        </>
+    ),
     sr: rows('#c6363c', '#0c4076', '#fff'),
     tr: (
         <>

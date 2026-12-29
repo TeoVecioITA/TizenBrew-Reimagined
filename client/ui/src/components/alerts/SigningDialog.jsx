@@ -1,11 +1,11 @@
 import { useContext, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
-import { ArrowPathIcon, ArrowTopRightOnSquareIcon, KeyIcon, ShieldCheckIcon } from '@heroicons/react/24/solid';
+import { ArrowPathIcon, ArrowTopRightOnSquareIcon, ComputerDesktopIcon, KeyIcon, ShieldCheckIcon } from '@heroicons/react/24/solid';
 import SignInQrCode from '../../assets/signInQrCode.png';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import Modal, { DialogButton } from './Modal.jsx';
 import { Steps } from './ProblemDialog.jsx';
-import { appName, isTV, textValues } from './problems.js';
+import { appName, isPhone, isTV, textValues } from './problems.js';
 
 const SIGN_IN_URL = 'https://account.samsung.com/mobile/account/check.do?serviceID=v285zxnl3h&actionID=StartOAuth2&accessToken=Y&redirect_uri=http://localhost:4794/signin/callback';
 
@@ -18,6 +18,7 @@ export default function SigningDialog() {
     const { state } = useContext(GlobalStateContext);
     const { problem, qrCodeShow, certificateReady } = state.sharedData;
     if (problem) return null;
+    if (qrCodeShow && isPhone) return <PhoneSignIn />;
     if (qrCodeShow) return isTV ? <TvSignIn /> : <DesktopSignIn />;
     return certificateReady ? <CertificateReady authorReused={certificateReady.authorReused} /> : null;
 }
@@ -29,6 +30,26 @@ function ReuseNote({ textKey = isTV ? 'signing.reuseNoteTv' : 'signing.reuseNote
             <KeyIcon aria-hidden="true" />
             <span>{t(textKey)}</span>
         </p>
+    );
+}
+
+// Samsung sends the answer to the computer, so a phone cannot finish the sign-in.
+function PhoneSignIn() {
+    const { dispatch } = useContext(GlobalStateContext);
+    const { t } = useTranslation();
+    const close = () => dispatch({ type: 'SET_QR_CODE', payload: false });
+
+    return (
+        <Modal
+            name="signing"
+            title={t('signing.title')}
+            icon={<ComputerDesktopIcon aria-hidden="true" />}
+            initialFocus="alert-signing-close"
+            onClose={close}
+            footer={<DialogButton focusKey="alert-signing-close" onClick={close}>{t('alerts.actions.understood')}</DialogButton>}
+        >
+            <p className="alert-text">{t('phone.signIn')}</p>
+        </Modal>
     );
 }
 

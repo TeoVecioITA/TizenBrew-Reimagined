@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Win32;
 
 namespace TizenBrewReimaginedLauncher
 {
@@ -25,11 +26,13 @@ namespace TizenBrewReimaginedLauncher
                 bool isUpdate = args.Length == 2 && args[0] == "--update";
                 bool isUpdated = isUpdate || args.Length == 1 && args[0] == "--updated";
                 bool replacesOther = isUpdate;
+                // A double click on a list of apps starts the program with that file.
+                if (args.Length == 1 && AppListFile.IsListFile(args[0])) AppListFile.Prepare(args[0]);
                 if (isUpdate)
                 {
                     if (!Update.CloseOther(() => Wait(mutex, 1000)))
                     {
-                        Service.Say("The update could not be finished, because the other version is still open. Close its window, then open TizenBrew Reimagined again.");
+                        Service.Say("The update could not be finished, because the other version is still open. Exit it with the icon next to the clock or close its window, then open TizenBrew Reimagined again.");
                         return;
                     }
                     string problem = Update.ReplaceFile(args[1]);
@@ -47,6 +50,8 @@ namespace TizenBrewReimaginedLauncher
                     var running = Service.ReadRunning();
                     if (running == null || running.Build == Service.EmbeddedHash)
                     {
+                        // The window may be hidden, and a second start is how people look for it. A list opens in the browser.
+                        if (!AppListFile.IsWaiting) WindowSignal.Send(WindowSignal.Show);
                         Service.OpenPage();
                         return;
                     }
@@ -63,7 +68,7 @@ namespace TizenBrewReimaginedLauncher
                     Service.CloseOtherWindows();
                     if (!Wait(mutex, 10000))
                     {
-                        Service.Say("The other version is still open. Close its window, then open this one again.");
+                        Service.Say("The other version is still open. Exit it with the icon next to the clock or close its window, then open this one again.");
                         return;
                     }
                     replacesOther = true;
@@ -78,6 +83,108 @@ namespace TizenBrewReimaginedLauncher
         {
             try { return mutex.WaitOne(milliseconds); }
             catch (AbandonedMutexException) { return true; }
+        }
+    }
+
+    /// <summary>Opens .tbapps files, the lists of apps that the page saves, with this program.</summary>
+    internal static class AppListFile
+    {
+        private const string Extension = ".tbapps";
+        private const string TypeName = "TizenBrewReimagined.AppList";
+        private const int MaxSize = 1024 * 1024;
+
+        /// <summary>Whether the next page that opens has to show a list.</summary>
+        public static bool IsWaiting { get; private set; }
+
+        // The service reads the file from here and deletes it.
+        private static string Target { get { return Path.Combine(Service.DataDirectory, "open" + Extension); } }
+
+        public static bool IsListFile(string path)
+        {
+            try { return String.Equals(Path.GetExtension(path), Extension, StringComparison.OrdinalIgnoreCase) && File.Exists(path); }
+            catch (ArgumentException) { return false; }
+        }
+
+        public static void Prepare(string path)
+        {
+            try
+            {
+                if (new FileInfo(path).Length > MaxSize) throw new IOException("It is too large to be a list of apps.");
+                Directory.CreateDirectory(Service.DataDirectory);
+                File.Copy(path, Target, true);
+                File.SetAttributes(Target, FileAttributes.Normal);
+                IsWaiting = true;
+            }
+            catch (Exception ex) { Service.Say("The file could not be opened. " + ex.Message); }
+        }
+
+        public static string TakeFragment()
+        {
+            if (!IsWaiting) return "";
+            IsWaiting = false;
+            return "#open-list";
+        }
+
+        /// <summary>For this user only, so no administrator is needed. Follows the program when its file was moved.</summary>
+        public static void Register()
+        {
+            // A test must not change what the files of the user open with.
+            if (Service.TestSuffix != "") return;
+            try
+            {
+                string program = Assembly.GetExecutingAssembly().Location;
+                string command = "\"" + program + "\" \"%1\"";
+                using (var classes = Registry.CurrentUser.CreateSubKey("Software\\Classes"))
+                {
+                    using (var known = classes.OpenSubKey(TypeName + "\\shell\\open\\command"))
+                        if (known != null && String.Equals(known.GetValue(null) as string, command, StringComparison.OrdinalIgnoreCase)) return;
+                    using (var type = classes.CreateSubKey(TypeName)) type.SetValue(null, "TizenBrew Reimagined app list");
+                    using (var icon = classes.CreateSubKey(TypeName + "\\DefaultIcon")) icon.SetValue(null, "\"" + program + "\",0");
+                    using (var open = classes.CreateSubKey(TypeName + "\\shell\\open\\command")) open.SetValue(null, command);
+                    using (var extension = classes.CreateSubKey(Extension)) extension.SetValue(null, TypeName);
+                }
+                SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
+            }
+            // Without it the file can still be opened on the page.
+            catch (Exception ex) { if (!(ex is UnauthorizedAccessException || ex is IOException || ex is System.Security.SecurityException)) throw; }
+        }
+
+        [System.Runtime.InteropServices.DllImport("shell32.dll")]
+        private static extern void SHChangeNotify(int eventId, int flags, IntPtr item1, IntPtr item2);
+    }
+
+    /// <summary>Reaches the window of the running program also while it is hidden and only its icon is shown.</summary>
+    internal static class WindowSignal
+    {
+        public const string Show = "Show";
+        public const string Close = "Close";
+
+        private static string NameOf(string signal) { return "Local\\TizenBrewReimagined" + signal + Service.TestSuffix; }
+
+        /// <summary>False when no program listens, for example an earlier version.</summary>
+        public static bool Send(string signal)
+        {
+            EventWaitHandle handle;
+            if (!EventWaitHandle.TryOpenExisting(NameOf(signal), out handle)) return false;
+            using (handle) return handle.Set();
+        }
+
+        public static IDisposable Listen(string signal, Action action)
+        {
+            var handle = new EventWaitHandle(false, EventResetMode.AutoReset, NameOf(signal));
+            var registration = ThreadPool.RegisterWaitForSingleObject(handle, (state, timedOut) => action(), null, Timeout.Infinite, false);
+            return new Listener { Handle = handle, Registration = registration };
+        }
+
+        private sealed class Listener : IDisposable
+        {
+            public EventWaitHandle Handle;
+            public RegisteredWaitHandle Registration;
+            public void Dispose()
+            {
+                Registration.Unregister(null);
+                Handle.Dispose();
+            }
         }
     }
 
@@ -318,6 +425,8 @@ namespace TizenBrewReimaginedLauncher
 
         public static void CloseOtherWindows()
         {
+            // A hidden window cannot be found below.
+            WindowSignal.Send(WindowSignal.Close);
             int ownId = Process.GetCurrentProcess().Id;
             foreach (Process process in Process.GetProcesses())
             {
@@ -337,7 +446,7 @@ namespace TizenBrewReimaginedLauncher
         public static void OpenPage()
         {
             if (Environment.GetEnvironmentVariable("TBI_OPEN_BROWSER") == "0") return;
-            try { Process.Start(new ProcessStartInfo(PageUrl) { UseShellExecute = true }); }
+            try { Process.Start(new ProcessStartInfo(PageUrl + AppListFile.TakeFragment()) { UseShellExecute = true }); }
             catch (Exception ex) { Say("The browser did not open. " + ex.Message + " Open " + PageUrl + " yourself."); }
         }
 
@@ -356,6 +465,9 @@ namespace TizenBrewReimaginedLauncher
         private readonly Button openButton;
         private readonly Button stopButton;
         private readonly System.Windows.Forms.Timer monitor;
+        private readonly NotifyIcon trayIcon;
+        private IDisposable[] signals = new IDisposable[0];
+        private bool wasTold;
         private Process serviceProcess;
         private bool startupInProgress;
         private bool browserOpened;
@@ -395,7 +507,7 @@ namespace TizenBrewReimaginedLauncher
             stopButton = new Button { Text = "Stop service", Location = new Point(208, 231), Size = new Size(134, 42), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(30, 41, 59), ForeColor = Color.FromArgb(203, 213, 225), Enabled = false, Font = new Font("Segoe UI", 9F, FontStyle.Bold) };
             stopButton.FlatAppearance.BorderColor = Color.FromArgb(71, 85, 105);
             stopButton.Click += StopClick;
-            var footer = new Label { Text = "You can minimize this window while you use the browser.", AutoSize = true, Location = new Point(34, 292), ForeColor = Color.FromArgb(100, 116, 139), Font = new Font("Segoe UI", 8F, FontStyle.Regular) };
+            var footer = new Label { Text = "Minimize this window to keep only the icon next to the clock.", AutoSize = true, Location = new Point(34, 292), ForeColor = Color.FromArgb(100, 116, 139), Font = new Font("Segoe UI", 8F, FontStyle.Regular) };
 
             Controls.Add(brand);
             Controls.Add(title);
@@ -406,11 +518,69 @@ namespace TizenBrewReimaginedLauncher
             Controls.Add(footer);
             AcceptButton = openButton;
 
+            var menu = new ContextMenuStrip();
+            menu.Items.Add("Open installer", null, (s, e) => OpenFromTray()).Font = new Font(menu.Font, FontStyle.Bold);
+            menu.Items.Add("Show window", null, (s, e) => ShowWindow());
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add("Exit", null, (s, e) => Close());
+            trayIcon = new NotifyIcon { Icon = Icon ?? SystemIcons.Application, Text = Service.WindowTitle, ContextMenuStrip = menu, Visible = true };
+            trayIcon.DoubleClick += (s, e) => OpenFromTray();
+            trayIcon.BalloonTipClicked += (s, e) => ShowWindow();
+            Resize += (s, e) => { if (WindowState == FormWindowState.Minimized) HideToTray(); };
+
             monitor = new System.Windows.Forms.Timer { Interval = 2000 };
             monitor.Tick += (s, e) => CheckServiceState();
-            Shown += (s, e) => StartService();
+            Shown += OnFirstShown;
             FormClosing += OnClosing;
-            FormClosed += (s, e) => monitor.Dispose();
+            FormClosed += (s, e) =>
+            {
+                foreach (var signal in signals) signal.Dispose();
+                monitor.Dispose();
+                // Otherwise the icon stays until the mouse moves over it.
+                trayIcon.Visible = false;
+                trayIcon.Dispose();
+            };
+        }
+
+        private void OnFirstShown(object sender, EventArgs e)
+        {
+            Shown -= OnFirstShown;
+            signals = new[]
+            {
+                WindowSignal.Listen(WindowSignal.Show, () => OnWindowThread(ShowWindow)),
+                WindowSignal.Listen(WindowSignal.Close, () => OnWindowThread(Close))
+            };
+            AppListFile.Register();
+            StartService();
+        }
+
+        private void OnWindowThread(Action action)
+        {
+            try { if (IsHandleCreated && !IsDisposed) BeginInvoke(action); }
+            catch (InvalidOperationException) { }
+        }
+
+        private void HideToTray()
+        {
+            if (shuttingDown) return;
+            Hide();
+            if (wasTold) return;
+            wasTold = true;
+            trayIcon.ShowBalloonTip(5000, Service.WindowTitle, "It keeps running here. Right-click the icon to exit.", ToolTipIcon.Info);
+        }
+
+        private void ShowWindow()
+        {
+            Show();
+            WindowState = FormWindowState.Normal;
+            Activate();
+        }
+
+        private void OpenFromTray()
+        {
+            // After a problem the window tells what to do.
+            if (isReady || keepsOldService) Service.OpenPage();
+            else ShowWindow();
         }
 
         private void StartService()
@@ -458,6 +628,7 @@ namespace TizenBrewReimaginedLauncher
                         WindowStyle = ProcessWindowStyle.Hidden
                     };
                     start.EnvironmentVariables["TBI_BUILD"] = Service.EmbeddedHash;
+                    start.EnvironmentVariables["TBI_OPEN_DIR"] = Service.DataDirectory;
                     // The file that an update replaces.
                     start.EnvironmentVariables["TBI_LAUNCHER"] = Assembly.GetExecutingAssembly().Location;
                     // Set when an update started this program. It would make the service behave like Node.js.
@@ -538,6 +709,7 @@ namespace TizenBrewReimaginedLauncher
                 browserOpened = true;
                 if (isUpdated) WaitForPage();
                 else OpenBrowser();
+                if (!keepsOldService) HideToTray();
             }
         }
 
@@ -562,11 +734,12 @@ namespace TizenBrewReimaginedLauncher
         {
             Service.OpenPage();
             status.Text = "TizenBrew is open in your browser";
-            if (!keepsOldService) detail.Text = "Keep this window open while you install apps. You can minimize it. Closing it stops the installer.";
+            if (!keepsOldService) detail.Text = "The program keeps running next to the clock. Closing this window stops it.";
         }
 
         private void OnStartupError(Exception ex)
         {
+            if (!Visible) ShowWindow();
             startupInProgress = false;
             status.Text = "The installer did not start";
             detail.Text = ex is BusyException ? ex.Message : ex.Message + " Check the installer log in your user profile, then choose Retry.";
@@ -622,6 +795,8 @@ namespace TizenBrewReimaginedLauncher
         private void OnServiceExited()
         {
             if (IsDisposed || shuttingDown) return;
+            isReady = false;
+            if (!Visible) ShowWindow();
             status.Text = "Installer service stopped";
             detail.Text = "Choose Retry to start it again and reopen the browser.";
             openButton.Text = "Retry";

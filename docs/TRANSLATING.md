@@ -7,9 +7,13 @@ Every language is one file. You translate it from English and propose it here on
 | Language | File | |
 | --- | --- | --- |
 | English (the original) | [en.json](../client/ui/src/lang/en.json) | |
+| Deutsch | [de.json](../client/ui/src/lang/de.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/de.json) |
+| Español | [es.json](../client/ui/src/lang/es.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/es.json) |
 | Français | [fr.json](../client/ui/src/lang/fr.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/fr.json) |
 | Italiano | [it.json](../client/ui/src/lang/it.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/it.json) |
 | Nederlands | [nl.json](../client/ui/src/lang/nl.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/nl.json) |
+| Polski | [pl.json](../client/ui/src/lang/pl.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/pl.json) |
+| Português | [pt.json](../client/ui/src/lang/pt.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/pt.json) |
 | Srpski | [sr.json](../client/ui/src/lang/sr.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/sr.json) |
 | Türkçe | [tr.json](../client/ui/src/lang/tr.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/tr.json) |
 | Tiếng Việt | [vi.json](../client/ui/src/lang/vi.json) | [✏️ Edit](https://github.com/TeoVecioITA/TizenBrew-Reimagined/edit/main/client/ui/src/lang/vi.json) |
@@ -34,17 +38,17 @@ Translate only the text **on the right**:
   "language": {
 -     "name": "English",
 -     "label": "Language"
-+     "name": "Deutsch",
-+     "label": "Sprache"
++     "name": "Svenska",
++     "label": "Språk"
   },
 ```
 
-- **`language.name`** is the name shown in the menu. Write it in your language: `Deutsch`, not `German`.
+- **`language.name`** is the name shown in the menu. Write it in your language: `Svenska`, not `Swedish`.
 - **Keep what is between double braces**, such as `{{count}}` or `{{message}}`. The app replaces it. You can move it within the sentence.
 - **Keep addresses and names as they are**: `127.0.0.1`, web links, `@foxreis/tizentube`, TizenBrew, Developer Mode, Host PC IP.
 - **Keep the punctuation of the file**: the quotation marks around each text and the comma at the end of the line. Inside a text, write a quotation mark as `\"`. `\n` starts a new line.
 - **Not sure about a text?** Delete its whole line, and the app shows it in English. You can also send a translation that is not finished.
-- **Numbers**: `_one` is for one thing and `_other` for the rest. If your language has more forms, add lines that end in `_few` or `_many`, like [Serbian](../client/ui/src/lang/sr.json) does.
+- **Numbers**: `_one` is for one thing and `_other` for the rest. If your language has more forms, add lines that end in `_few` or `_many`, like [Polish](../client/ui/src/lang/pl.json) and [Serbian](../client/ui/src/lang/sr.json) does.
 - **Your name**: write it in `__contributors`, near the end of the file, in place of the one that is there. It is optional.
 
 Write as you would to a friend who has never done this before: short sentences and no technical words.

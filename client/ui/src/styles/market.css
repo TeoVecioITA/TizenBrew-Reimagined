@@ -293,6 +293,7 @@
 .market-bundle-apps li { display: flex; align-items: center; margin-top: 10px; border: 1px solid rgba(100, 116, 139, .42); border-radius: 16px; background: rgba(15, 23, 42, .55); padding: 14px 16px; }
 .market-bundle-apps li.is-installing { border-color: #22d3ee; }
 .market-bundle-actions { display: flex; flex: 0 0 auto; }
+@media (min-width: 861px) { .is-own .market-bundle-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 60%; } }
 .market-bundle-actions .market-button + .market-button { margin-left: 8px; }
 
 .is-tv .market-shell { max-width: 1760px; }
@@ -361,3 +362,19 @@
     .market-bundle-apps li .market-bundle-actions, .is-own .market-bundle-actions { width: 100%; flex-wrap: wrap; margin: 10px -4px -4px; }
     .market-bundle-actions .market-button, .market-bundle-actions .market-button + .market-button { flex: 1 1 auto; margin: 4px; }
 }
+
+/* Details of one app */
+.alert-modal-icon .market-logo { width: 100%; height: 100%; margin: 0; border-radius: inherit; font-size: 1.05rem; }
+.details-preview { display: block; max-width: 100%; max-height: 260px; margin: 0 auto 16px; border-radius: 14px; background: #0a1322; object-fit: contain; }
+.details-text { white-space: pre-line; overflow-wrap: break-word; }
+.details-text + .alert-btn { margin-top: 12px; }
+.details-permissions { margin: 0; padding-left: 20px; color: #cbd5e1; font-size: .93rem; line-height: 1.6; list-style: disc; }
+.details-permissions code { color: #93c5fd; font-size: .82rem; }
+.details-similar { display: flex; flex-wrap: wrap; margin: 0 -4px; padding: 0; list-style: none; }
+.details-similar li { width: 50%; min-width: 0; padding: 4px; }
+.details-similar button { display: flex; width: 100%; align-items: center; border: 1px solid rgba(100, 116, 139, .42); border-radius: 13px; background: rgba(15, 23, 42, .5); padding: 8px 10px; color: #f8fafc; font-size: .9rem; font-weight: 600; text-align: left; }
+.details-similar button:hover { border-color: rgba(103, 232, 249, .6); }
+.details-similar button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.details-similar .market-logo { width: 34px; height: 34px; margin-right: 10px; border-radius: 9px; font-size: .75rem; }
+.details-similar span:last-child { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 560px) { .details-similar li { width: 100%; } }

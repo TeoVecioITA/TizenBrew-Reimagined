@@ -5,7 +5,7 @@ import { GlobalStateContext } from '../ClientContext.jsx';
 import { FocusButton } from '../Item.jsx';
 import { Events } from '../WebSocketClient.js';
 import ToolCard from './ToolCard.jsx';
-import { UpdateProgress, isUpdating } from './UpdateDialog.jsx';
+import { ReleaseNotes, UpdateProgress, isUpdating } from './UpdateDialog.jsx';
 
 export default function VersionCard() {
     const { state } = useContext(GlobalStateContext);
@@ -31,6 +31,7 @@ export default function VersionCard() {
             {result && <p className={result === 'available' ? 'tool-note' : 'tool-help'} role="status">{t(`version.${result}`, { version: update && update.version })}</p>}
             {isUpdating(appInfo) && <UpdateProgress install={appInfo.install} />}
             {appInfo && appInfo.install && appInfo.install.phase === 'failed' && <p className="tool-error" role="alert">{t('update.failed')}</p>}
+            {update && update.notes && <ReleaseNotes notes={update.notes} />}
             <div className="tool-actions">
                 {update && appInfo.canInstall && (
                     <FocusButton className="market-button market-button-install" focusKey="version-install" disabled={!serviceConnected || isUpdating(appInfo)} onClick={() => state.client.installUpdate()}>

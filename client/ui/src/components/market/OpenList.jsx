@@ -1,9 +1,10 @@
-import { ArrowDownTrayIcon, ArrowUpTrayIcon, RectangleStackIcon, ShieldExclamationIcon } from '@heroicons/react/24/solid';
+import { ArrowDownTrayIcon, ArrowUpTrayIcon, RectangleStackIcon, ShieldExclamationIcon, TvIcon } from '@heroicons/react/24/solid';
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
 import bundle from '../../../../services/tizenbrew-installer-service/utils/bundle.json';
 import { GlobalStateContext } from '../ClientContext.jsx';
+import { tvName } from '../discovery/SavedTvs.jsx';
 import { readTextFile } from '../files.js';
 import { FocusButton } from '../Item.jsx';
 import ToolDialog, { DialogButton } from '../tools/ToolDialog.jsx';
@@ -11,6 +12,7 @@ import { homePath, useInstaller } from '../useInstaller.js';
 import { Events } from '../WebSocketClient.js';
 import AppChoice from './AppChoice.jsx';
 import { LIST_ENDING, MAX_LIST_SIZE, isOnTv, readList, resolveApps, sourceOf } from './appList.js';
+import { hasBundle, readBundleLink } from './bundleLink.js';
 import { isTooNew } from './catalog.js';
 import { useMarket } from './useMarket.js';
 
@@ -21,19 +23,54 @@ const describeKnown = app => {
     return known ? { ...app, icon: known.icon, requiredVersion: known.requiredVersion } : app;
 };
 
-/** The button that opens a list of apps, with its dialog. */
-export default function OpenListButton({ label, focusKey }) {
+function useOpenList() {
     const { dispatch } = useContext(GlobalStateContext);
-    const input = useRef(null);
-    const [list, setList] = useState(null);
+    return result => dispatch(result.error
+        ? { type: 'ADD_NOTIFICATION', payload: { type: 'error', key: `lists.errors.${result.error}` } }
+        : { type: 'SET_TOOLS', payload: { openList: result } });
+}
 
-    async function open(file) {
+export function useListFile() {
+    const show = useOpenList();
+    return async file => {
         if (!file) return;
         const text = await readTextFile(file, MAX_LIST_SIZE);
-        const result = text === null ? { error: 'FILE_INVALID' } : readList(text);
-        if (result.error) dispatch({ type: 'ADD_NOTIFICATION', payload: { type: 'error', key: `lists.errors.${result.error}` } });
-        else setList(result);
-    }
+        show(text === null ? { error: 'FILE_INVALID' } : readList(text));
+    };
+}
+
+/** The dialog of the list that was opened, on whatever page. Also opens the list that the address of the page brings. */
+export function OpenedList({ isBlocked }) {
+    const { state, dispatch } = useContext(GlobalStateContext);
+    const { client } = state;
+    const { openList, problem, qrCodeShow, serviceConnected } = state.sharedData;
+    const show = useOpenList();
+    const [hash, setHash] = useState(() => location.hash);
+
+    useEffect(() => {
+        const update = () => setHash(location.hash);
+        window.addEventListener('hashchange', update);
+        return () => window.removeEventListener('hashchange', update);
+    }, []);
+
+    useEffect(() => {
+        const isFile = hash === '#open-list';
+        if (!isFile && !hasBundle(hash) || isFile && (!client || !serviceConnected)) return;
+        // Loading the page again must not open it again.
+        history.replaceState(history.state, '', location.pathname + location.search);
+        setHash('');
+        if (isFile) client.ask(Events.OpenedList, {}).then(({ text }) => { if (text) show(readList(text)); });
+        else show(readBundleLink(hash));
+    }, [hash, client, serviceConnected]);
+
+    if (!openList || isBlocked || problem || qrCodeShow) return null;
+    return <OpenListDialog list={openList} onClose={() => dispatch({ type: 'SET_TOOLS', payload: { openList: null } })} />;
+}
+
+/** The button that opens a file with a list of apps. */
+export default function OpenListButton({ label, focusKey }) {
+    const input = useRef(null);
+    const open = useListFile();
 
     return (
         <>
@@ -51,7 +88,6 @@ export default function OpenListButton({ label, focusKey }) {
                     event.currentTarget.value = '';
                 }}
             />
-            {list && <OpenListDialog list={list} onClose={() => setList(null)} />}
         </>
     );
 }
@@ -65,12 +101,17 @@ function OpenListDialog({ list, onClose }) {
     // Null until the TV answered. While it installs something, it does not.
     const [installed, setInstalled] = useState(null);
     const [changed, setChanged] = useState({});
-    const { connectedToTV } = state.sharedData;
+    const { connectedToTV, connection, savedTvs } = state.sharedData;
+    const currentTv = savedTvs.filter(tv => connectedToTV && tv.ip === connection.ip)[0];
+    // IDs of the TVs that get the apps. Null means only the connected one.
+    const [chosenTvs, setChosenTvs] = useState(null);
+    const tvIds = chosenTvs || (currentTv ? [currentTv.id] : []);
+    const isElsewhere = tvIds.some(id => !currentTv || id !== currentTv.id);
 
     useEffect(() => {
         if (!connectedToTV || busy) return;
         let isOpen = true;
-        state.client.ask(Events.MyApps, {}).then(result => { if (isOpen) setInstalled(result.apps || []); });
+        state.client.loadMyApps().then(result => { if (isOpen) setInstalled(result.apps || []); });
         return () => { isOpen = false; };
     }, [connectedToTV]);
 
@@ -78,13 +119,14 @@ function OpenListDialog({ list, onClose }) {
     const apps = isLoading ? [] : resolveApps(list.apps, catalog || { apps: [] }).map(describeKnown).map(app => {
         const isKnown = app.state === 'market' || app.state === 'github' && knownRepos.indexOf(app.repo.toLowerCase()) !== -1;
         const tooNew = isTooNew(app, tvVersion);
-        const isPresent = !!installed && isOnTv(app, installed);
+        const isPresent = !!installed && !isElsewhere && isOnTv(app, installed);
         const canInstall = !tooNew && (app.state === 'market' || app.state === 'github');
-        const isWanted = isKnown && !app.isRoot && !isPresent;
+        // A list that this program wrote for the user does not need trust.
+        const isWanted = (isKnown || list.isOwn && app.state === 'github') && !app.isRoot && !isPresent;
         return { ...app, tooNew, isPresent, canInstall, isChosen: canInstall && (changed[app.key] === undefined ? isWanted : changed[app.key]) };
     });
     const chosen = apps.filter(app => app.isChosen);
-    const needsTrust = apps.some(app => app.state === 'github' && knownRepos.indexOf(app.repo.toLowerCase()) === -1);
+    const needsTrust = !list.isOwn && apps.some(app => app.state === 'github' && knownRepos.indexOf(app.repo.toLowerCase()) === -1);
 
     function describe(app) {
         if (app.state === 'missing') return t('lists.missing');
@@ -96,7 +138,7 @@ function OpenListDialog({ list, onClose }) {
     }
 
     function confirm() {
-        if (connectedToTV) state.client.queueInstall(chosen.map(app => ({ file: sourceOf(app), label: app.name })));
+        if (connectedToTV) state.client.queueInstall(chosen.map(app => ({ file: sourceOf(app), label: app.name })), isElsewhere ? tvIds : undefined);
         else loc.route(homePath);
         onClose();
     }
@@ -111,15 +153,31 @@ function OpenListDialog({ list, onClose }) {
             footer={(
                 <>
                     <DialogButton focusKey="tool-open-list-cancel" onClick={onClose}>{t('dashboard.cancel')}</DialogButton>
-                    <DialogButton focusKey="tool-open-list-ok" variant="primary" disabled={connectedToTV && !chosen.length} onClick={confirm}>
+                    <DialogButton focusKey="tool-open-list-ok" variant="primary" disabled={connectedToTV && (!chosen.length || !!chosenTvs && !chosenTvs.length)} onClick={confirm}>
                         {connectedToTV && <ArrowDownTrayIcon aria-hidden="true" />}
-                        <span>{connectedToTV ? t('lists.install', { apps: chosen.length }) : t('myApps.connect.action')}</span>
+                        <span>{connectedToTV ? t('lists.install', { apps: chosen.length * Math.max(1, tvIds.length) }) : t('myApps.connect.action')}</span>
                     </DialogButton>
                 </>
             )}
         >
             <p className="alert-text">{t(connectedToTV ? 'lists.openText' : 'lists.connectFirst')}</p>
             {needsTrust && <p className="alert-notice"><ShieldExclamationIcon aria-hidden="true" /><span>{t('lists.trust')}</span></p>}
+            {connectedToTV && savedTvs.length > 1 && (
+                <fieldset className="list-tvs">
+                    <legend>{t('lists.tvs.title')}</legend>
+                    {savedTvs.map(tv => (
+                        <label key={tv.id}>
+                            <input
+                                type="checkbox"
+                                checked={tvIds.indexOf(tv.id) !== -1}
+                                onChange={() => setChosenTvs(tvIds.indexOf(tv.id) === -1 ? tvIds.concat(tv.id) : tvIds.filter(id => id !== tv.id))}
+                            />
+                            <TvIcon aria-hidden="true" /><span dir="auto">{tvName(tv, t)}</span>
+                        </label>
+                    ))}
+                    {isElsewhere && <p className="tool-help">{t('lists.tvs.help')}</p>}
+                </fieldset>
+            )}
             {isLoading && <p className="tool-help" role="status">{t('market.loading')}</p>}
             <ul className="app-choice">
                 {apps.map(app => (

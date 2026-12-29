@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const WebSocket = require('ws-new');
 const crypto = require('crypto');
 const fs = require('fs');
 const http = require('http');
@@ -142,15 +143,16 @@ test('downloads stop at the size limit, also after a redirect', async t => {
 
 const CONFIG_ON_TV = '/home/owner/share/tizenbrewInstallerConfig.json';
 
-async function installInstaller(t, tvOptions) {
+async function installInstaller(t, tvOptions, env, prepare) {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'tbi-release-'));
     t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
     fs.writeFileSync(path.join(folder, 'key.pem'), 'unused');
     fs.writeFileSync(path.join(folder, 'Installer.wgt'), Buffer.from(await createWgt('xvvl3S1bTI'), 'base64'));
     fs.writeFileSync(path.join(folder, 'latest'), JSON.stringify({ assets: [{ name: 'Installer.wgt', browser_download_url: 'https://github.com/x/Installer.wgt' }] }));
-    const context = await setUp(t, tvOptions, { STUB_MARKET: folder, NODE_OPTIONS: REQUIRE });
+    const context = await setUp(t, tvOptions, Object.assign({ STUB_MARKET: folder, NODE_OPTIONS: REQUIRE }, env));
     writeConfig(context.home, createConfig());
     await context.client.connect();
+    if (prepare) await prepare(context);
     context.client.send(Events.InstallPackage, { url: 'reisxd/TizenBrewInstaller' });
     context.outcome = await context.client.result();
     return context;
@@ -179,6 +181,22 @@ test('the installer on the TV gets the certificate when the TV needs and accepts
     const older = await installInstaller(t, { tizen: '6.0' });
     assert.strictEqual(older.outcome.payload.response, 0);
     assert.ok(!older.tv.files[CONFIG_ON_TV]);
+});
+
+test('the certificate does not leave this computer once a phone was let in', async t => {
+    // The guest may have connected a device that only pretends to be a TV.
+    const { tv, outcome } = await installInstaller(t, { tizen: '7.0' }, { TBI_PHONE_HOST: '127.0.0.1', TBI_PHONE_PORT: '18393' }, async ({ client }) => {
+        client.send(Events.PhoneAccess, { active: true });
+        const { address, pin } = await until(() => client.events.map(event => event.type === Events.PhoneAccess && event.payload.active && event.payload).filter(Boolean)[0], 'phone access');
+        const origin = address.replace(/\/$/, '');
+        const entered = await fetch(`${origin}/pin`, { method: 'POST', body: new URLSearchParams({ pin }), redirect: 'manual' });
+        const phone = new WebSocket(origin.replace('http', 'ws'), { origin, headers: { cookie: entered.headers.get('set-cookie').split(';')[0] } });
+        await new Promise((resolve, reject) => { phone.on('open', resolve); phone.on('error', reject); });
+        phone.terminate();
+        client.send(Events.PhoneAccess, { active: false });
+    });
+    assert.deepStrictEqual([outcome.payload.response, outcome.payload.notice], [0, 'CERTIFICATE_NOT_COPIED']);
+    assert.ok(!tv.files[CONFIG_ON_TV]);
 });
 
 test('installs a queue of apps and goes on after a refused one', async t => {

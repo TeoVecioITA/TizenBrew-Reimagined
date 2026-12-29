@@ -301,7 +301,7 @@ test('a page opened during a job gets its state and result', async t => {
     t.after(() => reloaded.socket.terminate());
     const running = await reloaded.next(Events.JobState);
     assert.ok(running.id > failed.id);
-    assert.deepStrictEqual(running, { id: running.id, running: true, kind: 'reinstall', label: 'My app.wgt', packageId: PACKAGE_ID, status: 'installStatus.uninstalling' });
+    assert.deepStrictEqual(running, { id: running.id, running: true, kind: 'reinstall', label: 'My app.wgt', packageId: PACKAGE_ID, name: 'Test', version: '1.0.0', status: 'installStatus.uninstalling' });
 
     // A refusal only concerns the page that asked.
     const other = new Client(port);

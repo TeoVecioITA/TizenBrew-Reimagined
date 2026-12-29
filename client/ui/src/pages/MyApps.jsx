@@ -1,4 +1,4 @@
-import { ArrowDownTrayIcon, ArrowPathIcon, DocumentArrowDownIcon, TrashIcon } from '@heroicons/react/20/solid';
+import { ArrowDownTrayIcon, ArrowPathIcon, ArrowUturnLeftIcon, DocumentArrowDownIcon, PencilSquareIcon, TrashIcon, TvIcon } from '@heroicons/react/20/solid';
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
@@ -8,9 +8,12 @@ import { Events } from '../components/WebSocketClient.js';
 import { saveFile } from '../components/files.js';
 import OpenListButton from '../components/market/OpenList.jsx';
 import { sourceOf, writeList } from '../components/market/appList.js';
+import TvListDialog from '../components/market/TvListDialog.jsx';
 import AppLogo from '../components/market/AppLogo.jsx';
-import { formatDate, safeUrl } from '../components/market/catalog.js';
+import { formatDate, formatSize, safeUrl } from '../components/market/catalog.js';
 import { marketPath } from '../components/market/useMarket.js';
+import NoteDialog from '../components/tools/NoteDialog.jsx';
+import VersionsDialog from '../components/tools/VersionsDialog.jsx';
 import ToolDialog, { DialogButton } from '../components/tools/ToolDialog.jsx';
 import { bundleCard, homePath, keepNativeKeys, marketCard, removeCard, useInstaller } from '../components/useInstaller.js';
 import bundle from '../../../services/tizenbrew-installer-service/utils/bundle.json';
@@ -34,6 +37,8 @@ export default function MyApps() {
     const [list, setList] = useState(null);
     const [status, setStatus] = useState('idle');
     const [chosen, setChosen] = useState(null);
+    // { kind: 'note', 'versions' or 'tvs', app }
+    const [dialog, setDialog] = useState(null);
     const request = useRef(0);
     const isReady = !!client && serviceConnected && connectedToTV;
     // Every install or removal changes the list. While one is running, the TV does not answer.
@@ -41,7 +46,7 @@ export default function MyApps() {
     async function load() {
         const id = ++request.current;
         setStatus('loading');
-        const result = await client.ask(Events.MyApps, {});
+        const result = await client.loadMyApps();
         if (id !== request.current) return;
         if (result.error) {
             setStatus(result.error.code === 'INSTALL_IN_PROGRESS' ? 'busy' : 'error');
@@ -131,6 +136,9 @@ export default function MyApps() {
                                 <DocumentArrowDownIcon /><span>{t('lists.backup')}</span>
                             </FocusButton>
                             <OpenListButton label={t('lists.restore')} focusKey="my-apps-restore" />
+                            <FocusButton className="market-button" focusKey="my-apps-tvs" onClick={() => setDialog({ kind: 'tvs' })}>
+                                <TvIcon /><span>{t('lists.fromTv.action')}</span>
+                            </FocusButton>
                         </div>
                     </div>
                 )}
@@ -157,12 +165,19 @@ export default function MyApps() {
                                 isQueued={!!app.update && queued.indexOf(fileOf(app.update)) !== -1}
                                 operation={operation}
                                 onUpdate={() => update(app)}
+                                note={state.sharedData.library.notes[app.packageId]}
                                 onRemove={() => setChosen(app)}
+                                onNote={() => setDialog({ kind: 'note', app })}
+                                onVersions={() => setDialog({ kind: 'versions', app })}
                             />
                         ))}
                     </ul>
                 )}
             </div>
+
+            {dialog && dialog.kind === 'note' && <NoteDialog app={dialog.app} onClose={() => setDialog(null)} />}
+            {dialog && dialog.kind === 'versions' && <VersionsDialog app={dialog.app} onClose={() => setDialog(null)} />}
+            {dialog && dialog.kind === 'tvs' && <TvListDialog onClose={() => setDialog(null)} />}
 
             {chosen && (
                 <ToolDialog
@@ -187,11 +202,12 @@ export default function MyApps() {
     );
 }
 
-function AppRow({ app, busy, isUpdating, isRemoving, isQueued, operation, onUpdate, onRemove }) {
+function AppRow({ app, busy, isUpdating, isRemoving, isQueued, operation, note, onUpdate, onRemove, onNote, onVersions }) {
     const { t, i18n } = useTranslation();
     const { update } = app;
     const facts = [
         app.version && t('market.version', { version: app.version }),
+        app.size > 0 && formatSize(app.size, i18n.language),
         app.installedAt && t('myApps.installedOn', { date: formatDate(app.installedAt, i18n.language) })
     ].filter(Boolean).join(' · ');
 
@@ -202,6 +218,7 @@ function AppRow({ app, busy, isUpdating, isRemoving, isQueued, operation, onUpda
                 <h2 dir="auto">{app.name}</h2>
                 <p>{isUpdating || isRemoving ? t(isRemoving ? 'myApps.removing' : operation || 'dashboard.starting') : facts}</p>
                 {update && !isUpdating && <p className="my-apps-update">{t('myApps.newVersion', { version: update.version })}</p>}
+                {note && <p className="note-text" dir="auto">{note}</p>}
             </div>
             <div className="tool-actions">
                 {update && (
@@ -216,6 +233,8 @@ function AppRow({ app, busy, isUpdating, isRemoving, isQueued, operation, onUpda
                         <span>{t(isQueued ? 'queue.waiting' : 'dashboard.update')}</span>
                     </FocusButton>
                 )}
+                <FocusButton className="market-button" focusKey={`note-${app.packageId}`} aria-label={t('notes.title', { app: app.name })} onClick={onNote}><PencilSquareIcon /><span>{t(note ? 'notes.change' : 'notes.add')}</span></FocusButton>
+                <FocusButton className="market-button" focusKey={`versions-${app.packageId}`} disabled={busy} aria-label={t('versions.title', { app: app.name })} onClick={onVersions}><ArrowUturnLeftIcon /><span>{t('versions.action')}</span></FocusButton>
                 {app.isRemovable && (
                     <FocusButton className="market-button" focusKey={`remove-${app.packageId}`} disabled={busy} aria-label={t('myApps.removeApp', { app: app.name })} onClick={onRemove}>
                         {isRemoving ? <ArrowPathIcon className="dash-spinner" /> : <TrashIcon />}<span>{t('myApps.remove.action')}</span>

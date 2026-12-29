@@ -1,0 +1,79 @@
+name: Test the changes
+
+# Runs on every proposal and on main. The page is opened in a real browser with a simulated TV.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  service:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client/services/tizenbrew-installer-service
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install
+
+      - name: Test the service
+        run: npm test
+
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the service's packages
+        working-directory: client/services/tizenbrew-installer-service
+        run: npm install
+
+      - name: Install the interface's packages
+        working-directory: client/ui
+        run: npm install --force
+
+      - name: Compare every language with English
+        working-directory: client/ui
+        run: npm run check-translations
+
+      - name: Test the interface
+        working-directory: client/ui
+        run: npm test
+
+      - name: Build the page
+        working-directory: client/ui
+        run: npm run build
+
+      - name: Use the page in a browser
+        working-directory: client/ui
+        run: mkdir pictures && TBI_PICTURES="$PWD/pictures" npm run test:page
+
+      - name: Keep pictures of the page
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: client/ui/pictures
+          if-no-files-found: ignore
+          retention-days: 7

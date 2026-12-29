@@ -368,6 +368,16 @@
                     "Gỡ ứng dụng cũng sẽ xóa dữ liệu của nó và các mô-đun bạn đã thêm trên TV.",
                     "Từ đó về sau, hãy tiếp tục dùng máy tính này. Trình cài đặt dùng lại cùng khóa chứng chỉ khi có thể, kể cả khi bạn đăng nhập lại."
                 ]
+            },
+            "systemUpdate": {
+                "title": "Ứng dụng biến mất sau khi Samsung cập nhật",
+                "cause": "Bản cập nhật hệ thống có thể tắt Chế độ nhà phát triển và gỡ các ứng dụng không đến từ cửa hàng Samsung.",
+                "fixes": [
+                    "Trên TV mở Ứng dụng, bấm 1 2 3 4 5, bật Chế độ nhà phát triển và nhập IP của máy tính này vào Host PC IP.",
+                    "Giữ nút Nguồn cho đến khi logo Samsung hiện ra, rồi kết nối TV ở trang chủ.",
+                    "Trang chủ cho biết ứng dụng nào đang thiếu. Chọn “$t(reminders.missing.restore)”.",
+                    "Cuối cùng, đặt lại Host PC IP thành 127.0.0.1, như ở bước cuối của hướng dẫn."
+                ]
             }
         }
     },
@@ -412,7 +422,6 @@
         "file": {
             "description": "Đã tải ứng dụng về? Chọn một hoặc nhiều tệp .wgt hoặc .tpk, hoặc thả tệp vào đây.",
             "action": "Chọn tệp",
-            "drop": "Thả tệp để cài đặt.",
             "wrongType": "Không thể cài đặt tệp này. Hãy chọn tệp .wgt hoặc .tpk.",
             "unreadable": "Tệp trống hoặc không đọc được. Hãy tải lại và thử lần nữa.",
             "tooMany": "Chọn tối đa {{max}} tệp mỗi lần.",
@@ -457,7 +466,7 @@
         "certificateReady": "Đã tạo chứng chỉ Samsung. Bạn có thể cài đặt ngay.",
         "installed": "Đã cài đặt xong: {{app}}. Bạn sẽ thấy nó trong mục Ứng dụng trên TV.",
         "installedTizenBrew": "Đã cài đặt TizenBrew. Tiếp theo, đặt Host PC IP trên TV thành 127.0.0.1 và khởi động lại TV, rồi mở TizenBrew từ mục Ứng dụng.",
-        "certificateNotCopied": "TV không nhận bản sao chứng chỉ của bạn. Hãy tiếp tục cài đặt và cập nhật ứng dụng từ máy tính này: trình cài đặt trên TV sẽ dùng chứng chỉ khác, và TV từ chối bản cập nhật được ký bằng chứng chỉ khác.",
+        "certificateNotCopied": "TV không có bản sao chứng chỉ của bạn. Hãy tiếp tục cài đặt và cập nhật ứng dụng từ máy tính này: trình cài đặt trên TV sẽ dùng chứng chỉ khác, và TV từ chối bản cập nhật được ký bằng chứng chỉ khác.",
         "installedTizenBrewTv": "Đã cài đặt TizenBrew. Hãy mở nó từ mục Ứng dụng trên TV.",
         "dataLoss": "Thao tác này xóa {{app}} khỏi TV cùng dữ liệu và thiết lập của nó. Không thể hoàn tác.",
         "dataLossTizenBrew": "Thao tác này xóa TizenBrew khỏi TV cùng thiết lập và các mô-đun bạn đã thêm. Không thể hoàn tác: bạn sẽ phải thêm lại các mô-đun.",
@@ -485,7 +494,8 @@
             "notNow": "Để sau",
             "understood": "OK",
             "openTools": "Mở công cụ",
-            "openDownload": "Mở trang tải xuống"
+            "openDownload": "Mở trang tải xuống",
+            "checkConnection": "Tìm lỗi"
         },
         "signInAgainNote": "Chứng chỉ hiện tại vẫn được giữ cho đến khi đăng nhập mới thành công. Trình cài đặt giữ nguyên khóa khi có thể, nên các ứng dụng đã cài vẫn cập nhật được.",
         "removed": {
@@ -961,6 +971,12 @@
         "noFavorites": {
             "title": "Chưa có mục yêu thích",
             "text": "Nhấn vào ngôi sao trên một ứng dụng để thấy nó ở đây."
+        },
+        "recentlyUpdated": "Mới cập nhật",
+        "updatedBadge": "Đã cập nhật",
+        "hide": {
+            "paid": "Ẩn ứng dụng trả phí",
+            "closed": "Ẩn mã nguồn đóng"
         }
     },
     "discovery": {
@@ -1136,7 +1152,8 @@
             "sign-in": "Đăng nhập Samsung để tiếp tục.",
             "connection": "TV đã bị ngắt kết nối. Hãy kết nối lại rồi tiếp tục.",
             "network": "Không có kết nối Internet. Hãy kiểm tra rồi tiếp tục.",
-            "storage": "TV đã đầy. Hãy xóa bớt rồi tiếp tục."
+            "storage": "TV đã đầy. Hãy xóa bớt rồi tiếp tục.",
+            "restart": "Chương trình đã bị đóng trước khi cài xong các ứng dụng này. Việc cài đặt tiếp tục khi TV được kết nối."
         }
     },
     "myApps": {
@@ -1201,7 +1218,8 @@
         "waiting": "Phiên bản mới đã sẵn sàng và sẽ chạy ngay khi công việc trên TV hoàn tất.",
         "restarting": "Đang khởi động lại với phiên bản mới. Trang này sẽ tự trở lại.",
         "failed": "Cập nhật không thành công nên bạn vẫn đang dùng phiên bản cũ. Hãy thử lại hoặc tải phiên bản mới từ trang của nó.",
-        "done": "Đã cập nhật lên phiên bản {{version}}."
+        "done": "Đã cập nhật lên phiên bản {{version}}.",
+        "notes": "Có gì mới"
     },
     "lists": {
         "title": "Các gói của bạn",
@@ -1234,6 +1252,28 @@
         "errors": {
             "FILE_INVALID": "Tệp này không phải danh sách ứng dụng hoặc đã bị hỏng. Hãy chọn tệp có đuôi .tbapps.",
             "FILE_TOO_NEW": "Tệp này đến từ phiên bản TizenBrew Reimagined mới hơn. Hãy cập nhật ứng dụng rồi mở lại."
+        },
+        "tvs": {
+            "title": "Cài đặt lên",
+            "help": "Các TV được xử lý lần lượt. Tất cả phải đang bật và từng TV phải chấp nhận máy tính này."
+        },
+        "fromTv": {
+            "action": "Sao chép từ TV",
+            "title": "Ứng dụng trên các TV của bạn",
+            "text": "Mọi thứ bạn cài từ máy tính này đều được ghi nhớ cho từng TV. Chọn một TV để cài các ứng dụng đó lên TV đang kết nối.",
+            "empty": "Chưa cài gì từ máy tính này.",
+            "count_other": "{{count}} ứng dụng",
+            "current": "đang kết nối",
+            "folder": "Sau mỗi lần cài đặt, một bản sao của từng danh sách được lưu tại: {{folder}}"
+        },
+        "link": {
+            "copy": "Sao chép liên kết",
+            "copied": "Đã sao chép liên kết. Bạn của bạn mở nó trên máy tính đang chạy TizenBrew Reimagined, hoặc dán vào “Mở liên kết”.",
+            "open": "Mở liên kết",
+            "show": "Xem ứng dụng",
+            "label": "Liên kết của gói",
+            "help": "Dán toàn bộ liên kết bạn nhận được.",
+            "invalid": "Đây không phải liên kết gói đầy đủ. Hãy sao chép lại, từ đầu đến cuối."
         }
     },
     "gameHost": {
@@ -1250,5 +1290,178 @@
         "pinText": "Nhập trên trang của chương trình trong máy tính này. Lần đầu trình duyệt sẽ cảnh báo về chứng chỉ: điều đó bình thường vì trang nằm trên chính máy của bạn.",
         "openPin": "Mở trang nhập PIN",
         "firewall": "Nếu TV không tìm thấy máy tính, hãy kiểm tra cả hai có cùng mạng và tường lửa cho phép chương trình."
+    },
+    "connectionCheck": {
+        "action": "Tìm lỗi kết nối",
+        "running": "Đang kiểm tra kết nối…",
+        "unavailable": "Không kiểm tra được. Hãy thử lại.",
+        "again": "Kiểm tra lại",
+        "steps": {
+            "network": "Máy tính này đã vào mạng",
+            "tv": "TV đang bật và phản hồi",
+            "developer": "Chế độ nhà phát triển đang bật",
+            "host": "Host PC IP là địa chỉ của máy tính này",
+            "port": "TV chấp nhận kết nối"
+        },
+        "states": {
+            "ok": "OK",
+            "failed": "Có lỗi ở đây",
+            "unknown": "Chưa kiểm tra"
+        },
+        "results": {
+            "none": {
+                "title": "Kết nối hoạt động tốt",
+                "text": "{{name}} phản hồi và chấp nhận máy tính này. Nếu bạn chưa kết nối, hãy chọn “Kết nối với TV”."
+            },
+            "network": {
+                "title": "Máy tính này chưa vào mạng",
+                "text": "Kết nối máy tính vào cùng mạng Wi-Fi hoặc mạng dây với TV, rồi kiểm tra lại."
+            },
+            "no-address": {
+                "title": "Thiếu địa chỉ của TV",
+                "text": "Nhập địa chỉ IP của TV ở trang chủ, rồi kiểm tra lại."
+            },
+            "tv": {
+                "title": "TV không phản hồi",
+                "text": "Không có gì phản hồi tại {{ip}}. Hãy bật TV, kiểm tra TV dùng chung mạng và không ở Wi-Fi dành cho khách, rồi so địa chỉ với địa chỉ trong phần cài đặt mạng của TV."
+            },
+            "developer": {
+                "title": "Chế độ nhà phát triển đang tắt",
+                "text": "Trên TV mở Ứng dụng và bấm 1 2 3 4 5. Bật Chế độ nhà phát triển, nhập địa chỉ bên dưới vào Host PC IP, rồi giữ nút Nguồn cho đến khi TV khởi động lại."
+            },
+            "host": {
+                "title": "TV đang chờ một máy tính khác",
+                "text": "Trên TV, Host PC IP đang là {{host}}. Trên TV mở Ứng dụng, bấm 1 2 3 4 5, nhập địa chỉ bên dưới, rồi giữ nút Nguồn cho đến khi TV khởi động lại."
+            },
+            "port": {
+                "title": "Cần khởi động lại TV",
+                "text": "Thiết lập đã đúng, nhưng TV chưa chấp nhận kết nối. Giữ nút Nguồn trên điều khiển cho đến khi logo Samsung hiện ra. Cũng kiểm tra không có chương trình hay máy tính nào khác đang kết nối với TV."
+            }
+        }
+    },
+    "reminders": {
+        "title": "Việc cần làm",
+        "renew": "Đăng nhập lại",
+        "address": {
+            "title": "Máy tính này có địa chỉ mới",
+            "text": "{{name}} vẫn đang chờ {{from}} nên sẽ từ chối kết nối. Trên TV mở Ứng dụng, bấm 1 2 3 4 5, nhập địa chỉ bên dưới vào Host PC IP, rồi khởi động lại TV."
+        },
+        "missing": {
+            "title_other": "{{count}} ứng dụng không còn trên TV",
+            "text": "Đang thiếu: {{apps}}. Bản cập nhật hệ thống Samsung hoặc việc đặt lại TV có thể gỡ chúng.",
+            "restore": "Cài đặt lại",
+            "forget": "Tôi đã gỡ chúng",
+            "list": "Ứng dụng đang thiếu"
+        },
+        "expiry": {
+            "title": "Chứng chỉ của bạn hết hạn ngày {{date}}",
+            "text": "Sau đó bạn không thể dùng nó để cài đặt hay cập nhật ứng dụng. Hãy kết nối TV và đăng nhập lại Samsung để gia hạn."
+        },
+        "expired": {
+            "title": "Chứng chỉ của bạn đã hết hạn ngày {{date}}",
+            "text": "Hãy kết nối TV và đăng nhập lại Samsung. Không có chứng chỉ mới, TV sẽ từ chối ứng dụng mới và bản cập nhật."
+        },
+        "backup": {
+            "title": "Lưu một bản sao chứng chỉ",
+            "text": "Nếu máy tính này bị hỏng, chỉ với bản sao này bạn mới cập nhật được ứng dụng trên TV mà không phải gỡ chúng trước."
+        },
+        "updates": {
+            "title_other": "{{count}} ứng dụng có bản cập nhật",
+            "text": "Có phiên bản mới cho: {{apps}}."
+        }
+    },
+    "details": {
+        "author": "Tác giả",
+        "category": "Danh mục",
+        "version": "Phiên bản",
+        "size": "Dung lượng",
+        "required": "Chạy trên",
+        "added": "Ngày thêm",
+        "updated": "Cập nhật lần cuối",
+        "source": "Trang dự án",
+        "moreTvs": "Trên nhiều TV",
+        "preview": "Hình ảnh của {{app}}",
+        "translate": "Dịch phần mô tả",
+        "translating": "Đang dịch…",
+        "permissionsTitle": "Ứng dụng được dùng gì trên TV",
+        "showPermissions": "Xem quyền (tải {{size}})",
+        "loadingPermissions": "Đang đọc gói…",
+        "permissionsFailed": "Không đọc được gói. Hãy thử lại sau.",
+        "noPermissions": "Ứng dụng không yêu cầu quyền nào.",
+        "permissions": {
+            "internet": "Internet",
+            "remote": "Các phím trên điều khiển",
+            "launch": "Mở ứng dụng khác",
+            "files": "Tệp và bộ nhớ",
+            "sound": "Âm lượng và âm thanh",
+            "window": "Video và cửa sổ trên màn hình",
+            "display": "Màn hình và nguồn",
+            "apps": "Xem các ứng dụng đã cài",
+            "install": "Cài và gỡ ứng dụng",
+            "device": "Thông tin về TV và mạng của TV",
+            "microphone": "Micrô",
+            "camera": "Camera",
+            "bluetooth": "Bluetooth"
+        },
+        "similar": "Ứng dụng tương tự",
+        "report": "Ứng dụng này không chạy trên TV của bạn?"
+    },
+    "notes": {
+        "title": "Ghi chú về {{app}}",
+        "label": "Ghi chú của bạn",
+        "help": "Chỉ bạn thấy được. Ghi chú nằm trên máy tính này.",
+        "add": "Thêm ghi chú",
+        "change": "Sửa ghi chú"
+    },
+    "versions": {
+        "action": "Phiên bản cũ",
+        "title": "Các phiên bản của {{app}}",
+        "loading": "Đang tìm phiên bản khác…",
+        "text": "Phiên bản mới chạy không tốt? Hãy quay lại bản cũ hơn. Nếu TV từ chối, hãy gỡ ứng dụng trước rồi cài đặt.",
+        "none": "Chưa có phiên bản cũ nào. Từ giờ, các gói bạn cài sẽ được giữ ở đây.",
+        "failed": "Không tải được các phiên bản. Hãy thử lại.",
+        "kept": "Trên máy tính này",
+        "releases": "Trên GitHub",
+        "current": "Đang cài",
+        "unknown": "Phiên bản không rõ",
+        "savedOn": "lưu ngày {{date}}",
+        "beta": "bản thử nghiệm",
+        "installVersion": "Cài phiên bản {{version}}",
+        "offline": "Hiện không truy cập được GitHub nên thiếu các phiên bản ở đó."
+    },
+    "history": {
+        "title": "Lịch sử",
+        "text": "Những gì đã được cài và gỡ từ máy tính này.",
+        "empty": "Chưa có gì. Lịch sử sẽ đầy dần sau mỗi lần cài đặt.",
+        "all": "Hiện tất cả ({{count}})",
+        "less": "Thu gọn",
+        "clear": "Xóa"
+    },
+    "phone": {
+        "title": "Dùng từ điện thoại",
+        "text": "Mở trang này trên điện thoại dùng cùng Wi-Fi, ví dụ khi ngồi trên ghế sofa. Tính năng này tắt cho đến khi bạn bật và sẽ dừng cùng chương trình.",
+        "start": "Bật",
+        "stop": "Tắt",
+        "scan": "Quét mã bằng camera, rồi nhập mã PIN.",
+        "code": "Mã QR chứa địa chỉ của trang này",
+        "connected_other": "{{count}} điện thoại đang kết nối",
+        "firewall": "Trang không mở được trên điện thoại? Tường lửa của máy tính này có thể đã hỏi quyền: hãy cho phép với mạng riêng.",
+        "signIn": "Samsung yêu cầu bạn đăng nhập. Hãy làm trên máy tính, nơi cùng cửa sổ đó đang mở: việc cài đặt sẽ tiếp tục từ đó.",
+        "pin": {
+            "title": "Nhập mã PIN",
+            "text": "Bạn xem mã trên máy tính, trong mục Công cụ.",
+            "wrong": "Sai mã PIN. Hãy thử lại.",
+            "button": "Tiếp tục"
+        },
+        "problems": {
+            "too-many": "Đã tắt vì nhập sai mã PIN quá nhiều lần. Bật lại để nhận mã mới.",
+            "port": "Không khởi động được vì một chương trình khác đang dùng cùng cổng.",
+            "no-network": "Máy tính này chưa vào mạng."
+        }
+    },
+    "drop": {
+        "title": "Thả tệp vào đây",
+        "text": "Ứng dụng (.wgt, .tpk) hoặc gói (.tbapps)",
+        "connectFirst": "Hãy kết nối TV trước, rồi thả tệp lại."
     }
 }

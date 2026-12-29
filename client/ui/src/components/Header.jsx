@@ -35,7 +35,8 @@ function NavButton({ path, label, showLabel, hint, children }) {
 export default function Header() {
     const { state } = useContext(GlobalStateContext);
     const { t } = useTranslation();
-    const { appInfo, certificate, connection, serviceConnected, state: operation } = state.sharedData;
+    const { appInfo, certificate, connection, myApps, serviceConnected, state: operation } = state.sharedData;
+    const updates = myApps ? myApps.apps.filter(app => app.update).length : 0;
     const running = isRunning(operation);
     const outcome = operation === 'installStatus.installed' || operation === 'installStatus.removed' ? 'is-success' : operation === 'installStatus.failed' ? 'is-error' : '';
     const operationLabel = running || outcome ? operation : serviceConnected ? 'service.waiting' : 'installer.serviceOffline';
@@ -74,7 +75,7 @@ export default function Header() {
                     {/* Keep this first: other files focus it as sn:focusable-item-1, the key the library gives to the first button without one. */}
                     <NavButton path={homePath} label={t('header.home')}><HomeIcon className="dash-icon" /></NavButton>
                     <NavButton path="/ui/dist/index.html/marketplace" label={t('market.title')} showLabel><BuildingStorefrontIcon className="dash-icon" /></NavButton>
-                    {!isTv && <NavButton path="/ui/dist/index.html/my-apps" label={t('myApps.title')} showLabel><Squares2X2Icon className="dash-icon" /></NavButton>}
+                    {!isTv && <NavButton path="/ui/dist/index.html/my-apps" label={t('myApps.title')} hint={updates ? t('reminders.updates.title', { count: updates }) : undefined} showLabel><Squares2X2Icon className="dash-icon" /></NavButton>}
                     <NavButton path="/ui/dist/index.html/guide" label={t('header.guide')} showLabel><BookOpenIcon className="dash-icon" /></NavButton>
                     {isTv
                         ? <NavButton path="/ui/dist/index.html/about" label={t('header.about')}><InformationCircleIcon className="dash-icon" /></NavButton>

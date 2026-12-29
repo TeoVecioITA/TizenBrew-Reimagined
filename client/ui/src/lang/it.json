@@ -368,6 +368,16 @@
                     "Rimuovendo l'app si cancellano anche i suoi dati e i moduli che hai aggiunto sulla TV.",
                     "Da quel momento usa sempre questo computer. L'installer riutilizza la stessa chiave del certificato quando può, anche se accedi di nuovo."
                 ]
+            },
+            "systemUpdate": {
+                "title": "Le app sono sparite dopo un aggiornamento Samsung",
+                "cause": "Un aggiornamento di sistema può spegnere la Modalità sviluppatore e rimuovere le app che non vengono dallo store Samsung.",
+                "fixes": [
+                    "Sulla TV apri App, premi 1 2 3 4 5, attiva la Modalità sviluppatore e inserisci l'IP di questo computer come Host PC IP.",
+                    "Tieni premuto il tasto di accensione finché appare il logo Samsung, poi collega la TV dalla pagina iniziale.",
+                    "La pagina iniziale dice quali app mancano. Scegli “$t(reminders.missing.restore)”.",
+                    "Alla fine rimetti 127.0.0.1 in Host PC IP, come nell'ultimo passo della guida."
+                ]
             }
         }
     },
@@ -412,7 +422,6 @@
         "file": {
             "description": "Hai già scaricato delle app? Scegli uno o più file .wgt o .tpk, oppure trascinali qui.",
             "action": "Scegli i file",
-            "drop": "Rilascia i file per installarli.",
             "wrongType": "Questo file non si può installare. Scegli un file .wgt o .tpk.",
             "unreadable": "Il file è vuoto o non si riesce a leggere. Scaricalo di nuovo e riprova.",
             "tooMany": "Scegli al massimo {{max}} file alla volta.",
@@ -457,7 +466,7 @@
         "certificateReady": "Certificato Samsung creato. Ora puoi installare.",
         "installed": "Installazione completata: {{app}}. Sulla TV la trovi in Apps.",
         "installedTizenBrew": "TizenBrew è installato. Ora imposta Host PC IP su 127.0.0.1 sulla TV e riavviala, poi apri TizenBrew da Apps.",
-        "certificateNotCopied": "La TV non ha accettato una copia del tuo certificato. Continua a installare e aggiornare le app da questo computer: l'installer sulla TV userebbe un altro certificato, e la TV rifiuta gli aggiornamenti firmati con un certificato diverso.",
+        "certificateNotCopied": "La TV non ha una copia del tuo certificato. Continua a installare e aggiornare le app da questo computer: l'installer sulla TV userebbe un altro certificato, e la TV rifiuta gli aggiornamenti firmati con un certificato diverso.",
         "installedTizenBrewTv": "TizenBrew è installato. Aprilo da Apps sulla TV.",
         "dataLoss": "Questa operazione elimina {{app}} dalla TV, insieme ai suoi dati e alle sue impostazioni. Non si può annullare.",
         "dataLossTizenBrew": "Questa operazione elimina TizenBrew dalla TV, insieme alle impostazioni e ai moduli che hai aggiunto. Non si può annullare: dovrai aggiungere di nuovo i moduli.",
@@ -485,7 +494,8 @@
             "notNow": "Non ora",
             "understood": "OK",
             "openTools": "Apri strumenti",
-            "openDownload": "Apri la pagina di download"
+            "openDownload": "Apri la pagina di download",
+            "checkConnection": "Trova il problema"
         },
         "signInAgainNote": "Il certificato attuale resta al suo posto finché il nuovo accesso non riesce. Quando può, l'installer ne conserva la chiave, così le app già installate si possono ancora aggiornare.",
         "removed": {
@@ -958,6 +968,12 @@
         "noFavorites": {
             "title": "Ancora nessuna preferita",
             "text": "Premi la stella su un'app e la ritrovi qui."
+        },
+        "recentlyUpdated": "Aggiornate",
+        "updatedBadge": "Aggiornata",
+        "hide": {
+            "paid": "Nascondi a pagamento",
+            "closed": "Nascondi codice chiuso"
         }
     },
     "discovery": {
@@ -1133,7 +1149,8 @@
             "sign-in": "Accedi a Samsung per continuare.",
             "connection": "La TV si è scollegata. Ricollegala, poi continua.",
             "network": "Manca la connessione a internet. Controllala, poi continua.",
-            "storage": "La TV è piena. Elimina qualcosa, poi continua."
+            "storage": "La TV è piena. Elimina qualcosa, poi continua.",
+            "restart": "Il programma è stato chiuso prima di installare queste app. Riprende quando la TV è collegata."
         }
     },
     "myApps": {
@@ -1198,7 +1215,8 @@
         "waiting": "La nuova versione è pronta. Parte appena finisce il lavoro sulla TV.",
         "restarting": "Riavvio con la nuova versione. Questa pagina torna da sola.",
         "failed": "L'aggiornamento non è riuscito, quindi hai ancora la versione vecchia. Riprova, oppure scarica quella nuova dalla sua pagina.",
-        "done": "Aggiornato alla versione {{version}}."
+        "done": "Aggiornato alla versione {{version}}.",
+        "notes": "Novità"
     },
     "lists": {
         "title": "I tuoi bundle",
@@ -1231,6 +1249,29 @@
         "errors": {
             "FILE_INVALID": "Questo file non è un elenco di app, oppure è danneggiato. Scegline uno che finisce con .tbapps.",
             "FILE_TOO_NEW": "Questo file viene da una versione più recente di TizenBrew Reimagined. Aggiorna l'app, poi riaprilo."
+        },
+        "tvs": {
+            "title": "Installa su",
+            "help": "Le TV vengono fatte una dopo l'altra. Devono essere tutte accese, e ognuna deve accettare questo computer."
+        },
+        "fromTv": {
+            "action": "Copia da una TV",
+            "title": "App delle tue TV",
+            "text": "Per ogni TV viene ricordato tutto ciò che hai installato da questo computer. Scegline una per installare le stesse app sulla TV collegata.",
+            "empty": "Da questo computer non è ancora stato installato niente.",
+            "count_one": "{{count}} app",
+            "count_other": "{{count}} app",
+            "current": "collegata ora",
+            "folder": "Una copia di ogni lista viene salvata dopo ogni installazione in: {{folder}}"
+        },
+        "link": {
+            "copy": "Copia il link",
+            "copied": "Link copiato. Il tuo amico lo apre su un computer con TizenBrew Reimagined avviato, oppure lo incolla in “Apri un link”.",
+            "open": "Apri un link",
+            "show": "Mostra le app",
+            "label": "Link del bundle",
+            "help": "Incolla tutto il link che hai ricevuto.",
+            "invalid": "Questo non è un link completo di un bundle. Copialo di nuovo, dall'inizio alla fine."
         }
     },
     "gameHost": {
@@ -1247,5 +1288,181 @@
         "pinText": "Va scritto nella pagina del programma su questo computer. La prima volta il browser avvisa per il certificato: è normale, perché la pagina è sul tuo computer.",
         "openPin": "Apri la pagina del PIN",
         "firewall": "Se la TV non trova il computer, controlla che siano sulla stessa rete e che il firewall lasci passare il programma."
+    },
+    "connectionCheck": {
+        "action": "Trova il problema di connessione",
+        "running": "Controllo la connessione…",
+        "unavailable": "Il controllo non è riuscito. Riprova.",
+        "again": "Controlla di nuovo",
+        "steps": {
+            "network": "Questo computer è collegato a una rete",
+            "tv": "La TV è accesa e risponde",
+            "developer": "La Modalità sviluppatore è attiva",
+            "host": "Host PC IP è l'indirizzo di questo computer",
+            "port": "La TV accetta connessioni"
+        },
+        "states": {
+            "ok": "OK",
+            "failed": "Il problema è qui",
+            "unknown": "Non controllato"
+        },
+        "results": {
+            "none": {
+                "title": "La connessione funziona",
+                "text": "{{name}} risponde e accetta questo computer. Se non sei ancora collegato, scegli “Connetti alla TV”."
+            },
+            "network": {
+                "title": "Questo computer non è collegato a una rete",
+                "text": "Collegalo alla stessa rete Wi-Fi o via cavo della TV, poi controlla di nuovo."
+            },
+            "no-address": {
+                "title": "Manca l'indirizzo della TV",
+                "text": "Inserisci l'indirizzo IP della TV nella pagina iniziale, poi controlla di nuovo."
+            },
+            "tv": {
+                "title": "La TV non risponde",
+                "text": "Nessuno risponde all'indirizzo {{ip}}. Accendi la TV, controlla che sia sulla stessa rete e non su un Wi-Fi ospiti, e confronta l'indirizzo con quello nelle sue impostazioni di rete."
+            },
+            "developer": {
+                "title": "La Modalità sviluppatore è spenta",
+                "text": "Sulla TV apri App e premi 1 2 3 4 5. Attiva la Modalità sviluppatore, inserisci l'indirizzo qui sotto come Host PC IP, poi tieni premuto il tasto di accensione finché la TV si riavvia."
+            },
+            "host": {
+                "title": "La TV aspetta un altro computer",
+                "text": "Sulla TV, Host PC IP è {{host}}. Apri App, premi 1 2 3 4 5, inserisci l'indirizzo qui sotto, poi tieni premuto il tasto di accensione finché la TV si riavvia."
+            },
+            "port": {
+                "title": "La TV va riavviata",
+                "text": "Le impostazioni sono giuste, ma la TV non accetta ancora connessioni. Tieni premuto il tasto di accensione del telecomando finché appare il logo Samsung. Controlla anche che nessun altro programma o computer sia collegato alla TV."
+            }
+        }
+    },
+    "reminders": {
+        "title": "Da fare",
+        "renew": "Accedi di nuovo",
+        "address": {
+            "title": "Questo computer ha un nuovo indirizzo",
+            "text": "{{name}} aspetta ancora {{from}}, quindi rifiuterà la connessione. Sulla TV apri App, premi 1 2 3 4 5, inserisci l'indirizzo qui sotto come Host PC IP, poi riavvia la TV."
+        },
+        "missing": {
+            "title_one": "{{count}} app non è più sulla TV",
+            "title_other": "{{count}} app non sono più sulla TV",
+            "text": "Mancano: {{apps}}. Un aggiornamento di sistema Samsung o un ripristino può rimuoverle.",
+            "restore": "Installa di nuovo",
+            "forget": "Le ho tolte io",
+            "list": "App mancanti"
+        },
+        "expiry": {
+            "title": "Il tuo certificato scade il {{date}}",
+            "text": "Dopo non potrai usarlo per installare o aggiornare app. Collega la TV e accedi di nuovo a Samsung per rinnovarlo."
+        },
+        "expired": {
+            "title": "Il tuo certificato è scaduto il {{date}}",
+            "text": "Collega la TV e accedi di nuovo a Samsung. Senza un nuovo certificato la TV rifiuta nuove app e aggiornamenti."
+        },
+        "backup": {
+            "title": "Salva una copia del tuo certificato",
+            "text": "Se questo computer si rompe, solo con questa copia potrai ancora aggiornare le app della TV senza doverle prima rimuovere."
+        },
+        "updates": {
+            "title_one": "{{count}} app ha un aggiornamento",
+            "title_other": "{{count}} app hanno un aggiornamento",
+            "text": "Nuove versioni per: {{apps}}."
+        }
+    },
+    "details": {
+        "author": "Autore",
+        "category": "Categoria",
+        "version": "Versione",
+        "size": "Dimensione",
+        "required": "Funziona su",
+        "added": "Aggiunta il",
+        "updated": "Ultimo aggiornamento",
+        "source": "Pagina del progetto",
+        "moreTvs": "Su più TV",
+        "preview": "Immagine di {{app}}",
+        "translate": "Traduci la descrizione",
+        "translating": "Traduco…",
+        "permissionsTitle": "Cosa può usare sulla TV",
+        "showPermissions": "Mostra i permessi (scarica {{size}})",
+        "loadingPermissions": "Leggo il pacchetto…",
+        "permissionsFailed": "Non è stato possibile leggere il pacchetto. Riprova più tardi.",
+        "noPermissions": "Non chiede permessi.",
+        "permissions": {
+            "internet": "Internet",
+            "remote": "Tasti del telecomando",
+            "launch": "Aprire altre app",
+            "files": "File e memoria",
+            "sound": "Volume e audio",
+            "window": "Video e finestra sullo schermo",
+            "display": "Schermo e alimentazione",
+            "apps": "Vedere quali app sono installate",
+            "install": "Installare e rimuovere app",
+            "device": "Informazioni sulla TV e sulla sua rete",
+            "microphone": "Microfono",
+            "camera": "Fotocamera",
+            "bluetooth": "Bluetooth"
+        },
+        "similar": "App simili",
+        "report": "Questa app non funziona sulla tua TV?"
+    },
+    "notes": {
+        "title": "Nota su {{app}}",
+        "label": "La tua nota",
+        "help": "La vedi solo tu. Resta su questo computer.",
+        "add": "Aggiungi una nota",
+        "change": "Modifica la nota"
+    },
+    "versions": {
+        "action": "Versioni precedenti",
+        "title": "Versioni di {{app}}",
+        "loading": "Cerco altre versioni…",
+        "text": "La nuova versione non va bene? Torna a una precedente. Se la TV la rifiuta, rimuovi prima l'app e poi installala.",
+        "none": "Non c'è ancora una versione precedente. Da ora i pacchetti che installi vengono conservati qui.",
+        "failed": "Non è stato possibile caricare le versioni. Riprova.",
+        "kept": "Su questo computer",
+        "releases": "Su GitHub",
+        "current": "Installata",
+        "unknown": "Versione sconosciuta",
+        "savedOn": "salvata il {{date}}",
+        "beta": "versione di prova",
+        "installVersion": "Installa la versione {{version}}",
+        "offline": "GitHub non è raggiungibile in questo momento, quindi mancano le sue versioni."
+    },
+    "history": {
+        "title": "Cronologia",
+        "text": "Cosa è stato installato e rimosso da questo computer.",
+        "empty": "Ancora niente. Si riempie a ogni installazione.",
+        "all": "Mostra tutto ({{count}})",
+        "less": "Mostra meno",
+        "clear": "Svuota"
+    },
+    "phone": {
+        "title": "Usalo dal telefono",
+        "text": "Apri questa pagina su un telefono nella stessa rete Wi-Fi, per esempio dal divano. È spento finché non lo attivi, e finisce quando chiudi il programma.",
+        "start": "Attiva",
+        "stop": "Disattiva",
+        "scan": "Inquadra il codice con la fotocamera, poi inserisci il PIN.",
+        "code": "Codice QR con l'indirizzo di questa pagina",
+        "connected_one": "{{count}} telefono collegato",
+        "connected_other": "{{count}} telefoni collegati",
+        "firewall": "La pagina non si apre sul telefono? Il firewall di questo computer potrebbe aver chiesto il permesso: consentilo per le reti private.",
+        "signIn": "Samsung chiede di accedere. Fallo sul computer, dove è aperta la stessa finestra: l'installazione continua da lì.",
+        "pin": {
+            "title": "Inserisci il PIN",
+            "text": "Lo vedi sul computer, in Strumenti.",
+            "wrong": "PIN sbagliato. Riprova.",
+            "button": "Continua"
+        },
+        "problems": {
+            "too-many": "Disattivato dopo troppi PIN sbagliati. Riattivalo per averne uno nuovo.",
+            "port": "Non è partito, perché un altro programma usa la stessa porta.",
+            "no-network": "Questo computer non è collegato a una rete."
+        }
+    },
+    "drop": {
+        "title": "Rilascia qui i file",
+        "text": "App (.wgt, .tpk) o un bundle (.tbapps)",
+        "connectFirst": "Collega prima la TV, poi rilascia di nuovo il file."
     }
 }
