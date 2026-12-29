@@ -20,16 +20,20 @@ export function useMarketData() {
     const { state } = useContext(GlobalStateContext);
     const market = state.sharedData.market || empty;
     const catalog = useMemo(() => (market.data ? prepareCatalog(market.data) : null), [market.data]);
-    return { market, catalog };
+    const { connectedToTV, connection } = state.sharedData;
+    const tv = connectedToTV && connection ? connection.ip : null;
+    const reported = (market.data && market.data.tvVersion) || null;
+    // Without a connected TV the service compares the apps with the one that was connected last.
+    const tvVersion = isTv ? reported || ownTizenVersion() : !tv || market.tv === tv ? reported : null;
+    return { market, catalog, tv, tvVersion };
 }
 
 export function useMarket() {
     const { state, dispatch } = useContext(GlobalStateContext);
-    const { market, catalog } = useMarketData();
+    const { market, catalog, tv, tvVersion } = useMarketData();
     const { client } = state;
-    const { serviceConnected, connectedToTV, connection } = state.sharedData;
+    const { serviceConnected } = state.sharedData;
     const { status, data, error } = market;
-    const tv = connectedToTV && connection ? connection.ip : null;
     const setMarket = payload => dispatch({ type: 'SET_MARKET', payload });
 
     function request(refresh) {
@@ -59,7 +63,6 @@ export function useMarket() {
         return () => clearTimeout(timer);
     }, [status, market.tv]);
 
-    const reported = data && data.tvVersion;
     return {
         catalog,
         status,
@@ -67,7 +70,8 @@ export function useMarket() {
         serviceConnected,
         stale: !!data && data.stale === true,
         generatedAt: data && data.generatedAt,
-        tvVersion: isTv ? reported || ownTizenVersion() : (tv && market.tv === tv && reported) || null,
+        tvVersion,
+        isLastTv: !isTv && !tv,
         retry: () => { if (client && serviceConnected) request(true); }
     };
 }

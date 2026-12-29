@@ -136,6 +136,8 @@ function describeApps(listed, records, catalog, releases) {
             icon: shown ? shown.icon : null,
             source: repo ? 'github' : entry || files.length ? 'market' : 'file',
             repo,
+            // For a list of apps that is installed again later. Of several files the first one that can be installed.
+            marketFile: repo ? null : (entry || files.filter(item => item.installable)[0] || { file: null }).file,
             isRemovable: app.isRemovable,
             update
         });

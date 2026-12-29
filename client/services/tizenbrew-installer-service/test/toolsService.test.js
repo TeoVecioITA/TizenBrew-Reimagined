@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const http = require('http');
 const { PACKAGE_ID, until, createWgt, createConfig, readConfig, writeConfig, listBackups, readAuthorKey, requestCertificate, setUp } = require('./serviceHarness.js');
 const { createFakeTvInfo } = require('./fakeTvInfo.js');
 const { Events } = require('../utils/wsCommunication.js');
@@ -165,4 +166,24 @@ test('installs several files of this computer one after another', async t => {
     client.send(Events.UninstallPackage, { packageId: PACKAGE_ID, reinstall: true });
     assert.strictEqual((await client.result()).payload.response, 0);
     assert.deepStrictEqual((await client.next(Events.InstallQueue)).items.map(item => item.state), ['done', 'done', 'failed', 'done']);
+});
+
+test('finds the streaming program of this computer', async t => {
+    const server = http.createServer((_, res) => res.end(server.answer));
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    t.after(() => { server.close(); server.closeAllConnections(); });
+    const { client } = await setUp(t, null, { TBI_GAME_HOST_PORT: server.address().port });
+    const ask = async answer => {
+        server.answer = answer;
+        client.send(Events.GameHost, {});
+        return client.next(Events.GameHost);
+    };
+    const running = await ask('<?xml version="1.0"?><root status_code="200"><hostname>Tom &amp; Co</hostname><GfeVersion>3.23.0.74</GfeVersion></root>');
+    assert.deepStrictEqual([running.isRunning, running.name], [true, 'Tom & Co']);
+    assert.ok(running.address === null || /^\d+(\.\d+){3}$/.test(running.address), String(running.address));
+    assert.deepStrictEqual(await ask('<html><hostname>router</hostname></html>'), { isRunning: false, name: null, address: running.address });
+    server.close();
+    server.closeAllConnections();
+    client.send(Events.GameHost, {});
+    assert.strictEqual((await client.next(Events.GameHost)).isRunning, false);
 });

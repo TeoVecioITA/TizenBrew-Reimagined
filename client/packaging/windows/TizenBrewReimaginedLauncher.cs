@@ -14,14 +14,34 @@ namespace TizenBrewReimaginedLauncher
     internal static class Program
     {
         [STAThread]
-        private static void Main()
+        private static void Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             using (var mutex = new Mutex(false, "Local\\TizenBrewReimaginedLauncher" + Service.TestSuffix))
             {
-                bool replacesOther = false;
-                if (!Wait(mutex, 0))
+                // The service starts the downloaded version with the file that it has to replace. That file is then
+                // started again, so that the app stays where the user put it.
+                bool isUpdate = args.Length == 2 && args[0] == "--update";
+                bool isUpdated = isUpdate || args.Length == 1 && args[0] == "--updated";
+                bool replacesOther = isUpdate;
+                if (isUpdate)
+                {
+                    if (!Update.CloseOther(() => Wait(mutex, 1000)))
+                    {
+                        Service.Say("The update could not be finished, because the other version is still open. Close its window, then open TizenBrew Reimagined again.");
+                        return;
+                    }
+                    string problem = Update.ReplaceFile(args[1]);
+                    if (problem == null)
+                    {
+                        mutex.ReleaseMutex();
+                        Process.Start(new ProcessStartInfo(args[1], "--updated") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(args[1]) });
+                        return;
+                    }
+                    Service.Say("The new version starts now, but it could not replace the file " + args[1] + ".\n\n" + problem + "\n\nDownload the new version from GitHub to keep it.");
+                }
+                else if (!Wait(mutex, isUpdated ? 15000 : 0))
                 {
                     // The app is already open. Only when it is another version there is something to do.
                     var running = Service.ReadRunning();
@@ -49,7 +69,7 @@ namespace TizenBrewReimaginedLauncher
                     replacesOther = true;
                 }
 
-                try { Application.Run(new LauncherForm(replacesOther)); }
+                try { Application.Run(new LauncherForm(replacesOther, isUpdated)); }
                 finally { mutex.ReleaseMutex(); }
             }
         }
@@ -61,12 +81,75 @@ namespace TizenBrewReimaginedLauncher
         }
     }
 
+    /// <summary>The steps of an update that the user started on the page.</summary>
+    internal static class Update
+    {
+        /// <summary>Closes the version that is running, but only after it finished what it is installing.</summary>
+        public static bool CloseOther(Func<bool> takeOver)
+        {
+            for (int attempt = 0; attempt < 600; attempt++)
+            {
+                var running = Service.ReadRunning();
+                if (running == null || !running.IsBusy) break;
+                Thread.Sleep(1000);
+            }
+            for (int attempt = 0; attempt < 20; attempt++)
+            {
+                Service.CloseOtherWindows();
+                if (takeOver()) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Puts this file in the place of the old one. Returns what went wrong, or null.</summary>
+        public static string ReplaceFile(string target)
+        {
+            string next = target + ".new";
+            string previous = target + ".old";
+            try
+            {
+                File.Copy(Assembly.GetExecutingAssembly().Location, next, true);
+                Retry(() => { if (File.Exists(previous)) File.Delete(previous); });
+                // The old program may need a moment to end.
+                Retry(() => { if (File.Exists(target)) File.Move(target, previous); });
+                try { Retry(() => File.Move(next, target)); }
+                catch
+                {
+                    if (File.Exists(previous)) File.Move(previous, target);
+                    throw;
+                }
+            }
+            catch (Exception ex)
+            {
+                try { File.Delete(next); } catch { }
+                return ex.Message;
+            }
+            try { Retry(() => File.Delete(previous)); } catch { }
+            return null;
+        }
+
+        private static void Retry(Action action)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                try { action(); return; }
+                catch (Exception ex)
+                {
+                    if (attempt >= 40 || !(ex is IOException || ex is UnauthorizedAccessException)) throw;
+                    Thread.Sleep(250);
+                }
+            }
+        }
+    }
+
     /// <summary>What is known about the service that is answering now.</summary>
     internal sealed class RunningService
     {
         // The hash of its file, empty when a launcher did not start it, and null before version 2.2, which did not tell.
         public string Build;
         public bool IsBusy;
+        // How many pages are connected to it.
+        public int Pages;
     }
 
     internal sealed class BusyException : Exception
@@ -162,9 +245,11 @@ namespace TizenBrewReimaginedLauncher
             if (!IsReady()) return null;
             string answer = Read("/__tizenbrew_reimagined/info", 1200);
             if (answer == null) return new RunningService();
-            // Three lines: version, build, and "busy" or "idle".
+            // Four lines: version, build, "busy" or "idle", and the number of open pages.
             string[] lines = answer.Split('\n');
-            return new RunningService { Build = lines.Length > 1 ? lines[1].Trim() : "", IsBusy = lines.Length > 2 && lines[2].Trim() == "busy" };
+            int pages = 0;
+            if (lines.Length > 3) Int32.TryParse(lines[3].Trim(), out pages);
+            return new RunningService { Pages = pages, Build = lines.Length > 1 ? lines[1].Trim() : "", IsBusy = lines.Length > 2 && lines[2].Trim() == "busy" };
         }
 
         /// <summary>Stops the service of this app, and an older installer that uses the same port.</summary>
@@ -276,6 +361,8 @@ namespace TizenBrewReimaginedLauncher
         private bool browserOpened;
         private bool shuttingDown;
         private bool replacesOther;
+        // Started by an update: the page that is still open connects again by itself.
+        private bool isUpdated;
         // The user chose to go on with a service of an older version. It is not stopped with this window.
         private bool keepsOldService;
         // Only a service of this version is stopped when the window closes.
@@ -283,9 +370,10 @@ namespace TizenBrewReimaginedLauncher
         private readonly object logLock = new object();
         private readonly string launcherLogPath = Path.Combine(Service.DataDirectory, "launcher.log");
 
-        public LauncherForm(bool replacesOther)
+        public LauncherForm(bool replacesOther, bool isUpdated)
         {
             this.replacesOther = replacesOther;
+            this.isUpdated = isUpdated;
             Text = Service.WindowTitle;
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -370,6 +458,10 @@ namespace TizenBrewReimaginedLauncher
                         WindowStyle = ProcessWindowStyle.Hidden
                     };
                     start.EnvironmentVariables["TBI_BUILD"] = Service.EmbeddedHash;
+                    // The file that an update replaces.
+                    start.EnvironmentVariables["TBI_LAUNCHER"] = Assembly.GetExecutingAssembly().Location;
+                    // Set when an update started this program. It would make the service behave like Node.js.
+                    start.EnvironmentVariables.Remove("PKG_EXECPATH");
                     serviceProcess = Process.Start(start);
                     if (serviceProcess == null) throw new InvalidOperationException("Windows could not start the installer service.");
                     if (shuttingDown)
@@ -444,8 +536,26 @@ namespace TizenBrewReimaginedLauncher
             if (!browserOpened)
             {
                 browserOpened = true;
-                OpenBrowser();
+                if (isUpdated) WaitForPage();
+                else OpenBrowser();
             }
+        }
+
+        // Only when no page came back within 15 seconds the browser is opened.
+        private void WaitForPage()
+        {
+            isUpdated = false;
+            detail.Text = "TizenBrew Reimagined was updated.";
+            Task.Run(() =>
+            {
+                for (int attempt = 0; attempt < 15 && !shuttingDown; attempt++)
+                {
+                    Thread.Sleep(1000);
+                    var running = Service.ReadRunning();
+                    if (running != null && running.Pages > 0) return;
+                }
+                if (!shuttingDown && IsHandleCreated) BeginInvoke((Action)(() => { if (!shuttingDown) OpenBrowser(); }));
+            });
         }
 
         private void OpenBrowser()

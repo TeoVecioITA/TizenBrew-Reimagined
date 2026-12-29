@@ -1,10 +1,13 @@
-import { ArrowDownTrayIcon, ArrowPathIcon, TrashIcon } from '@heroicons/react/20/solid';
+import { ArrowDownTrayIcon, ArrowPathIcon, DocumentArrowDownIcon, TrashIcon } from '@heroicons/react/20/solid';
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
 import { GlobalStateContext } from '../components/ClientContext.jsx';
 import { FocusButton } from '../components/Item.jsx';
 import { Events } from '../components/WebSocketClient.js';
+import { saveFile } from '../components/files.js';
+import OpenListButton from '../components/market/OpenList.jsx';
+import { sourceOf, writeList } from '../components/market/appList.js';
 import AppLogo from '../components/market/AppLogo.jsx';
 import { formatDate, safeUrl } from '../components/market/catalog.js';
 import { marketPath } from '../components/market/useMarket.js';
@@ -22,7 +25,7 @@ const cardOf = update => update.marketFile ? marketCard(update.marketFile)
 const fileOf = update => update.marketFile || update.repo;
 
 export default function MyApps() {
-    const { state } = useContext(GlobalStateContext);
+    const { state, dispatch } = useContext(GlobalStateContext);
     const { t } = useTranslation();
     const loc = useLocation();
     const { client } = state;
@@ -71,6 +74,15 @@ export default function MyApps() {
         else start(cardOf(app.update), { type: Events.InstallPackage, payload: marketFile ? { marketFile } : { url: repo } });
     }
 
+    // Apps that came from a file stay in the list by name, so that the user knows what is missing later.
+    function save() {
+        const tv = state.sharedData.savedTvs.filter(item => item.id === list.tvId)[0];
+        const { file, apps } = writeList(t('lists.backupName', { tv: tv && (tv.label || tv.model || tv.name) || 'TV' }), list.apps);
+        const missing = apps.filter(app => !sourceOf(app)).map(app => app.name).join(', ');
+        saveFile(file);
+        dispatch({ type: 'ADD_NOTIFICATION', payload: { type: missing ? 'warning' : 'success', key: missing ? 'lists.savedWithout' : 'lists.saved', args: { file: file.name, apps: apps.length, missing } } });
+    }
+
     function remove(app) {
         setChosen(null);
         start(removeCard(app.packageId), { type: Events.RemoveApp, payload: { packageId: app.packageId, label: app.name } });
@@ -107,6 +119,18 @@ export default function MyApps() {
                             <FocusButton className="market-button" focusKey="my-apps-refresh" disabled={busy || status === 'loading'} onClick={load}>
                                 <ArrowPathIcon className={status === 'loading' ? 'dash-spinner' : ''} /><span>{t('myApps.refresh')}</span>
                             </FocusButton>
+                        </div>
+                    </div>
+                )}
+
+                {isReady && (
+                    <div className="my-apps-backup">
+                        <p>{t('lists.backupText')}</p>
+                        <div className="tool-actions">
+                            <FocusButton className="market-button" focusKey="my-apps-save" disabled={!list || !list.apps.length} onClick={save}>
+                                <DocumentArrowDownIcon /><span>{t('lists.backup')}</span>
+                            </FocusButton>
+                            <OpenListButton label={t('lists.restore')} focusKey="my-apps-restore" />
                         </div>
                     </div>
                 )}

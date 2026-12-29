@@ -949,6 +949,18 @@
             "tools": "Tools & system",
             "tizenforge": "TizenForge",
             "other": "Other"
+        },
+        "favorites": "Favorites",
+        "favorite": "{{app}}: favorite",
+        "recent": "New",
+        "new": "New",
+        "compatible": "Fits your TV",
+        "incompatible": "Does not fit your TV",
+        "onlyCompatible": "Only apps for my TV",
+        "lastTv": "Compared with the last TV you connected, which has Tizen {{version}}.",
+        "noFavorites": {
+            "title": "No favorites yet",
+            "text": "Press the star on an app and you will find it here."
         }
     },
     "discovery": {
@@ -1063,7 +1075,7 @@
     },
     "version": {
         "title": "Version",
-        "text": "New versions are published on GitHub. You decide when to download them.",
+        "text": "New versions are published on GitHub. Nothing is installed without your OK.",
         "installed": "Installed version",
         "available": "Version {{version}} is available.",
         "latest": "No newer version has been published.",
@@ -1179,5 +1191,64 @@
                 "failed": "Couldn't copy"
             }
         }
+    },
+    "update": {
+        "title": "Version {{version}} is ready",
+        "text": "A new version of TizenBrew Reimagined is out. It is downloaded, checked and installed by itself, then the app restarts.",
+        "install": "Update and restart",
+        "later": "Later",
+        "downloading": "Downloading the new version: {{progress}}%",
+        "waiting": "The new version is ready. It starts as soon as the work on the TV is finished.",
+        "restarting": "Restarting with the new version. This page comes back by itself.",
+        "failed": "The update did not work, so you still have the old version. Try again, or download the new one from its page.",
+        "done": "Updated to version {{version}}."
+    },
+    "lists": {
+        "title": "Your bundles",
+        "text": "Put your apps together in a file. Keep it, or send it to a friend who opens it here.",
+        "create": "Create a bundle",
+        "open": "Open a file",
+        "name": "Name of the bundle",
+        "namePlaceholder": "For example: Living room",
+        "nameMissing": "Give the bundle a name.",
+        "addRepo": "Add an app from GitHub",
+        "repoInvalid": "Enter it as owner/name, or paste the address of its GitHub page.",
+        "add": "Add",
+        "fromGitHub": "From GitHub",
+        "onTheTv": "On your TV",
+        "createHint": "To have more apps here, mark them with the star in the Marketplace. The file holds only names and addresses, not the apps.",
+        "save": "Save the file ({{apps}})",
+        "saved": "{{file}} is in your downloads. Apps in it: {{apps}}.",
+        "savedWithout": "{{file}} is in your downloads. Keep the original files of these apps yourself, because they came from a file: {{missing}}.",
+        "openText": "Choose what to install. Apps that are already on the TV are not selected.",
+        "connectFirst": "Connect your TV first, then open this file again to install the apps.",
+        "trust": "Some apps come from GitHub addresses that we do not know. Select them only if you trust who sent you this file.",
+        "install": "Install ({{apps}})",
+        "present": "Already on the TV",
+        "missing": "No longer in the Marketplace",
+        "fromFile": "Installed from a file: use \"Select file to install\" with the original one",
+        "backup": "Save the list",
+        "restore": "Restore from a file",
+        "backupText": "Save the list in a file. After a reset, or on a new TV, you can install the same apps again.",
+        "backupName": "Apps of {{tv}}",
+        "errors": {
+            "FILE_INVALID": "This file is not a list of apps, or it is damaged. Choose one that ends in .tbapps.",
+            "FILE_TOO_NEW": "This file comes from a newer version of TizenBrew Reimagined. Update the app, then open it again."
+        }
+    },
+    "gameHost": {
+        "action": "Connect the PC",
+        "title": "Play your PC games on the TV",
+        "checking": "Checking this computer…",
+        "running": "This computer is ready to stream",
+        "stopped": "Start the streaming program on this computer",
+        "stoppedText": "Install and open one of these. This step is ticked by itself as soon as it is running.",
+        "choose": "Open {{app}} on the TV and choose {{computer}}",
+        "chooseAny": "Open {{app}} on the TV and choose this computer",
+        "address": "If it is not in the list, add it with this address:",
+        "pin": "Enter the PIN that the TV shows",
+        "pinText": "It goes on the page of the program on this computer. The browser warns about the certificate the first time: that is normal, because the page is on your own computer.",
+        "openPin": "Open the PIN page",
+        "firewall": "If the TV does not find the computer, check that both are on the same network and that the firewall lets the program through."
     }
 }

@@ -5,6 +5,7 @@
             "name": "Vibelight",
             "repo": "OpenstreamCo/Vibelight-for-Tizen",
             "requiredVersion": "7.0",
+            "needsGameHost": true,
             "icon": "https://raw.githubusercontent.com/OpenstreamCo/Vibelight-for-Tizen/main/art/vibelight-icon.svg"
         },
         {

@@ -19,6 +19,7 @@ mkdir -p "$folder"
 (cd "$client" && ./node_modules/.bin/pkg -C GZip . --targets "$target" --no-bytecode --public --output "$folder/$app")
 chmod +x "$folder/$app"
 node "$packaging/test-packaged-app.js" "$folder/$app"
+node "$packaging/test-self-update.js" "$folder/$app"
 
 case "$name" in
     MacOS_*)

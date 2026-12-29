@@ -1,4 +1,4 @@
-import { ArrowPathIcon, CursorArrowRaysIcon, HandRaisedIcon, MagnifyingGlassIcon, UserGroupIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { ArrowPathIcon, CheckCircleIcon, CursorArrowRaysIcon, HandRaisedIcon, MagnifyingGlassIcon, SparklesIcon, StarIcon, UserGroupIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { setFocus, useFocusable } from '@noriginmedia/norigin-spatial-navigation';
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
@@ -11,7 +11,9 @@ import BundleCard from '../components/market/BundleCard.jsx';
 import AppCard from '../components/market/AppCard.jsx';
 import { DetailsDialog, RootDialog } from '../components/market/MarketDialogs.jsx';
 import CategoryIcon from '../components/market/CategoryIcon.jsx';
-import { categoryName, formatDate, searchApps, sortApps } from '../components/market/catalog.js';
+import MyBundlesCard from '../components/market/MyBundlesCard.jsx';
+import { toggleFavorite, useFavorites } from '../components/market/favorites.js';
+import { categoryName, formatDate, isCompatible, isRecent, searchApps, sortApps } from '../components/market/catalog.js';
 import { useMarket } from '../components/market/useMarket.js';
 import '../styles/dashboard.css';
 import '../styles/market.css';
@@ -19,6 +21,10 @@ import '../styles/market.css';
 const FIRST_PAGE = 24;
 const NEXT_PAGE = 48;
 const ALL = 'all';
+// Not categories of the catalog, whose names have no colon.
+const FAVORITES = 'own:favorites';
+const RECENT = 'own:recent';
+const ownIcons = { [FAVORITES]: StarIcon, [RECENT]: SparklesIcon };
 const sourceUrl = 'https://github.com/Apps2Samsung/tizen-community-packages';
 const licenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0/';
 
@@ -29,7 +35,7 @@ const notices = [
 ];
 
 // Leaving the page to connect the TV must not lose the search.
-const view = { query: '', category: ALL, order: 'new', shown: FIRST_PAGE, scroll: 0 };
+const view = { query: '', category: ALL, order: 'new', onlyCompatible: false, shown: FIRST_PAGE, scroll: 0 };
 
 function fullName(app, variant) {
     return app.variants.length > 1 ? `${app.name} (${variant.label})` : app.name;
@@ -81,9 +87,10 @@ export default function Marketplace() {
                 </section>
 
                 <BundleCard />
+                {!isTv && <MyBundlesCard />}
 
                 {catalog && <CatalogState market={market} />}
-                {catalog && <Catalog catalog={catalog} tvVersion={market.tvVersion} />}
+                {catalog && <Catalog catalog={catalog} tvVersion={market.tvVersion} isLastTv={market.isLastTv} />}
                 {!catalog && status === 'error' && <LoadError error={error} serviceConnected={serviceConnected} onRetry={market.retry} />}
                 {!catalog && status !== 'error' && (serviceConnected || isLoading ? <Skeleton /> : <LoadError error={{ code: 'SERVICE_OFFLINE' }} />)}
 
@@ -231,7 +238,12 @@ function SearchField({ value, onChange, onDone }) {
     );
 }
 
-function Catalog({ catalog, tvVersion }) {
+function ChipIcon({ chip }) {
+    const Icon = ownIcons[chip.id];
+    return Icon ? <Icon className="market-own-icon" aria-hidden="true" /> : <CategoryIcon id={chip.id} color={chip.color} />;
+}
+
+function Catalog({ catalog, tvVersion, isLastTv }) {
     const { state, dispatch } = useContext(GlobalStateContext);
     const { t } = useTranslation();
     const loc = useLocation();
@@ -240,16 +252,23 @@ function Catalog({ catalog, tvVersion }) {
     const [query, setQuery] = useState(view.query);
     const [chosenCategory, setCategory] = useState(view.category);
     const [order, setOrder] = useState(view.order);
+    const [onlyCompatible, setOnlyCompatible] = useState(view.onlyCompatible);
+    const favorites = useFavorites();
     const [shown, setShown] = useState(view.shown);
     const [dialog, setDialog] = useState(null);
     const list = useRef(null);
     const firstNew = useRef(null);
     // A new copy of the catalog may no longer have the chosen category.
-    const category = catalog.categories.some(item => item.id === chosenCategory) ? chosenCategory : ALL;
+    const category = ownIcons[chosenCategory] || catalog.categories.some(item => item.id === chosenCategory) ? chosenCategory : ALL;
+    const filtersTv = onlyCompatible && !!tvVersion;
 
     const sorted = useMemo(() => sortApps(catalog.apps, order), [catalog, order]);
-    const found = useMemo(() => searchApps(sorted, query), [sorted, query]);
-    const inCategory = id => found.filter(app => app.category && app.category.id === id);
+    const found = useMemo(
+        () => searchApps(sorted, query).filter(app => !filtersTv || isCompatible(app, tvVersion)),
+        [sorted, query, filtersTv, tvVersion]
+    );
+    const inCategory = id => found.filter(app => (id === FAVORITES ? favorites.indexOf(app.id) !== -1
+        : id === RECENT ? isRecent(app) : app.category && app.category.id === id));
     const results = category === ALL ? found : inCategory(category);
     const visible = results.slice(0, shown);
 
@@ -258,6 +277,7 @@ function Catalog({ catalog, tvVersion }) {
     view.query = query;
     view.category = category;
     view.order = order;
+    view.onlyCompatible = onlyCompatible;
     view.shown = shown;
 
     useEffect(() => {
@@ -313,12 +333,17 @@ function Catalog({ catalog, tvVersion }) {
     function reset() {
         setText('');
         setQuery('');
+        setOnlyCompatible(false);
         changeCategory(ALL);
         if (isTv) setFocus(`market-category-${ALL}`);
         else document.querySelector('.market-search input').focus();
     }
 
-    const chips = [{ id: ALL, name: t('market.all'), count: found.length }].concat(
+    const chips = [
+        { id: ALL, name: t('market.all'), count: found.length },
+        { id: FAVORITES, name: t('market.favorites'), count: inCategory(FAVORITES).length },
+        { id: RECENT, name: t('market.recent'), count: inCategory(RECENT).length }
+    ].concat(
         catalog.categories.map(item => ({ ...item, name: categoryName(t, item), count: inCategory(item.id).length }))
     );
 
@@ -353,12 +378,29 @@ function Catalog({ catalog, tvVersion }) {
                         aria-pressed={category === chip.id ? 'true' : 'false'}
                         onClick={() => changeCategory(chip.id)}
                     >
-                        <CategoryIcon id={chip.id} color={chip.color} />
+                        <ChipIcon chip={chip} />
                         <span>{chip.name}</span>
                         <span className="market-chip-count">{chip.count}</span>
                     </FocusButton>
                 ))}
             </div>
+
+            {tvVersion && (
+                <div className="market-fit">
+                    <FocusButton
+                        className={`market-chip ${onlyCompatible ? 'is-selected' : ''}`}
+                        focusKey="market-only-compatible"
+                        aria-pressed={onlyCompatible ? 'true' : 'false'}
+                        onClick={() => {
+                            setOnlyCompatible(!onlyCompatible);
+                            setShown(FIRST_PAGE);
+                        }}
+                    >
+                        <CheckCircleIcon className="market-own-icon" aria-hidden="true" /><span>{t('market.onlyCompatible')}</span>
+                    </FocusButton>
+                    <p>{t(isLastTv ? 'market.lastTv' : 'market.yourTizen', { version: tvVersion })}</p>
+                </div>
+            )}
 
             <h2 className="market-hidden">{t('market.results')}</h2>
             <p className="market-count" role="status">{t(query ? 'market.found' : 'market.count', { count: results.length })}</p>
@@ -377,6 +419,8 @@ function Catalog({ catalog, tvVersion }) {
                                 queuedFiles={app.variants.filter(variant => queuedFiles.indexOf(variant.file) !== -1).map(variant => variant.file).join('|')}
                                 installing={installing}
                                 operation={installing ? operation : null}
+                                isFavorite={favorites.indexOf(app.id) !== -1}
+                                onFavorite={toggleFavorite}
                                 onInstall={onInstall}
                                 onDetails={onDetails}
                             />
@@ -385,8 +429,8 @@ function Catalog({ catalog, tvVersion }) {
                 </ul>
             ) : (
                 <div className="market-message">
-                    <h2>{t('market.empty.title')}</h2>
-                    <p>{t('market.empty.text')}</p>
+                    <h2>{t(category === FAVORITES && !favorites.length ? 'market.noFavorites.title' : 'market.empty.title')}</h2>
+                    <p>{t(category === FAVORITES && !favorites.length ? 'market.noFavorites.text' : 'market.empty.text')}</p>
                     <FocusButton className="market-button" focusKey="market-reset" onClick={reset}>{t('market.empty.action')}</FocusButton>
                 </div>
             )}

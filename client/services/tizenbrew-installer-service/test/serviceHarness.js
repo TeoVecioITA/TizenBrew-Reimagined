@@ -116,7 +116,7 @@ async function setUp(t, tvOptions, env) {
     const adbPort = tv ? await tv.listen() : await freePort();
     let output = '';
     const service = spawn(process.execPath, ['--require', path.join(__dirname, 'stubTizen.js'), path.join(__dirname, '..', 'index.js')], {
-        env: Object.assign({}, process.env, { HOME: home, USERPROFILE: home, TBI_PORT: port, TBI_AUTH_PORT: authPort, TBI_ADB_PORT: adbPort, STUB_TIZEN: '1' }, env)
+        env: Object.assign({}, process.env, { HOME: home, USERPROFILE: home, TBI_PORT: port, TBI_AUTH_PORT: authPort, TBI_ADB_PORT: adbPort, STUB_TIZEN: '1', TBI_UPDATE_CHECK: '0' }, env)
     });
     service.stdout.on('data', data => { output += data; });
     service.stderr.on('data', data => { output += data; });

@@ -38,7 +38,8 @@ const Events = {
     FinalCheck: 17,
     SavedTVs: 18,
     Diagnostics: 19,
-    AppInfo: 20
+    AppInfo: 20,
+    GameHost: 21
 };
 
 module.exports = {

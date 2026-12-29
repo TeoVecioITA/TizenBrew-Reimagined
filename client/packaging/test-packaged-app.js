@@ -39,7 +39,7 @@ async function check() {
     console.log(`OK: ${path.basename(file)} starts and serves its page.`);
 }
 
-const env = Object.assign({}, process.env, { HOME: home, USERPROFILE: home, TBI_PORT: String(port), TBI_AUTH_PORT: '14794', TBI_OPEN_BROWSER: '0' });
+const env = Object.assign({}, process.env, { HOME: home, USERPROFILE: home, TBI_PORT: String(port), TBI_AUTH_PORT: '14794', TBI_OPEN_BROWSER: '0', TBI_UPDATE_CHECK: '0' });
 const app = spawn(file, [], { env, stdio: ['ignore', 'inherit', 'inherit'] });
 app.on('error', error => { console.error(error.message); process.exit(1); });
 check().then(() => 0, error => { console.error(`FAILED: ${error.message}`); return 1; }).then(code => {

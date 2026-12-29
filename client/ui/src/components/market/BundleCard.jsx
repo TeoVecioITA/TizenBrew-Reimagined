@@ -1,6 +1,6 @@
 import { ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, ClockIcon, QueueListIcon } from '@heroicons/react/20/solid';
-import { RectangleStackIcon } from '@heroicons/react/24/outline';
-import { useContext } from 'preact/hooks';
+import { ComputerDesktopIcon, RectangleStackIcon } from '@heroicons/react/24/outline';
+import { useContext, useState } from 'preact/hooks';
 import { useLocation } from 'preact-iso';
 import { useTranslation } from 'react-i18next';
 import bundle from '../../../../services/tizenbrew-installer-service/utils/bundle.json';
@@ -9,6 +9,7 @@ import { FocusButton } from '../Item.jsx';
 import { bundleCard, homePath, isTv, useInstaller } from '../useInstaller.js';
 import { Events, connectFirstNotice } from '../WebSocketClient.js';
 import AppLogo from './AppLogo.jsx';
+import GameHostDialog from './GameHostDialog.jsx';
 import { isTooNew } from './catalog.js';
 import { useMarketData } from './useMarket.js';
 import '../../styles/market.css';
@@ -18,11 +19,11 @@ export default function BundleCard() {
     const { state, dispatch } = useContext(GlobalStateContext);
     const { t } = useTranslation();
     const loc = useLocation();
-    const { market } = useMarketData();
-    const { busy, activeCard, operation, start } = useInstaller();
-    const { connectedToTV, connection, queue } = state.sharedData;
     // Known once the Marketplace was open. Before that the service refuses an app that is too new.
-    const tvVersion = connectedToTV && connection && market.tv === connection.ip && market.data ? market.data.tvVersion : null;
+    const { tvVersion } = useMarketData();
+    const [assisted, setAssisted] = useState(null);
+    const { busy, activeCard, operation, start } = useInstaller();
+    const { connectedToTV, queue } = state.sharedData;
 
     const apps = bundle.apps.map(app => ({
         ...app,
@@ -82,6 +83,11 @@ export default function BundleCard() {
                                     <Icon className={app.isInstalling ? 'dash-spinner' : ''} />
                                     <span>{t(app.isInstalling ? 'market.installing' : app.isQueued ? 'queue.waiting' : joinsQueue ? 'queue.add' : 'market.install')}</span>
                                 </FocusButton>
+                                {!isTv && app.needsGameHost && (
+                                    <FocusButton className="market-button" focusKey={`market-bundle-${app.id}-host`} onClick={() => setAssisted(app)}>
+                                        <ComputerDesktopIcon /><span>{t('gameHost.action')}</span>
+                                    </FocusButton>
+                                )}
                                 {!isTv && (
                                     <a className="market-button" href={`https://github.com/${app.repo}`} target="_blank" rel="noopener noreferrer" aria-label={t('market.detailsOf', { app: app.name })}>
                                         <span>{t('market.details')}</span><ArrowTopRightOnSquareIcon />
@@ -92,6 +98,7 @@ export default function BundleCard() {
                     );
                 })}
             </ul>
+            {assisted && <GameHostDialog app={assisted} onClose={() => setAssisted(null)} />}
         </section>
     );
 }

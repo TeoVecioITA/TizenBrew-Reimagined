@@ -24,9 +24,9 @@ npm test
 node .
 ```
 
-The tests use a simulated TV and never contact a real one. `npm run build` in `client/ui` renews the pages, and `npm run check-translations` compares the languages.
+The tests use a simulated TV and never contact a real one. In `client/ui`, `npm test` checks the lists of apps, `npm run build` renews the pages, and `npm run check-translations` compares the languages.
 
-These variables help to try the program next to one that is in use: `TBI_PORT` and `TBI_AUTH_PORT` change its ports, and `TBI_OPEN_BROWSER=0` leaves the browser closed. The Windows app also needs `TBI_DATA_DIR`, a folder of its own.
+These variables help to try the program next to one that is in use: `TBI_PORT` and `TBI_AUTH_PORT` change its ports, and `TBI_OPEN_BROWSER=0` leaves the browser closed. The Windows app also needs `TBI_DATA_DIR`, a folder of its own. `TBI_UPDATE_CHECK=0` stops the check for a new version, `TBI_UPDATE_API` takes releases from a server on this computer (`http://127.0.0.1:` and a port), and `TBI_GAME_HOST_PORT` is where the program looks for Sunshine.
 
 ## Change the bundle
 
@@ -62,4 +62,6 @@ bash client/packaging/unix/build-unix-app.sh node22-linux-x64 Linux_x64
 
 To try the builds without publishing, start the workflow by hand in **Actions**, or push a branch whose name starts with `build/`.
 
-Programs that are already installed notice the new release by themselves.
+Programs that are already installed notice the new release by themselves, and from version 2.2.0 on they install it when the user agrees. For that, the names of the files have to stay the same. The program compares each file with the SHA-256 that GitHub shows for it.
+
+On Windows the downloaded file replaces the old one and starts it again. On macOS and Linux the running program replaces its own file, and `packaging/test-self-update.js` tries that in every build.

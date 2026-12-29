@@ -1,4 +1,5 @@
-import { ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, ClockIcon, QueueListIcon } from '@heroicons/react/20/solid';
+import { ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClockIcon, ExclamationTriangleIcon, QueueListIcon, StarIcon } from '@heroicons/react/20/solid';
+import { StarIcon as EmptyStarIcon } from '@heroicons/react/24/outline';
 import { memo } from 'react';
 import { useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +7,7 @@ import { FocusButton } from '../Item.jsx';
 import { isTv } from '../useInstaller.js';
 import AppLogo from './AppLogo.jsx';
 import VariantPicker from './VariantPicker.jsx';
-import { categoryName, formatSize, isTooNew } from './catalog.js';
+import { categoryName, formatSize, isRecent, isTooNew } from './catalog.js';
 import CategoryIcon from './CategoryIcon.jsx';
 
 const knownFlags = ['root', 'closed-source', 'self-updating', 'paid', 'freemium'];
@@ -15,7 +16,7 @@ const knownFlags = ['root', 'closed-source', 'self-updating', 'paid', 'freemium'
 const choices = {};
 
 // `installing` is the variant that is being installed, which can also come from another tab.
-function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queuedFiles, onInstall, onDetails }) {
+function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queuedFiles, isFavorite, onFavorite, onInstall, onDetails }) {
     const { t, i18n } = useTranslation();
     const [, setChoice] = useState(null);
     const [pickerOpen, setPickerOpen] = useState(false);
@@ -58,7 +59,29 @@ function AppCard({ app, tvVersion, locked, installing, operation, canQueue, queu
                     <h3 className="market-card-title" dir="auto">{app.name}</h3>
                     {variant.owner && <p className="market-card-author">{t('market.by', { author: variant.owner })}</p>}
                 </div>
+                <FocusButton
+                    className={`market-star ${isFavorite ? 'is-marked' : ''}`}
+                    focusKey={`${id}-favorite`}
+                    aria-pressed={isFavorite ? 'true' : 'false'}
+                    aria-label={t('market.favorite', { app: app.name })}
+                    title={t('market.favorite', { app: app.name })}
+                    onClick={() => onFavorite(app.id)}
+                >
+                    {isFavorite ? <StarIcon /> : <EmptyStarIcon />}
+                </FocusButton>
             </div>
+
+            {(tvVersion || isRecent(app)) && (
+                <p className="market-badges">
+                    {isRecent(app) && <span className="market-badge is-new">{t('market.new')}</span>}
+                    {tvVersion && variant.installable && (
+                        <span className={`market-badge ${reason ? 'is-blocked' : 'is-compatible'}`}>
+                            {reason ? <ExclamationTriangleIcon aria-hidden="true" /> : <CheckCircleIcon aria-hidden="true" />}
+                            {t(reason ? 'market.incompatible' : 'market.compatible')}
+                        </span>
+                    )}
+                </p>
+            )}
 
             {app.category && (
                 <p className="market-card-category">

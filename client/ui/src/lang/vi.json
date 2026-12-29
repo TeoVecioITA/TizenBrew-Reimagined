@@ -949,6 +949,18 @@
             "tools": "Công cụ & hệ thống",
             "tizenforge": "TizenForge",
             "other": "Khác"
+        },
+        "favorites": "Yêu thích",
+        "favorite": "{{app}}: yêu thích",
+        "recent": "Mới",
+        "new": "Mới",
+        "compatible": "Hợp với TV của bạn",
+        "incompatible": "Không hợp với TV của bạn",
+        "onlyCompatible": "Chỉ ứng dụng hợp với TV của tôi",
+        "lastTv": "So với TV được kết nối gần nhất, chạy Tizen {{version}}.",
+        "noFavorites": {
+            "title": "Chưa có mục yêu thích",
+            "text": "Nhấn vào ngôi sao trên một ứng dụng để thấy nó ở đây."
         }
     },
     "discovery": {
@@ -1063,7 +1075,7 @@
     },
     "version": {
         "title": "Phiên bản",
-        "text": "Phiên bản mới được đăng trên GitHub. Bạn quyết định khi nào tải về.",
+        "text": "Phiên bản mới được phát hành trên GitHub. Không có gì được cài đặt nếu bạn chưa đồng ý.",
         "installed": "Phiên bản đang dùng",
         "available": "Đã có phiên bản {{version}}.",
         "latest": "Chưa có phiên bản nào mới hơn.",
@@ -1179,5 +1191,64 @@
                 "failed": "Không sao chép được"
             }
         }
+    },
+    "update": {
+        "title": "Đã có phiên bản {{version}}",
+        "text": "Đã có phiên bản mới của TizenBrew Reimagined. Phiên bản này sẽ tự tải về, được kiểm tra và cài đặt, sau đó ứng dụng khởi động lại.",
+        "install": "Cập nhật và khởi động lại",
+        "later": "Để sau",
+        "downloading": "Đang tải phiên bản mới: {{progress}}%",
+        "waiting": "Phiên bản mới đã sẵn sàng và sẽ chạy ngay khi công việc trên TV hoàn tất.",
+        "restarting": "Đang khởi động lại với phiên bản mới. Trang này sẽ tự trở lại.",
+        "failed": "Cập nhật không thành công nên bạn vẫn đang dùng phiên bản cũ. Hãy thử lại hoặc tải phiên bản mới từ trang của nó.",
+        "done": "Đã cập nhật lên phiên bản {{version}}."
+    },
+    "lists": {
+        "title": "Các gói của bạn",
+        "text": "Gom các ứng dụng của bạn vào một tệp. Hãy giữ lại hoặc gửi cho bạn bè để họ mở tại đây.",
+        "create": "Tạo gói",
+        "open": "Mở tệp",
+        "name": "Tên gói",
+        "namePlaceholder": "Ví dụ: Phòng khách",
+        "nameMissing": "Hãy đặt tên cho gói.",
+        "addRepo": "Thêm ứng dụng từ GitHub",
+        "repoInvalid": "Nhập theo dạng chủ-sở-hữu/tên hoặc dán địa chỉ trang GitHub.",
+        "add": "Thêm",
+        "fromGitHub": "Từ GitHub",
+        "onTheTv": "Trên TV của bạn",
+        "createHint": "Để có thêm ứng dụng ở đây, hãy đánh dấu sao trong Marketplace. Tệp chỉ chứa tên và địa chỉ, không chứa ứng dụng.",
+        "save": "Lưu tệp ({{apps}})",
+        "saved": "{{file}} nằm trong thư mục tải xuống. Số ứng dụng: {{apps}}.",
+        "savedWithout": "{{file}} nằm trong thư mục tải xuống. Hãy tự giữ tệp gốc của các ứng dụng sau vì chúng được cài từ tệp: {{missing}}.",
+        "openText": "Chọn những gì cần cài đặt. Các ứng dụng đã có trên TV không được chọn sẵn.",
+        "connectFirst": "Hãy kết nối TV trước, sau đó mở lại tệp này để cài đặt ứng dụng.",
+        "trust": "Một số ứng dụng đến từ địa chỉ GitHub mà chúng tôi không biết. Chỉ chọn nếu bạn tin người gửi tệp này.",
+        "install": "Cài đặt ({{apps}})",
+        "present": "Đã có trên TV",
+        "missing": "Không còn trong Marketplace",
+        "fromFile": "Đã cài từ tệp: hãy cài lại bằng tệp gốc",
+        "backup": "Lưu danh sách",
+        "restore": "Khôi phục từ tệp",
+        "backupText": "Lưu danh sách vào tệp. Sau khi đặt lại TV hoặc trên TV mới, bạn có thể cài lại các ứng dụng đó.",
+        "backupName": "Ứng dụng của {{tv}}",
+        "errors": {
+            "FILE_INVALID": "Tệp này không phải danh sách ứng dụng hoặc đã bị hỏng. Hãy chọn tệp có đuôi .tbapps.",
+            "FILE_TOO_NEW": "Tệp này đến từ phiên bản TizenBrew Reimagined mới hơn. Hãy cập nhật ứng dụng rồi mở lại."
+        }
+    },
+    "gameHost": {
+        "action": "Kết nối PC",
+        "title": "Chơi game PC trên TV",
+        "checking": "Đang kiểm tra máy tính này…",
+        "running": "Máy tính này đã sẵn sàng phát",
+        "stopped": "Khởi động chương trình phát trên máy tính này",
+        "stoppedText": "Cài đặt và mở một trong các chương trình này. Bước này sẽ tự được đánh dấu khi chương trình chạy.",
+        "choose": "Mở {{app}} trên TV và chọn {{computer}}",
+        "chooseAny": "Mở {{app}} trên TV và chọn máy tính này",
+        "address": "Nếu không có trong danh sách, hãy thêm bằng địa chỉ này:",
+        "pin": "Nhập mã PIN hiển thị trên TV",
+        "pinText": "Nhập trên trang của chương trình trong máy tính này. Lần đầu trình duyệt sẽ cảnh báo về chứng chỉ: điều đó bình thường vì trang nằm trên chính máy của bạn.",
+        "openPin": "Mở trang nhập PIN",
+        "firewall": "Nếu TV không tìm thấy máy tính, hãy kiểm tra cả hai có cùng mạng và tường lửa cho phép chương trình."
     }
 }

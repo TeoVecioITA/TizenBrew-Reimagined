@@ -949,6 +949,18 @@
       "tools": "Outils et système",
       "tizenforge": "TizenForge",
       "other": "Autres"
+    },
+    "favorites": "Favoris",
+    "favorite": "{{app}} : favori",
+    "recent": "Nouveautés",
+    "new": "Nouveau",
+    "compatible": "Compatible avec votre TV",
+    "incompatible": "Incompatible avec votre TV",
+    "onlyCompatible": "Seulement pour ma TV",
+    "lastTv": "Comparaison avec la dernière TV connectée, sous Tizen {{version}}.",
+    "noFavorites": {
+      "title": "Aucun favori pour l'instant",
+      "text": "Appuyez sur l'étoile d'une application pour la retrouver ici."
     }
   },
   "discovery": {
@@ -1063,7 +1075,7 @@
   },
   "version": {
     "title": "Version",
-    "text": "Les nouvelles versions sont publiées sur GitHub. C'est vous qui décidez quand les télécharger.",
+    "text": "Les nouvelles versions paraissent sur GitHub. Rien n'est installé sans votre accord.",
     "installed": "Version installée",
     "available": "La version {{version}} est disponible.",
     "latest": "Aucune version plus récente n'a été publiée.",
@@ -1179,5 +1191,64 @@
         "failed": "Copie impossible"
       }
     }
+  },
+  "update": {
+    "title": "La version {{version}} est disponible",
+    "text": "Une nouvelle version de TizenBrew Reimagined est sortie. Elle est téléchargée, vérifiée et installée toute seule, puis l'application redémarre.",
+    "install": "Mettre à jour et redémarrer",
+    "later": "Plus tard",
+    "downloading": "Téléchargement de la nouvelle version : {{progress}} %",
+    "waiting": "La nouvelle version est prête. Elle démarre dès que l'opération sur la TV est terminée.",
+    "restarting": "Redémarrage avec la nouvelle version. Cette page revient toute seule.",
+    "failed": "La mise à jour a échoué : vous avez toujours l'ancienne version. Réessayez, ou téléchargez la nouvelle depuis sa page.",
+    "done": "Mise à jour vers la version {{version}} effectuée."
+  },
+  "lists": {
+    "title": "Vos bundles",
+    "text": "Réunissez vos applications dans un fichier. Gardez-le, ou envoyez-le à un ami qui l'ouvrira ici.",
+    "create": "Créer un bundle",
+    "open": "Ouvrir un fichier",
+    "name": "Nom du bundle",
+    "namePlaceholder": "Par exemple : Salon",
+    "nameMissing": "Donnez un nom au bundle.",
+    "addRepo": "Ajouter une application depuis GitHub",
+    "repoInvalid": "Saisissez propriétaire/nom, ou collez l'adresse de sa page GitHub.",
+    "add": "Ajouter",
+    "fromGitHub": "Depuis GitHub",
+    "onTheTv": "Sur votre TV",
+    "createHint": "Pour voir d'autres applications ici, marquez-les d'une étoile dans le Marketplace. Le fichier ne contient que des noms et des adresses, pas les applications.",
+    "save": "Enregistrer le fichier ({{apps}})",
+    "saved": "{{file}} est dans vos téléchargements. Applications : {{apps}}.",
+    "savedWithout": "{{file}} est dans vos téléchargements. Conservez vous-même les fichiers d'origine de ces applications, installées depuis un fichier : {{missing}}.",
+    "openText": "Choisissez ce que vous voulez installer. Les applications déjà sur la TV ne sont pas cochées.",
+    "connectFirst": "Connectez d'abord votre TV, puis rouvrez ce fichier pour installer les applications.",
+    "trust": "Certaines applications viennent d'adresses GitHub que nous ne connaissons pas. Cochez-les seulement si vous faites confiance à la personne qui vous a envoyé ce fichier.",
+    "install": "Installer ({{apps}})",
+    "present": "Déjà sur la TV",
+    "missing": "N'est plus dans le Marketplace",
+    "fromFile": "Installée depuis un fichier : réinstallez-la avec le fichier d'origine",
+    "backup": "Enregistrer la liste",
+    "restore": "Restaurer depuis un fichier",
+    "backupText": "Enregistrez la liste dans un fichier. Après une réinitialisation, ou sur une nouvelle TV, vous pourrez réinstaller les mêmes applications.",
+    "backupName": "Applications de {{tv}}",
+    "errors": {
+      "FILE_INVALID": "Ce fichier n'est pas une liste d'applications, ou il est endommagé. Choisissez-en un qui se termine par .tbapps.",
+      "FILE_TOO_NEW": "Ce fichier provient d'une version plus récente de TizenBrew Reimagined. Mettez l'application à jour, puis rouvrez-le."
+    }
+  },
+  "gameHost": {
+    "action": "Connecter le PC",
+    "title": "Jouez aux jeux de votre PC sur la TV",
+    "checking": "Vérification de cet ordinateur…",
+    "running": "Cet ordinateur est prêt à diffuser",
+    "stopped": "Démarrez le programme de diffusion sur cet ordinateur",
+    "stoppedText": "Installez et ouvrez l'un d'eux. Cette étape se coche toute seule dès qu'il est actif.",
+    "choose": "Ouvrez {{app}} sur la TV et choisissez {{computer}}",
+    "chooseAny": "Ouvrez {{app}} sur la TV et choisissez cet ordinateur",
+    "address": "S'il n'est pas dans la liste, ajoutez-le avec cette adresse :",
+    "pin": "Saisissez le code PIN affiché sur la TV",
+    "pinText": "Il se saisit sur la page du programme, sur cet ordinateur. La première fois, le navigateur signale le certificat : c'est normal, car la page se trouve sur votre propre ordinateur.",
+    "openPin": "Ouvrir la page du code PIN",
+    "firewall": "Si la TV ne trouve pas l'ordinateur, vérifiez qu'ils sont sur le même réseau et que le pare-feu laisse passer le programme."
   }
 }

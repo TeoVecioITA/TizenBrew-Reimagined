@@ -20,7 +20,8 @@ const Events = {
     FinalCheck: 17,
     SavedTVs: 18,
     Diagnostics: 19,
-    AppInfo: 20
+    AppInfo: 20,
+    GameHost: 21
 };
 
 // Shown when an app was chosen before a TV was connected.
@@ -30,6 +31,7 @@ const SERVICE_PORT = 8091;
 const ANSWER_TIMEOUT = 15000;
 const SHOWN_JOB_KEY = 'tizenbrew-last-shown-job';
 const TOLD_VERSION_KEY = 'tizenbrew-told-version';
+const UPDATED_KEY = 'tizenbrew-updated-to';
 // After these the queue stops, so the user has to know at once.
 const QUEUE_STOPPERS = ['TV_CONNECTION_LOST', 'TV_NOT_CONNECTED', 'NETWORK_OFFLINE', 'TV_STORAGE_FULL'];
 const isOpen = item => item.state === 'waiting' || item.state === 'running';
@@ -156,6 +158,11 @@ class Client {
         this.dispatch('SET_SERVICE_CONNECTED', false);
         this.dispatch('SET_CONNECTION', { status: 'DISCONNECTED', ip: null, attempt: 0 });
         if (this.closed) return;
+        if (this.isRestarting) {
+            // The new version is on its way, so this is not a problem to report.
+            this.retryTimer = setTimeout(() => this.connect(), 1000);
+            return;
+        }
         if (!this.offlineNoticeId) {
             this.offlineNoticeId = createId('service');
             this.dispatch('SET_STATE', 'service.offline');
@@ -229,6 +236,7 @@ class Client {
 
             case Events.MyApps:
             case Events.Diagnostics:
+            case Events.GameHost:
                 this.answer(type, payload);
                 break;
 
@@ -550,15 +558,38 @@ class Client {
         return added.every(Boolean) && this.queueInstall(added);
     }
 
+    installUpdate() {
+        return this.send({ type: Events.AppInfo, payload: { action: 'install' } });
+    }
+
+    // After two minutes without the new version the user has to know that the service is gone.
+    setRestarting(isRestarting) {
+        clearTimeout(this.restartTimer);
+        this.isRestarting = isRestarting;
+        if (isRestarting) this.restartTimer = setTimeout(() => { this.isRestarting = false; }, 120000);
+    }
+
+    tellUpdated(version) {
+        try {
+            if (sessionStorage.getItem(UPDATED_KEY) !== version) return;
+            sessionStorage.removeItem(UPDATED_KEY);
+        } catch (_) { return; }
+        this.notify({ type: 'success', key: 'update.done', args: { version } });
+    }
+
     onAppInfo(appInfo) {
         // The service was replaced by another version while this page was open, so the page is the old one.
         if (this.version && this.version !== appInfo.version) {
+            try { sessionStorage.setItem(UPDATED_KEY, appInfo.version); } catch (_) { }
             location.reload();
             return;
         }
+        if (!this.version) this.tellUpdated(appInfo.version);
         this.version = appInfo.version;
+        this.setRestarting(!!appInfo.install && appInfo.install.phase === 'restarting');
         this.dispatch('SET_TOOLS', { appInfo });
-        if (!appInfo.update) return;
+        // The dialog tells about an update that this program can install itself.
+        if (!appInfo.update || appInfo.canInstall) return;
         const { version } = appInfo.update;
         try {
             if (localStorage.getItem(TOLD_VERSION_KEY) === version) return;

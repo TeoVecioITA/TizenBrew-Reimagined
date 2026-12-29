@@ -1,10 +1,11 @@
-import { ArrowPathIcon, ArrowTopRightOnSquareIcon, SparklesIcon } from '@heroicons/react/24/solid';
+import { ArrowDownTrayIcon, ArrowPathIcon, ArrowTopRightOnSquareIcon, SparklesIcon } from '@heroicons/react/24/solid';
 import { useContext, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import { GlobalStateContext } from '../ClientContext.jsx';
 import { FocusButton } from '../Item.jsx';
 import { Events } from '../WebSocketClient.js';
 import ToolCard from './ToolCard.jsx';
+import { UpdateProgress, isUpdating } from './UpdateDialog.jsx';
 
 export default function VersionCard() {
     const { state } = useContext(GlobalStateContext);
@@ -28,9 +29,16 @@ export default function VersionCard() {
                 <div><dt>{t('about.service')}</dt><dd>{t(serviceConnected ? 'installer.serviceReady' : 'installer.serviceOffline')}</dd></div>
             </dl>
             {result && <p className={result === 'available' ? 'tool-note' : 'tool-help'} role="status">{t(`version.${result}`, { version: update && update.version })}</p>}
+            {isUpdating(appInfo) && <UpdateProgress install={appInfo.install} />}
+            {appInfo && appInfo.install && appInfo.install.phase === 'failed' && <p className="tool-error" role="alert">{t('update.failed')}</p>}
             <div className="tool-actions">
+                {update && appInfo.canInstall && (
+                    <FocusButton className="market-button market-button-install" focusKey="version-install" disabled={!serviceConnected || isUpdating(appInfo)} onClick={() => state.client.installUpdate()}>
+                        <ArrowDownTrayIcon /><span>{t('update.install')}</span>
+                    </FocusButton>
+                )}
                 {update && (
-                    <a className="market-button market-button-install" href={update.url} target="_blank" rel="noopener noreferrer">
+                    <a className={`market-button ${appInfo.canInstall ? '' : 'market-button-install'}`} href={update.url} target="_blank" rel="noopener noreferrer">
                         <span>{t('version.download')}</span><ArrowTopRightOnSquareIcon />
                     </a>
                 )}

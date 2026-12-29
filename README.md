@@ -47,6 +47,7 @@ On Android? [Run it from source](#-run-it-from-source).
 | 🧭 **Guides you** | Seven small steps with drawings, also for people who have never opened Developer Mode. |
 | 🛍️ **Marketplace** | Community apps with their logos, installed with one click or one after another in a queue. |
 | 🎁 **Teoz's bundle** | [Vibelight](https://github.com/OpenstreamCo/Vibelight-for-Tizen) for PC games and [Stremio Origin](https://github.com/stremio-origin/tizen) for films and series: the apps I use on my own TV, together or one at a time. From version 2.2.0. |
+| 📦 **Your own bundles** | Put your apps in a file for yourself or a friend, or save the apps of your TV and install them again after a reset. From version 2.2.0. |
 | 📱 **My apps** | See, update and remove the apps you added to the TV. |
 | 💬 **Clear errors** | Says what happened and what to do, instead of `install failed[118, -11]`. |
 | 🔑 **Certificate backup** | Keep updating your apps when you change computers. |
@@ -70,7 +71,7 @@ TizenBrew, any Tizen app published on GitHub, or the `.wgt` and `.tpk` files you
 
 ### Discover apps in the Marketplace
 
-**Install** puts an app on the TV with one click. **More details** opens its project page. Apps that need a newer TV say so before you try. Choose others while one is installing and they join the **queue**, which waits for you if the TV or the internet drops.
+**Install** puts an app on the TV with one click. **More details** opens its project page. Every app shows whether it fits your TV, and you can hide the ones that don't. Mark your favorites with the star, and see what is new. Choose others while one is installing and they join the **queue**, which waits for you if the TV or the internet drops.
 
 <p align="center"><img src="docs/assets/screenshot-marketplace.webp" alt="The Marketplace with categories, search and app cards" width="90%" /></p>
 
@@ -78,6 +79,14 @@ TizenBrew, any Tizen app published on GitHub, or the `.wgt` and `.tpk` files you
 > The packages are made available by the community, not by us, and we take no responsibility for any risk related to them. The Marketplace is only a simple way to install them.
 
 The program checks the signature of the catalog and the SHA-256 of every package before it installs anything. App catalog by [Apps2Samsung community packages](https://github.com/Apps2Samsung/tizen-community-packages), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+### Share your apps, or keep them for later
+
+From version 2.2.0. **Create a bundle** puts apps from your favorites, your TV or GitHub in a small `.tbapps` file, and **Open a file** installs the ones you choose. In **My apps** you can save the list of the TV the same way, for after a reset or for a new TV. The file holds names and addresses, not the apps, so keep the `.wgt` or `.tpk` files that you installed by hand.
+
+### Play your PC games
+
+From version 2.2.0. **Connect the PC**, next to Vibelight, checks whether Sunshine, Apollo or Vibepollo is running on this computer and leads you to the PIN that connects it with the TV.
 
 ### Keep your apps up to date
 
@@ -98,7 +107,7 @@ Every known problem has its own explanation, with the steps to solve it and, whe
 - **Certificate:** a TV refuses updates signed with a different certificate than the first install. Save yours in a password-protected file before you change computers. Nobody can recover that password.
 - **Your TVs:** give each one a name and connect with one click.
 - **Diagnostics:** a report to copy when you ask for help. Your name, email address, passwords and certificates are left out; read it before you send it.
-- **Version:** tells you when a new release is out. You decide when to download it.
+- **Version:** tells you when a new release is out. From version 2.2.0 on, one click downloads it, checks it and restarts the program. Before that, download the new file from this page.
 
 ## 🧭 The guide
 

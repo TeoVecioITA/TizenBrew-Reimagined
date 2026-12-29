@@ -2,6 +2,7 @@ import { ArrowDownTrayIcon, ArrowPathIcon, ArrowUpTrayIcon, KeyIcon } from '@her
 import { useContext, useRef, useState } from 'preact/hooks';
 import { useTranslation } from 'react-i18next';
 import { GlobalStateContext } from '../ClientContext.jsx';
+import { readTextFile, saveFile } from '../files.js';
 import { FocusButton } from '../Item.jsx';
 import { formatDate } from '../market/catalog.js';
 import ToolCard from './ToolCard.jsx';
@@ -10,17 +11,6 @@ import ToolDialog, { DialogButton, DialogField } from './ToolDialog.jsx';
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_FILE_SIZE = 1024 * 1024;
 const knownErrors = ['NO_CERTIFICATE', 'PASSWORD_SHORT', 'PASSWORD_WRONG', 'FILE_INVALID', 'FILE_TOO_NEW', 'BUSY'];
-
-function saveFile({ name, content }) {
-    const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = name;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
 
 export default function CertificateCard() {
     const { state, dispatch } = useContext(GlobalStateContext);
@@ -33,17 +23,12 @@ export default function CertificateCard() {
     const hasCertificate = !!certificate && certificate.isPresent;
     const date = value => formatDate(value, i18n.language);
 
-    function openFile(file) {
+    async function openFile(file) {
         if (!file) return;
         setFileError(null);
-        if (file.size > MAX_FILE_SIZE) {
-            setFileError('FILE_INVALID');
-            return;
-        }
-        const reader = new FileReader();
-        reader.onerror = () => setFileError('FILE_INVALID');
-        reader.onload = () => setDialog({ action: 'import', name: file.name, content: reader.result });
-        reader.readAsText(file);
+        const content = await readTextFile(file, MAX_FILE_SIZE);
+        if (content === null) setFileError('FILE_INVALID');
+        else setDialog({ action: 'import', name: file.name, content });
     }
 
     function finish(result) {

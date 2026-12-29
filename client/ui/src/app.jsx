@@ -19,6 +19,7 @@ import SetupGuide from './pages/SetupGuide.jsx';
 import MyApps from './pages/MyApps.jsx';
 import Tools from './pages/Tools.jsx';
 import QueuePanel from './components/tools/QueuePanel.jsx';
+import UpdateDialog from './components/tools/UpdateDialog.jsx';
 import Intro, { shouldPlayIntro } from './components/Intro.jsx';
 
 export default function App() {
@@ -53,6 +54,7 @@ export default function App() {
         {!isTV && <QueuePanel />}
         <SigningDialog />
         <ProblemDialog />
+        {!isTV && <UpdateDialog isBlocked={!!intro} />}
         {intro && <Intro onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
         <div className={`relative z-[1] text-white overflow-hidden ${intro === 'leaving' ? 'intro-reveal' : ''}`} style={{ height: `calc(100vh - ${headerHeight}px)` }}>
           <Router>

@@ -949,6 +949,18 @@
             "tools": "Araçlar ve sistem",
             "tizenforge": "TizenForge",
             "other": "Diğer"
+        },
+        "favorites": "Favoriler",
+        "favorite": "{{app}}: favori",
+        "recent": "Yeni",
+        "new": "Yeni",
+        "compatible": "TV'nle uyumlu",
+        "incompatible": "TV'nle uyumlu değil",
+        "onlyCompatible": "Yalnızca TV'me uyanlar",
+        "lastTv": "Son bağlanan TV ile karşılaştırıldı (Tizen {{version}}).",
+        "noFavorites": {
+            "title": "Henüz favori yok",
+            "text": "Bir uygulamadaki yıldıza bas, burada görünsün."
         }
     },
     "discovery": {
@@ -1063,7 +1075,7 @@
     },
     "version": {
         "title": "Sürüm",
-        "text": "Yeni sürümler GitHub'da yayımlanır. Ne zaman indireceğinize siz karar verirsiniz.",
+        "text": "Yeni sürümler GitHub'da yayınlanır. Onayın olmadan hiçbir şey yüklenmez.",
         "installed": "Kurulu sürüm",
         "available": "{{version}} sürümü yayımlandı.",
         "latest": "Daha yeni bir sürüm yayımlanmadı.",
@@ -1179,5 +1191,64 @@
                 "failed": "Kopyalanamadı"
             }
         }
+    },
+    "update": {
+        "title": "{{version}} sürümü hazır",
+        "text": "TizenBrew Reimagined'ın yeni bir sürümü çıktı. Kendiliğinden indirilir, denetlenir ve yüklenir, ardından uygulama yeniden başlar.",
+        "install": "Güncelle ve yeniden başlat",
+        "later": "Sonra",
+        "downloading": "Yeni sürüm indiriliyor: %{{progress}}",
+        "waiting": "Yeni sürüm hazır. TV'deki işlem biter bitmez başlar.",
+        "restarting": "Yeni sürümle yeniden başlatılıyor. Bu sayfa kendiliğinden geri gelir.",
+        "failed": "Güncelleme başarısız oldu, eski sürüm hâlâ duruyor. Yeniden dene ya da yenisini sayfasından indir.",
+        "done": "{{version}} sürümüne güncellendi."
+    },
+    "lists": {
+        "title": "Paketlerin",
+        "text": "Uygulamalarını bir dosyada topla. Sakla ya da burada açması için bir arkadaşına gönder.",
+        "create": "Paket oluştur",
+        "open": "Dosya aç",
+        "name": "Paketin adı",
+        "namePlaceholder": "Örneğin: Salon",
+        "nameMissing": "Pakete bir ad ver.",
+        "addRepo": "GitHub'dan uygulama ekle",
+        "repoInvalid": "sahip/ad biçiminde yaz ya da GitHub sayfasının adresini yapıştır.",
+        "add": "Ekle",
+        "fromGitHub": "GitHub'dan",
+        "onTheTv": "TV'nde",
+        "createHint": "Burada daha çok uygulama görmek için onları Marketplace'te yıldızla işaretle. Dosyada uygulamalar değil, yalnızca adlar ve adresler bulunur.",
+        "save": "Dosyayı kaydet ({{apps}})",
+        "saved": "{{file}} indirilenler klasöründe. İçindeki uygulama sayısı: {{apps}}.",
+        "savedWithout": "{{file}} indirilenler klasöründe. Şu uygulamalar dosyadan yüklendiği için özgün dosyalarını kendin sakla: {{missing}}.",
+        "openText": "Neyin yükleneceğini seç. TV'de zaten bulunan uygulamalar seçili değildir.",
+        "connectFirst": "Önce TV'ni bağla, sonra uygulamaları yüklemek için bu dosyayı yeniden aç.",
+        "trust": "Bazı uygulamalar bilmediğimiz GitHub adreslerinden geliyor. Yalnızca bu dosyayı gönderene güveniyorsan seç.",
+        "install": "Yükle ({{apps}})",
+        "present": "TV'de zaten var",
+        "missing": "Artık Marketplace'te yok",
+        "fromFile": "Dosyadan yüklendi: özgün dosyayla yeniden yükle",
+        "backup": "Listeyi kaydet",
+        "restore": "Dosyadan geri yükle",
+        "backupText": "Listeyi bir dosyaya kaydet. Sıfırlamadan sonra ya da yeni bir TV'de aynı uygulamaları yeniden yükleyebilirsin.",
+        "backupName": "{{tv}} uygulamaları",
+        "errors": {
+            "FILE_INVALID": "Bu dosya bir uygulama listesi değil ya da bozuk. .tbapps ile biten bir dosya seç.",
+            "FILE_TOO_NEW": "Bu dosya TizenBrew Reimagined'ın daha yeni bir sürümünden. Uygulamayı güncelle, sonra yeniden aç."
+        }
+    },
+    "gameHost": {
+        "action": "PC'yi bağla",
+        "title": "PC oyunlarını TV'de oyna",
+        "checking": "Bu bilgisayar denetleniyor…",
+        "running": "Bu bilgisayar yayına hazır",
+        "stopped": "Bu bilgisayarda yayın programını başlat",
+        "stoppedText": "Bunlardan birini yükle ve aç. Çalışmaya başlayınca bu adım kendiliğinden işaretlenir.",
+        "choose": "TV'de {{app}} uygulamasını aç ve {{computer}} seç",
+        "chooseAny": "TV'de {{app}} uygulamasını aç ve bu bilgisayarı seç",
+        "address": "Listede yoksa bu adresle ekle:",
+        "pin": "TV'de görünen PIN'i gir",
+        "pinText": "Bu bilgisayardaki programın sayfasına yazılır. Tarayıcı ilk seferde sertifika uyarısı verir: sayfa kendi bilgisayarında olduğu için bu normaldir.",
+        "openPin": "PIN sayfasını aç",
+        "firewall": "TV bilgisayarı bulamıyorsa ikisinin aynı ağda olduğunu ve güvenlik duvarının programa izin verdiğini denetle."
     }
 }

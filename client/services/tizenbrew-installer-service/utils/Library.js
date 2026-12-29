@@ -95,6 +95,13 @@ function createLibrary(options) {
         return true;
     }
 
+    function setTizen(id, version) {
+        const tv = findTv(id);
+        if (!tv || tv.tizen === version) return;
+        tv.tizen = version;
+        save();
+    }
+
     function renameTv(id, label) {
         const tv = findTv(id);
         if (!tv) return false;
@@ -127,7 +134,7 @@ function createLibrary(options) {
     }
 
     return {
-        rememberTv, moveTv, renameTv, forgetTv, recordApp, removeApp,
+        rememberTv, moveTv, setTizen, renameTv, forgetTv, recordApp, removeApp,
         getTvs: () => data.tvs.map(tv => Object.assign({}, tv)),
         getApps: tvId => hasApps(tvId) ? Object.assign({}, data.apps[tvId]) : {},
         getBackedUpAt: () => data.backedUpAt,

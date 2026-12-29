@@ -1,45 +1,58 @@
 "use strict";
 
 const { compareVersions } = require('./TvApps.js');
+const { findAsset } = require('./SelfUpdate.js');
 
 const HOUR = 60 * 60 * 1000;
 
-/** Asks GitHub for the newest release of this program. Nothing is downloaded: the user gets the page of the release. */
+/**
+ * Asks GitHub for the newest release of this program. Nothing is downloaded here.
+ * @param {Function} options.request
+ * @param {string} [options.assetName] The file of a release that this computer needs.
+ * @param {string} [options.api] Only for tests.
+ */
 function createUpdateCheck(options) {
     const now = options.now || Date.now;
     const { request, repo, version, log } = options;
+    const api = options.api || 'https://api.github.com';
+    const downloads = `${options.api || 'https://github.com'}/${repo}/releases/download/`;
     let checkedAt = null;
     let nextCheck = 0;
     let latest = null;
+    let asset = null;
     let failed = false;
     let pending = null;
 
+    const isNewer = () => Boolean(latest) && compareVersions(latest, version) > 0;
+    const getUpdate = () => isNewer() ? { version: latest.replace(/^v/i, ''), asset } : null;
+
     function getState() {
-        const isNewer = latest && compareVersions(latest, version) > 0;
         return {
             version,
             checkedAt: checkedAt && new Date(checkedAt).toISOString(),
             failed,
             // Built here, so that an answer cannot lead anywhere else.
-            update: isNewer ? { version: latest.replace(/^v/i, ''), url: `https://github.com/${repo}/releases/tag/${encodeURIComponent(latest)}` } : null
+            update: isNewer() ? { version: latest.replace(/^v/i, ''), url: `https://github.com/${repo}/releases/tag/${encodeURIComponent(latest)}` } : null
         };
     }
 
     async function fetchLatest() {
         try {
-            const response = await request(`https://api.github.com/repos/${repo}/releases/latest`, 15000, 1024 * 1024);
+            const response = await request(`${api}/repos/${repo}/releases/latest`, 15000, 1024 * 1024);
             // 404 means that there is no release yet.
-            if (!response.ok && response.status !== 404) throw new Error(`HTTP ${response.status}`);
+            if (!response.ok && response.status !== 404) throw Object.assign(new Error(`HTTP ${response.status}`), { hasAnswer: true });
             const release = response.ok ? await response.json() : null;
             const tag = release && typeof release.tag_name === 'string' ? release.tag_name : '';
             latest = /^v?\d+(?:\.\d+){0,3}$/i.test(tag) ? tag : null;
+            asset = latest && findAsset(release, options.assetName, downloads);
             checkedAt = now();
             failed = false;
             nextCheck = now() + 6 * HOUR;
         } catch (error) {
+            // Repeated until the computer is online, but only written down once.
+            if (!failed) log('WARNING', `The check for a new version failed: ${error.message}`);
             failed = true;
-            nextCheck = now() + HOUR / 6;
-            log('WARNING', `The check for a new version failed: ${error.message}`);
+            nextCheck = now() + (error.hasAnswer ? HOUR / 6 : HOUR / 180);
         }
     }
 
@@ -52,7 +65,7 @@ function createUpdateCheck(options) {
         return getState();
     }
 
-    return { check, getState };
+    return { check, getState, getUpdate };
 }
 
 module.exports = { createUpdateCheck };

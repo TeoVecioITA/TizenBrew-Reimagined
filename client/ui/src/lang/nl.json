@@ -949,6 +949,18 @@
             "tools": "Hulpprogramma's en systeem",
             "tizenforge": "TizenForge",
             "other": "Overig"
+        },
+        "favorites": "Favorieten",
+        "favorite": "{{app}}: favoriet",
+        "recent": "Nieuw",
+        "new": "Nieuw",
+        "compatible": "Geschikt voor je tv",
+        "incompatible": "Niet geschikt voor je tv",
+        "onlyCompatible": "Alleen apps voor mijn tv",
+        "lastTv": "Vergeleken met de laatst verbonden tv, met Tizen {{version}}.",
+        "noFavorites": {
+            "title": "Nog geen favorieten",
+            "text": "Druk op de ster bij een app en je vindt die hier terug."
         }
     },
     "discovery": {
@@ -1063,7 +1075,7 @@
     },
     "version": {
         "title": "Versie",
-        "text": "Nieuwe versies verschijnen op GitHub. Jij bepaalt wanneer je ze downloadt.",
+        "text": "Nieuwe versies verschijnen op GitHub. Er wordt niets geïnstalleerd zonder jouw toestemming.",
         "installed": "Geïnstalleerde versie",
         "available": "Versie {{version}} is beschikbaar.",
         "latest": "Er is geen nieuwere versie uitgebracht.",
@@ -1179,5 +1191,64 @@
                 "failed": "Kopiëren mislukt"
             }
         }
+    },
+    "update": {
+        "title": "Versie {{version}} staat klaar",
+        "text": "Er is een nieuwe versie van TizenBrew Reimagined. Die wordt vanzelf gedownload, gecontroleerd en geïnstalleerd, daarna start de app opnieuw.",
+        "install": "Bijwerken en herstarten",
+        "later": "Later",
+        "downloading": "Nieuwe versie downloaden: {{progress}}%",
+        "waiting": "De nieuwe versie is klaar. Die start zodra het werk op de tv af is.",
+        "restarting": "Herstarten met de nieuwe versie. Deze pagina komt vanzelf terug.",
+        "failed": "Het bijwerken is niet gelukt, dus je hebt nog de oude versie. Probeer het opnieuw of download de nieuwe versie van de pagina.",
+        "done": "Bijgewerkt naar versie {{version}}."
+    },
+    "lists": {
+        "title": "Jouw bundels",
+        "text": "Zet je apps samen in een bestand. Bewaar het, of stuur het naar een vriend die het hier opent.",
+        "create": "Bundel maken",
+        "open": "Bestand openen",
+        "name": "Naam van de bundel",
+        "namePlaceholder": "Bijvoorbeeld: Woonkamer",
+        "nameMissing": "Geef de bundel een naam.",
+        "addRepo": "App van GitHub toevoegen",
+        "repoInvalid": "Vul eigenaar/naam in, of plak het adres van de GitHub-pagina.",
+        "add": "Toevoegen",
+        "fromGitHub": "Van GitHub",
+        "onTheTv": "Op je tv",
+        "createHint": "Wil je hier meer apps zien, markeer ze dan met de ster in de Marketplace. Het bestand bevat alleen namen en adressen, niet de apps zelf.",
+        "save": "Bestand opslaan ({{apps}})",
+        "saved": "{{file}} staat bij je downloads. Aantal apps: {{apps}}.",
+        "savedWithout": "{{file}} staat bij je downloads. Bewaar zelf de originele bestanden van deze apps, want die kwamen uit een bestand: {{missing}}.",
+        "openText": "Kies wat je wilt installeren. Apps die al op de tv staan, zijn niet aangevinkt.",
+        "connectFirst": "Verbind eerst je tv en open dit bestand daarna opnieuw om de apps te installeren.",
+        "trust": "Sommige apps komen van GitHub-adressen die wij niet kennen. Vink ze alleen aan als je de afzender van dit bestand vertrouwt.",
+        "install": "Installeren ({{apps}})",
+        "present": "Staat al op de tv",
+        "missing": "Niet meer in de Marketplace",
+        "fromFile": "Geïnstalleerd vanuit een bestand: installeer opnieuw met het originele bestand",
+        "backup": "Lijst opslaan",
+        "restore": "Herstellen uit een bestand",
+        "backupText": "Sla de lijst op in een bestand. Na een reset, of op een nieuwe tv, installeer je dezelfde apps opnieuw.",
+        "backupName": "Apps van {{tv}}",
+        "errors": {
+            "FILE_INVALID": "Dit bestand is geen lijst met apps, of het is beschadigd. Kies een bestand dat eindigt op .tbapps.",
+            "FILE_TOO_NEW": "Dit bestand komt uit een nieuwere versie van TizenBrew Reimagined. Werk de app bij en open het opnieuw."
+        }
+    },
+    "gameHost": {
+        "action": "Pc koppelen",
+        "title": "Speel je pc-games op de tv",
+        "checking": "Deze computer controleren…",
+        "running": "Deze computer is klaar om te streamen",
+        "stopped": "Start het streamingprogramma op deze computer",
+        "stoppedText": "Installeer en open een van deze. Deze stap wordt vanzelf afgevinkt zodra het draait.",
+        "choose": "Open {{app}} op de tv en kies {{computer}}",
+        "chooseAny": "Open {{app}} op de tv en kies deze computer",
+        "address": "Staat die er niet bij, voeg hem dan toe met dit adres:",
+        "pin": "Vul de pincode in die de tv toont",
+        "pinText": "Dat doe je op de pagina van het programma op deze computer. De eerste keer waarschuwt de browser voor het certificaat: dat is normaal, want de pagina staat op je eigen computer.",
+        "openPin": "Pagina voor de pincode openen",
+        "firewall": "Vindt de tv de computer niet? Controleer of beide op hetzelfde netwerk zitten en of de firewall het programma doorlaat."
     }
 }

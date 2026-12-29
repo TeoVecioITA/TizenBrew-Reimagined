@@ -49,6 +49,7 @@ function prepareVariant(raw, app) {
         size: raw.size > 0 ? Number(raw.size) : 0,
         requiredVersion: /^\d/.test(asText(raw.requiredVersion)) ? asText(raw.requiredVersion) : '',
         flags: asList(raw.flags).map(asText).filter(Boolean),
+        packageId: asText(raw.packageId),
         installable: raw.installable === true,
         blockedReason: raw.blockedReason || null,
         repoUrl,
@@ -110,6 +111,17 @@ export function searchApps(apps, query) {
 
 export function isTooNew(variant, tvVersion) {
     return !!tvVersion && !!variant.requiredVersion && compareVersions(variant.requiredVersion, tvVersion) > 0;
+}
+
+// Whether at least one package of the app can be installed on a TV with this version.
+export function isCompatible(app, tvVersion) {
+    return app.variants.some(variant => variant.installable && !isTooNew(variant, tvVersion));
+}
+
+const RECENT_DAYS = 14;
+export function isRecent(app, now = Date.now()) {
+    const added = Date.parse(app.added);
+    return !isNaN(added) && now - added < RECENT_DAYS * 24 * 60 * 60 * 1000;
 }
 
 export function formatSize(bytes, language) {

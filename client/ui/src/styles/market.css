@@ -338,3 +338,26 @@
     .market-skeleton { animation: none !important; }
     .market-teaser:hover { transform: none; }
 }
+
+/* Favorites, new apps and the TV they fit */
+.market-star { display: flex; width: 40px; height: 40px; flex: 0 0 auto; align-items: center; justify-content: center; align-self: flex-start; margin: -6px -8px 0 6px; border-radius: 12px; color: #94a3b8; }
+.market-star:hover { background: rgba(148, 163, 184, .16); color: #fff; }
+.market-star:focus-visible, .market-star.focus { outline: 2px solid #67e8f9; outline-offset: 1px; }
+.market-star.is-marked { color: #fbbf24; }
+.market-star svg { width: 22px; height: 22px; }
+.market-badges { display: flex; flex-wrap: wrap; margin: 10px -3px 0; }
+.market-badge { display: inline-flex; align-items: center; margin: 2px 3px; border-radius: 999px; padding: .2em .75em; font-size: .78em; font-weight: 650; line-height: 1.45; }
+.market-badge svg { width: 1.2em; height: 1.2em; flex: 0 0 auto; margin-right: .35em; }
+.market-badge.is-new { background: rgba(34, 211, 238, .15); color: #a5f3fc; }
+.market-badge.is-compatible { background: rgba(16, 185, 129, .15); color: #86efac; }
+.market-badge.is-blocked { background: rgba(245, 158, 11, .15); color: #fcd34d; }
+.market-own-icon { width: 1.25em; height: 1.25em; flex: 0 0 auto; margin-right: .45em; color: #67e8f9; }
+.market-fit { display: flex; flex-wrap: wrap; align-items: center; margin: 8px -4px 0; }
+.market-fit p { margin: 4px 8px; color: #b4c2d5; font-size: .875em; }
+.market-bundle.is-own { border-color: rgba(103, 232, 249, .35); background: #131e33; background: linear-gradient(120deg, rgba(14, 73, 94, .42), rgba(23, 37, 64, .94)); }
+@media (max-width: 860px) {
+    .market-bundle-apps li, .is-own .market-bundle-head { flex-wrap: wrap; }
+    .market-bundle-apps li .market-bundle-copy, .is-own .market-bundle-copy { width: calc(100% - 5.5em); flex: 1 1 0%; margin-right: 0; }
+    .market-bundle-apps li .market-bundle-actions, .is-own .market-bundle-actions { width: 100%; flex-wrap: wrap; margin: 10px -4px -4px; }
+    .market-bundle-actions .market-button, .market-bundle-actions .market-button + .market-button { flex: 1 1 auto; margin: 4px; }
+}

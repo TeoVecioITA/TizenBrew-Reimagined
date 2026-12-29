@@ -7,7 +7,7 @@ const fs = require('fs');
 const http = require('http');
 const os = require('os');
 const path = require('path');
-const { PACKAGE_ID, createWgt, createConfig, writeConfig, setUp } = require('./serviceHarness.js');
+const { PACKAGE_ID, until, createWgt, createConfig, writeConfig, setUp } = require('./serviceHarness.js');
 const { Events } = require('../utils/wsCommunication.js');
 const request = require('../utils/HttpClient.js');
 
@@ -51,6 +51,19 @@ test('the catalog is available before and after connecting to a TV', async t => 
     assert.strictEqual(before.tvVersion, null);
     assert.deepStrictEqual(before.apps.map(app => app.name), ['App']);
     await client.connect();
+    client.send(Events.MarketCatalog, {});
+    assert.strictEqual((await client.next(Events.MarketCatalog)).tvVersion, '6.5');
+});
+
+test('without a connection the apps are compared with the last TV', async t => {
+    const { client, home, tv } = await setUpMarket(t, { tizen: '6.5' }, [{ file: 'App.wgt', name: 'App' }]);
+    await client.connect();
+    client.send(Events.MarketCatalog, {});
+    await client.next(Events.MarketCatalog);
+    const file = path.join(home, '.tizenbrew-installer', 'library.json');
+    await until(() => fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('"6.5"'), 'the saved version');
+    await tv.close();
+    await until(() => client.events.some(event => event.type === Events.ConnectionStatus && !event.payload.connected), 'the lost connection');
     client.send(Events.MarketCatalog, {});
     assert.strictEqual((await client.next(Events.MarketCatalog)).tvVersion, '6.5');
 });

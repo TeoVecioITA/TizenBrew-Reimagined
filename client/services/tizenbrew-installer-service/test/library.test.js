@@ -101,6 +101,8 @@ test('lists what was installed by hand, with the updates that exist', () => {
     const twice = sha256 => find(describe({ Twice00001: { sha256, version: '1.0' } }), 'Twice00001');
     assert.deepStrictEqual([twice('other').update, twice('sha-A.wgt').update], [null, null]);
     assert.deepStrictEqual(find(describe({ xvvl3S1bvH: { sha256: 'any', version: '2.0.4' } }), 'xvvl3S1bvH').update, { repo: 'reisxd/TizenBrew', version: '2.0.5' });
+    // The files that a saved list of apps names, to install them again.
+    assert.deepStrictEqual(['Market0001', 'Twice00001', 'xvvl3S1bvH', 'Unknown001'].map(id => find(recorded, id).marketFile), ['Market.wgt', 'B.wgt', null, null]);
     // Without a list from the TV only the own records are left.
     assert.deepStrictEqual(describeApps(null, records, [], {}).map(app => app.packageId).sort(), Object.keys(records).sort());
 });

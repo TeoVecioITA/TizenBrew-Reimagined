@@ -41,6 +41,10 @@ jobs:
         working-directory: client/ui
         run: npm install --force
 
+      - name: Test the interface
+        working-directory: client/ui
+        run: npm test
+
       - name: Install the packager
         working-directory: client
         run: npm install --no-save @yao-pkg/pkg

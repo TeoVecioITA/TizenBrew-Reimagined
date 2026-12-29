@@ -5,6 +5,12 @@ const isTV = typeof tizen !== 'undefined';
 // Also for older Tizen TVs who had their root certificate break.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
+// An update asks its new file for its version, to see whether it starts on this computer at all.
+if (!isTV && process.env.TBI_PRINT_VERSION === '1') {
+    console.log(require('./package.json').version);
+    process.exit(0);
+}
+
 module.exports.onStart = function () {
     const express = require('express');
     const http = require('http');
@@ -27,7 +33,7 @@ module.exports.onStart = function () {
     const { createTvDiscovery, readTvInfo } = require('./utils/TvDiscovery.js');
     const { isIP } = require('net');
     const { createBackup, openBackup, readExpiry } = require('./utils/CertificateBackup.js');
-    const { createLibrary } = require('./utils/Library.js');
+    const { createLibrary, toText } = require('./utils/Library.js');
     const { readAppList, describeApps } = require('./utils/TvApps.js');
     const { createInstallQueue } = require('./utils/InstallQueue.js');
     const { createUploads } = require('./utils/Uploads.js');
@@ -36,8 +42,10 @@ module.exports.onStart = function () {
     const { spawn } = require('child_process');
     const { createFinalCheck } = require('./utils/FinalCheck.js');
     const { createUpdateCheck } = require('./utils/UpdateCheck.js');
+    const { createSelfUpdate, assetName } = require('./utils/SelfUpdate.js');
+    const { findGameHost } = require('./utils/GameHost.js');
     const { buildDiagnostics } = require('./utils/Diagnostics.js');
-    const { getNetwork } = require('./utils/NetworkInfo.js');
+    const { getNetwork, localAddressFor } = require('./utils/NetworkInfo.js');
     const bundle = require('./utils/bundle.json');
     const appVersion = require('./package.json').version;
     // The Windows launcher passes the hash of the service, which also tells two builds of one version apart.
@@ -61,6 +69,7 @@ module.exports.onStart = function () {
     const installerRepo = 'reisxd/TizenBrewInstaller';
     const ownRepo = 'TeoVecioITA/TizenBrew-Reimagined';
     const tvApiPort = readPort('TBI_TV_API_PORT', 8001);
+    const gameHostPort = readPort('TBI_GAME_HOST_PORT', 47989);
     const repoPattern = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
     // Buffer.alloc is checked on purpose: before Node 4.5 Buffer.from exists but is Uint8Array.from.
     const decodeBase64 = value => Buffer.alloc ? Buffer.from(value, 'base64') : new Buffer(value, 'base64');
@@ -121,7 +130,29 @@ module.exports.onStart = function () {
     // The apps the last list offered for removal, so that no other package can be removed.
     let managedApps = { tvId: null, ids: [] };
     const releases = new Map();
-    const updateCheck = createUpdateCheck({ request, repo: ownRepo, version: appVersion, log });
+    const updateCheck = createUpdateCheck({
+        request: request.secure,
+        repo: ownRepo,
+        version: appVersion,
+        assetName: assetName(process.platform, process.arch),
+        // Tests use a server of their own on this computer.
+        api: /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.TBI_UPDATE_API || '') ? process.env.TBI_UPDATE_API : undefined,
+        log
+    });
+    // Started from the source code there is no file to replace.
+    const selfUpdate = createSelfUpdate({
+        platform: process.platform,
+        program: !process.pkg ? null : process.platform === 'win32' ? process.env.TBI_LAUNCHER : process.execPath,
+        directory: join(homedir(), '.tizenbrew-installer', 'update'),
+        env: process.env,
+        request: request.secure,
+        getUpdate: updateCheck.getUpdate,
+        isBusy,
+        release: releasePorts,
+        onUpdate: () => broadcast(Events.AppInfo, describeApp()),
+        spawn,
+        log
+    });
     const uploads = createUploads();
     const queue = createInstallQueue({
         isBusy: () => installInProgress,
@@ -159,8 +190,7 @@ module.exports.onStart = function () {
     app.get('/__tizenbrew_reimagined/health', (_, res) => res.type('text/plain').send('tizenbrew-reimagined-service-v5'));
     // Tells an app that is started later whether this one is the same version, and whether it can be stopped now.
     app.get('/__tizenbrew_reimagined/info', (_, res) => {
-        const isBusy = installInProgress || Boolean(certificateAttempt) || queue.isActive();
-        res.type('text/plain').send([appVersion, buildId, isBusy ? 'busy' : 'idle'].join('\n'));
+        res.type('text/plain').send([appVersion, buildId, isBusy() ? 'busy' : 'idle', wsClients.size].join('\n'));
     });
     if (!isTV) {
         // Enable static file serving for frontend
@@ -193,6 +223,52 @@ module.exports.onStart = function () {
     const opensBrowser = !isTV && shouldOpenBrowser(process.platform, Boolean(process.pkg), process.env);
     const pageUrl = `http://127.0.0.1:${uiPort}/ui/dist/index.html/desktop`;
     let isOpenedTwice = false;
+    const servers = [];
+
+    // After an update the page that is still open connects again by itself. Only without one the browser is needed.
+    function showPageIfMissing() {
+        if (process.env.TBI_RESTARTED !== '1') return showPage();
+        console.log(`\n  TizenBrew Reimagined was updated to version ${appVersion}.\n`);
+        setTimeout(() => { if (!wsClients.size) showPage(); }, 15000);
+    }
+
+    function isBusy() {
+        return installInProgress || Boolean(certificateAttempt) || queue.isActive();
+    }
+
+    function releasePorts() {
+        stopReconnect();
+        reconnectEnabled = false;
+        finalCheck.stop();
+        discovery.stop();
+        if (adbClient) try { adbClient._stream.destroy(); } catch (_) { }
+        const closed = servers.map(server => new Promise(resolve => server.listening ? server.close(resolve) : resolve()));
+        wsClients.forEach(client => client.terminate());
+        servers.forEach(server => { if (server.closeAllConnections) server.closeAllConnections(); });
+        return Promise.all(closed);
+    }
+
+    function describeApp() {
+        const update = updateCheck.getUpdate();
+        return Object.assign(updateCheck.getState(), {
+            canInstall: Boolean(update && update.asset) && selfUpdate.canInstall(),
+            install: selfUpdate.getState()
+        });
+    }
+
+    // Without internet it is asked again every half minute, so an update shows up soon after the computer is online.
+    if (!isTV && process.env.TBI_UPDATE_CHECK !== '0') {
+        let known = '';
+        const look = () => updateCheck.check(false).then(state => {
+            const found = JSON.stringify([state.update, state.failed]);
+            if (found !== known) broadcast(Events.AppInfo, describeApp());
+            known = found;
+        });
+        look();
+        if (process.pkg) setTimeout(() => selfUpdate.cleanUp(), 20000);
+        const timer = setInterval(look, 30000);
+        if (timer.unref) timer.unref();
+    }
 
     function showPage() {
         return openBrowser(pageUrl, { platform: process.platform, spawn }).then(isOpen => {
@@ -231,6 +307,7 @@ module.exports.onStart = function () {
         const hosts = process.env.TBI_HOST ? [process.env.TBI_HOST] : isTV ? [undefined] : ['127.0.0.1', '::1'];
         hosts.forEach((host, index) => {
             const server = http.createServer(handler);
+            servers.push(server);
             if (onUpgrade) server.on('upgrade', onUpgrade);
             if (onListening && index === 0) server.on('listening', onListening);
             server.on('error', error => {
@@ -244,7 +321,7 @@ module.exports.onStart = function () {
     }
     listenLocally(app, uiPort, (req, socket, head) => {
         wsServer.handleUpgrade(req, socket, head, ws => wsServer.emit('connection', ws, req));
-    }, opensBrowser ? showPage : undefined);
+    }, opensBrowser ? showPageIfMissing : undefined);
 
     function setConnectionState(status, details = {}) {
         if (connectionState.status !== status) log(status === 'ERROR' ? 'ERROR' : status === 'UNSTABLE' ? 'WARNING' : 'INFO', `Connection state changed to ${status}.`);
@@ -398,6 +475,12 @@ module.exports.onStart = function () {
         });
     }
 
+    // Lets the marketplace tell which apps fit the TV, also before it is connected.
+    function rememberVersion(ip, version) {
+        if (!connectedTv || connectedTv.ip !== ip) return;
+        connectedTv.promise.then(tv => { if (tv) library.setTizen(tv.id, version); });
+    }
+
     // adbhost throws from its socket handler, ending the process, when a packet arrives for a stream it already closed.
     function ignoreUnknownStreams(client) {
         const handlePacket = client._onPacket;
@@ -428,6 +511,7 @@ module.exports.onStart = function () {
             const version = /^\s*(\d+(?:\.\d+)+)/.exec(text);
             if (major > 0) request.major = major;
             if (version) request.version = version[1];
+            if (version) rememberVersion(request.ip, version[1]);
             return request.major;
         }).catch(() => request.major);
         platformRequest = request;
@@ -697,6 +781,13 @@ module.exports.onStart = function () {
         if (mismatchedInstall && mismatchedInstall.packageId === packageId) mismatchedInstall = null;
         log('INFO', `Package ${packageId} was removed.`);
         return 'removed';
+    }
+
+    // The address is the one that the TV can reach this computer at.
+    async function describeGameHost() {
+        const [host, network] = await Promise.all([findGameHost({ request, port: gameHostPort, toText }), getNetwork()]);
+        const address = isConnected && activeDeviceIp ? await localAddressFor(activeDeviceIp) : null;
+        return Object.assign(host, { address: address && address !== '127.0.0.1' ? address : network.recommended });
     }
 
     function describeCertificate() {
@@ -1036,8 +1127,16 @@ module.exports.onStart = function () {
                     return true;
                 }
                 case Events.AppInfo: {
-                    reply(updateCheck.getState());
-                    updateCheck.check(Boolean(payload.force)).then(reply);
+                    if (payload.action === 'install') {
+                        if (!selfUpdate.start()) reply(describeApp());
+                        return true;
+                    }
+                    reply(describeApp());
+                    updateCheck.check(Boolean(payload.force)).then(() => reply(describeApp()));
+                    return true;
+                }
+                case Events.GameHost: {
+                    describeGameHost().then(reply, error => reply({ error: toPayload(toInstallerError(error)) }));
                     return true;
                 }
                 default: return false;
@@ -1111,7 +1210,9 @@ module.exports.onStart = function () {
                 }
                 case Events.MarketCatalog: {
                     const reply = data => wsConn.send(wsConn.Event(Events.MarketCatalog, data));
-                    getPlatformVersion()
+                    // Without a connection the apps are compared with the TV that was connected last.
+                    const last = !isTV && !isConnected ? library.getTvs()[0] : null;
+                    (last && last.tizen ? Promise.resolve(last.tizen) : getPlatformVersion())
                         .then(tvVersion => market.getCatalog({ refresh: Boolean(payload && payload.refresh), tvVersion }))
                         .then(reply, error => {
                             log('WARNING', toLogLine(error));
