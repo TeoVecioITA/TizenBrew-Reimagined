@@ -11,18 +11,18 @@
             "variant": "Tizen 7 and newer (full package)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "updated": "2026-12-29",
+            "updated": "2026-12-30",
             "icon": "https://raw.githubusercontent.com/Knikt/APL-Launcher/main/launcher/icon.png",
             "flags": [
                 "self-updating"
             ],
-            "download_url": "https://github.com/Knikt/APL-Launcher/releases/download/v2.1.1/apl-launcher-full-v2.1.1.wgt",
-            "size": 10134711,
-            "sha256": "eb66c70eb7ddb6ce77d0f1ce2e86c6d4750a4ff146d5c091762263e6abb586b8"
+            "download_url": "https://github.com/Knikt/APL-Launcher/releases/download/v2.1.3/apl-launcher-full-v2.1.3.wgt",
+            "size": 10156429,
+            "sha256": "cb911a80ed1feaf8bf7b59c21a884b86b65b63f9348998123c88b6b6e0a7edd9"
         },
         {
             "source": "apl-launcher",
@@ -34,18 +34,18 @@
             "variant": "Tizen 6 (launcher alone)",
             "repo": "Knikt/APL-Launcher",
             "host": "github",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "package_id": "APLauncher",
             "required_version": "2.4",
             "added": "2026-11-05",
-            "updated": "2026-12-29",
+            "updated": "2026-12-30",
             "icon": "https://raw.githubusercontent.com/Knikt/APL-Launcher/main/launcher/icon.png",
             "flags": [
                 "self-updating"
             ],
-            "download_url": "https://github.com/Knikt/APL-Launcher/releases/download/v2.1.1/apl-launcher-v2.1.1.wgt",
-            "size": 9736571,
-            "sha256": "bd260f87034c6edb1ba81085625a442cec165074017c60d8e8c73353a0d5681f"
+            "download_url": "https://github.com/Knikt/APL-Launcher/releases/download/v2.1.3/apl-launcher-v2.1.3.wgt",
+            "size": 9758278,
+            "sha256": "87d2d7baeb4d734506242d57df01a8405fdfd6642868203f4bc30c3632f8f3f7"
         },
         {
             "source": "apl-tv",
@@ -57,19 +57,19 @@
             "variant": "Tizen 6 and newer",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.15",
+            "version": "3.9.4",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
-            "updated": "2026-12-30",
+            "updated": "2026-12-31",
             "icon": "https://raw.githubusercontent.com/Knikt/APL-TV/main/app/icon-square.png",
             "flags": [
                 "self-updating",
                 "freemium"
             ],
-            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.8.15/apl-tv.wgt",
-            "size": 5648128,
-            "sha256": "00f9ef7e1e3670861ee2bb238c04f552a181aa9298d8e73c22d6bc0b352287ed"
+            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.9.4/apl-tv.wgt",
+            "size": 5696694,
+            "sha256": "405602e86de4778dc65947f059031598ca0827e6b777819233540012d5d0448f"
         },
         {
             "source": "apl-tv",
@@ -81,19 +81,19 @@
             "variant": "Tizen 4 to 5.5 (TVs of 2018 to 2020)",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.8.15",
+            "version": "3.9.4",
             "package_id": "APLTVMedia",
             "required_version": "4.0",
             "added": "2026-12-10",
-            "updated": "2026-12-30",
+            "updated": "2026-12-31",
             "icon": "https://raw.githubusercontent.com/Knikt/APL-TV/main/app/icon-square.png",
             "flags": [
                 "self-updating",
                 "freemium"
             ],
-            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.8.15/apl-tv-tizen4.wgt",
-            "size": 5648141,
-            "sha256": "1fc1c5cc6c535df8bab81611c77fc064ea66d3b8cde34e053c1a5f060d1fd03e"
+            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.9.4/apl-tv-tizen4.wgt",
+            "size": 5696710,
+            "sha256": "95a56d21b57691b01110866066a0b3a88380240b0e9d6164a3c09515dbc66e1f"
         }
     ]
 }
