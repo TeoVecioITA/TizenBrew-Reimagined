@@ -57,7 +57,7 @@
             "variant": "Tizen 6 and newer",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.9.4",
+            "version": "3.9.8",
             "package_id": "APLTVMedia",
             "required_version": "6.0",
             "added": "2026-12-10",
@@ -67,9 +67,9 @@
                 "self-updating",
                 "freemium"
             ],
-            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.9.4/apl-tv.wgt",
-            "size": 5696694,
-            "sha256": "405602e86de4778dc65947f059031598ca0827e6b777819233540012d5d0448f"
+            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.9.8/apl-tv.wgt",
+            "size": 5793189,
+            "sha256": "696ed5e6b22838761fbd5b0d314f33eab7b9a7aa9b79c7b108f479e4b39fd248"
         },
         {
             "source": "apl-tv",
@@ -81,7 +81,7 @@
             "variant": "Tizen 4 to 5.5 (TVs of 2018 to 2020)",
             "repo": "Knikt/APL-TV",
             "host": "github",
-            "version": "3.9.4",
+            "version": "3.9.8",
             "package_id": "APLTVMedia",
             "required_version": "4.0",
             "added": "2026-12-10",
@@ -91,9 +91,9 @@
                 "self-updating",
                 "freemium"
             ],
-            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.9.4/apl-tv-tizen4.wgt",
-            "size": 5696710,
-            "sha256": "95a56d21b57691b01110866066a0b3a88380240b0e9d6164a3c09515dbc66e1f"
+            "download_url": "https://github.com/Knikt/APL-TV/releases/download/v3.9.8/apl-tv-tizen4.wgt",
+            "size": 5793208,
+            "sha256": "04be43b67adcd112625ad37fb1ad0e9d6a43ba687965c950e19d518879b69a77"
         }
     ]
 }
